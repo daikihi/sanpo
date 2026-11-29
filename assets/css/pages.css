@@ -181,13 +181,11 @@
   border: 1px solid var(--border-subtle);
   background: var(--surface-soft);
   aspect-ratio: 16 / 9;
-  display: grid;
-  place-items: center;
 }
 
 .tool-media svg {
   inline-size: 100%;
-  block-size: 100%;
+  block-size: auto;
   display: block;
 }
 

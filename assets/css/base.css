@@ -516,22 +516,9 @@ button {
   box-shadow: var(--shadow-card);
   display: grid;
   grid-template-rows: auto auto 1fr auto;
-  gap: 0.9rem;
+  gap: 1rem;
+  align-content: start;
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-
-.card-grid--aligned {
-  grid-auto-rows: auto;
-}
-
-@supports (grid-template-rows: subgrid) {
-  @media (min-width: 56rem) {
-    .card-grid--aligned .card {
-      grid-row: span 4;
-      grid-template-rows: subgrid;
-      gap: 0.9rem;
-    }
-  }
 }
 
 /* Stretched-link clickable cards with independent footer controls */
