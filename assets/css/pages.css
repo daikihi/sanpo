@@ -1,0 +1,867 @@
+/* ==========================================================================
+   sanpo Page-Specific Layouts & Interactive Showcase Components
+   ========================================================================== */
+
+/* Hero */
+.hero {
+  position: relative;
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+  overflow: clip;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 58rem) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+  }
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--brand-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-block-end: 1.1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-block-end: 1.1rem;
+}
+
+.hero-title-accent {
+  color: var(--brand);
+}
+
+.hero-title-accent--quests {
+  color: var(--quests-accent);
+}
+
+.hero-title-accent--rewards {
+  color: var(--rewards-accent);
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.5vw, 1.14rem);
+  color: var(--text-secondary);
+  max-inline-size: 38rem;
+  margin-block-end: 1.65rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  margin-block-end: 1.5rem;
+}
+
+.hero-meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.35rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.hero-meta-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-visual {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.hero-visual svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: calc(var(--radius-lg) - 0.5rem);
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  padding-block-start: 1.5rem;
+}
+
+.breadcrumb ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-inline-end: 0.45rem;
+  color: var(--border-strong);
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+  color: var(--brand-ink);
+}
+
+/* Sections */
+.section {
+  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+.section--tinted {
+  background: var(--surface-soft);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.section-head {
+  display: grid;
+  gap: 0.55rem;
+  margin-block-end: 2rem;
+  max-inline-size: 46rem;
+}
+
+.section-kicker {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.section-desc {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+/* Tool Showcase Media */
+.tool-media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-soft);
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+}
+
+.tool-media svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.tool-card-header {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tool-card-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.tool-card-tagline {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.tool-highlights {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+}
+
+.tool-highlights li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.tool-highlights li::before {
+  content: "✓";
+  color: var(--brand);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Day-in-the-life Workflow Timeline */
+.workflow-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 52rem) {
+  .workflow-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.workflow-step {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.workflow-step h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.workflow-step p {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+}
+
+/* Principle / Feature Cards */
+.feature-icon {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 0.85rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.feature-icon--quests {
+  background: var(--quests-soft);
+  color: var(--quests-accent);
+}
+
+.feature-icon--rewards {
+  background: var(--rewards-soft);
+  color: var(--rewards-accent);
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.feature-card h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.feature-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* Interactive Demo Stage */
+.demo-stage {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--shadow-card-hover);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 1.15rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.control-group-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-inline-end: 0.25rem;
+}
+
+.segment-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+.segment-btn {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segment-btn:hover {
+  color: var(--text-primary);
+}
+
+.segment-btn[aria-pressed="true"] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-pill {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.filter-pill:hover {
+  background: var(--surface-soft);
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--quests-accent);
+  border-color: var(--quests-accent);
+  color: var(--on-brand);
+}
+
+/* Quests Demo Rule Cards */
+.quest-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+}
+
+.quest-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-soft);
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.quest-card--hint {
+  border-color: var(--hint);
+  background: var(--hint-soft);
+}
+
+.quest-card--secret {
+  border-color: var(--quests-secret);
+  background: var(--quests-secret-soft);
+}
+
+.quest-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.quest-cat-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.quest-points {
+  display: inline-flex;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.pt-bonus {
+  color: var(--bonus);
+  background: var(--bonus-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.pt-penalty {
+  color: var(--penalty);
+  background: var(--penalty-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.pt-masked {
+  color: var(--quests-secret);
+  background: var(--surface);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--quests-secret);
+}
+
+.quest-card h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.quest-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.demo-footnote {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Rewards Interactive Mini-Simulator */
+.rewards-sim-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 56rem) {
+  .rewards-sim-layout {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+}
+
+.sim-controls {
+  display: grid;
+  gap: 1.15rem;
+  background: var(--surface-soft);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.sim-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sim-field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.sim-field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sim-field-val {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--brand-ink);
+}
+
+.sim-field-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.sim-results {
+  display: grid;
+  gap: 1rem;
+}
+
+.sim-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.sim-kpi {
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-soft);
+  display: grid;
+  gap: 0.25rem;
+}
+
+.sim-kpi--fare {
+  background: var(--rewards-fare-soft);
+  border-color: var(--rewards-fare);
+}
+
+.sim-kpi--reward {
+  background: var(--rewards-soft);
+  border-color: var(--rewards-accent);
+}
+
+.sim-kpi--sustenance {
+  background: var(--rewards-amber-soft);
+  border-color: var(--rewards-amber);
+}
+
+.sim-kpi--walk {
+  background: var(--rewards-green-soft);
+  border-color: var(--rewards-green);
+}
+
+.sim-kpi-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sim-kpi-value {
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-kpi-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sim-patterns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.8rem;
+}
+
+.sim-pattern-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  padding: 0.95rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.sim-pattern-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sim-pattern-val {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-pattern-next {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Callout Banner */
+.callout-box {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.callout-box--quests {
+  border-inline-start: 5px solid var(--quests-accent);
+}
+
+.callout-box--rewards {
+  border-inline-start: 5px solid var(--rewards-accent);
+}
+
+.callout-box h2,
+.callout-box h3 {
+  margin-block-end: 0.35rem;
+}
+
+.callout-box p {
+  color: var(--text-secondary);
+  max-inline-size: 40rem;
+}
+
+/* Privacy Assurance Banner (Per-tool pages) */
+.privacy-banner {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--brand);
+  background: var(--brand-soft);
+  padding: clamp(1.25rem, 2.8vw, 1.75rem);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+
+.privacy-banner-icon {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+}
+
+.privacy-banner-body {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.privacy-banner-body h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.privacy-banner-body p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.privacy-banner-points {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.privacy-banner-points li {
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+}
+
+.privacy-banner-points li::before {
+  content: "✓";
+  color: var(--brand-ink);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+@media (max-width: 34rem) {
+  .privacy-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Rule Catalog List on Quests page */
+.catalog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: 0.95rem;
+}
+
+.catalog-item {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.05rem;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.catalog-item[hidden] {
+  display: none;
+}
+
+.catalog-item-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.catalog-item-hint {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.catalog-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+}
+
+/* Spec Definition List */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.spec-item {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+}
+
+.spec-item dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-block-end: 0.25rem;
+}
+
+.spec-item dd {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Figure Showcase */
+.visual-figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.visual-figure figcaption {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Roadmap List */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.roadmap-card {
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.roadmap-card h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.roadmap-card p {
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}

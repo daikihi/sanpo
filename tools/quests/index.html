@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="週末ウォークにランダムな縛りルールとスコアメイクを添える完全フロントエンド完結型 SPA / PWA「Sanpo Quests」の公式紹介ページ。3種の公開モードや難易度ウェイトをその場で試せます。"
+    />
+    <title>Sanpo Quests — 週末ウォーク縛りルールジェネレータ | sanpo</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/pages.css" />
+    <script type="module" src="../../assets/js/site.js"></script>
+    <script type="module" src="../../assets/js/quests-demo.js"></script>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link visually-hidden" href="#main-heading">メインコンテンツへ移動</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo" href="../../index.html">
+          <img src="../../assets/favicon.svg" alt="" width="32" height="32" />
+          <span>sanpo</span>
+          <span class="site-logo-tag">Project Portal</span>
+        </a>
+
+        <nav class="site-nav" aria-label="サイト内メニュー">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <span>メニュー</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../../index.html">ホーム</a></li>
+            <li><a href="./index.html" aria-current="page">Sanpo Quests</a></li>
+            <li><a href="../rewards/index.html">ご褒美シミュレータ</a></li>
+            <li><a href="https://github.com/daikihi/sanpo-quests" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <nav class="breadcrumb container" aria-label="パンくずリスト">
+        <ol>
+          <li><a href="../../index.html">sanpo ホーム</a></li>
+          <li aria-current="page">Sanpo Quests</li>
+        </ol>
+      </nav>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span aria-hidden="true">🧭</span>
+              <span>SPA / PWA ・ 完全フロントエンド完結</span>
+            </div>
+            <h1 id="main-heading" class="hero-title" tabindex="-1">
+              <span class="hero-title-accent--quests">Sanpo Quests</span><br />
+              週末ウォーク縛りルールジェネレータ
+            </h1>
+            <p class="hero-lead">
+              いつもの街並みも「鉄道線路をクロスしない」「パン屋に立ち寄る」などのランダムな縛りルールを添えるだけで、新しい発見に満ちた冒険へ変わります。
+              オープン／ヒント／完全シークレットの3モードと無料地図ビューで、ソロでもペアでも遊べる散歩ツールです。
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-quests"
+                href="https://daikihi.github.io/sanpo-quests/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Sanpo Quests を開く ↗
+              </a>
+              <a class="btn btn-secondary" href="#interactive-demo">ここで体験してみる</a>
+              <a
+                class="btn btn-ghost"
+                href="https://github.com/daikihi/sanpo-quests"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub リポジトリ ↗
+              </a>
+            </div>
+            <ul class="hero-meta-list" aria-label="Sanpo Questsのハイライト">
+              <li><span aria-hidden="true">🔒</span> 場所情報・記録はサーバーへ一切送信なし</li>
+              <li><span aria-hidden="true">🎲</span> 5カテゴリ・内蔵37ルール＋カスタム追加</li>
+              <li><span aria-hidden="true">🗺️</span> MapLibre + OpenFreeMap（APIキー不要）</li>
+              <li><span aria-hidden="true">📱</span> ホーム画面追加・オフライン動作（PWA）</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <svg viewBox="0 0 560 400" role="img" aria-labelledby="quests-hero-svg-title">
+              <title id="quests-hero-svg-title">Sanpo Questsのアプリ画面イメージ：鉄道と河川を強調した地図と3つの縛りカード</title>
+              <rect width="560" height="400" rx="18" fill="#f5f4ef" />
+              <!-- Top bar -->
+              <rect x="20" y="20" width="520" height="44" rx="12" fill="#1b5e4b" />
+              <text x="38" y="47" font-size="15" font-weight="800" fill="#ffffff">Sanpo Quests</text>
+              <rect x="330" y="30" width="90" height="24" rx="12" fill="#144a3b" />
+              <text x="375" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#d9efe6">スコア +85 pt</text>
+              <rect x="428" y="30" width="96" height="24" rx="12" fill="#fef3c7" />
+              <text x="476" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">01:12:40</text>
+
+              <!-- Map preview pane -->
+              <g transform="translate(20, 80)">
+                <rect width="248" height="248" rx="14" fill="#eceae2" stroke="#dedbd0" stroke-width="1.5" />
+                <!-- Street grid subtle -->
+                <path d="M24 55H224M24 115H224M24 175H224M80 20V228M165 20V228" stroke="#d4d0c5" stroke-width="1.2" />
+                <!-- River layer -->
+                <path d="M18 210 C 75 180, 120 150, 168 122 C 202 102, 224 72, 236 32" fill="none" stroke="#0284c7" stroke-width="11" stroke-linecap="round" opacity="0.65" />
+                <!-- Railway layer -->
+                <path d="M18 76 L234 196" fill="none" stroke="#c2410c" stroke-width="4" stroke-dasharray="9 6" />
+                <!-- Current location & home radius -->
+                <circle cx="96" cy="148" r="28" fill="#1b5e4b" fill-opacity="0.14" stroke="#1b5e4b" stroke-dasharray="4 3" />
+                <circle cx="96" cy="148" r="7" fill="#1b5e4b" stroke="#ffffff" stroke-width="3" />
+                <!-- Legend badges -->
+                <rect x="12" y="12" width="76" height="24" rx="12" fill="#ffffff" />
+                <circle cx="26" cy="24" r="4" fill="#c2410c" />
+                <text x="36" y="28" font-size="10.5" font-weight="700" fill="#1a2420">鉄道網</text>
+                <rect x="94" y="12" width="90" height="24" rx="12" fill="#ffffff" />
+                <circle cx="108" cy="24" r="4" fill="#0284c7" />
+                <text x="118" y="28" font-size="10.5" font-weight="700" fill="#1a2420">河川・水辺</text>
+              </g>
+
+              <!-- Right column: Quest Cards -->
+              <g transform="translate(284, 80)">
+                <rect width="256" height="76" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="1.5" />
+                <text x="14" y="24" font-size="10.5" font-weight="700" fill="#15803d">達成済み • +25 pt</text>
+                <text x="14" y="46" font-size="13" font-weight="800" fill="#1a2420">パン屋に立ち寄る</text>
+                <text x="14" y="65" font-size="11" fill="#4c5b54">manual 判定 • 1 / 2 回達成（Undo可）</text>
+
+                <rect y="86" width="256" height="76" rx="12" fill="#fef3c7" stroke="#92400e" stroke-width="1.5" />
+                <text x="14" y="110" font-size="10.5" font-weight="700" fill="#92400e">条件秘匿（ヒントモード）</text>
+                <text x="14" y="132" font-size="13" font-weight="800" fill="#1a2420">鉄のラインのこちら側だけで完結</text>
+                <text x="14" y="151" font-size="11" fill="#6b4410">具体的な条件・配点はゴール後に開示</text>
+
+                <rect y="172" width="256" height="76" rx="12" fill="#ffffff" stroke="#dedbd0" stroke-width="1.5" />
+                <text x="14" y="196" font-size="10.5" font-weight="700" fill="#0f766e">location_check • ワンショット</text>
+                <text x="14" y="218" font-size="13" font-weight="800" fill="#1a2420">最寄り駅に近づかない</text>
+                <text x="14" y="237" font-size="11" fill="#4c5b54">Haversine 距離チェック：1.8 km 圏外 ✓</text>
+              </g>
+
+              <!-- Bottom 3-tab nav bar -->
+              <rect x="20" y="344" width="520" height="38" rx="12" fill="#ffffff" stroke="#dedbd0" stroke-width="1.2" />
+              <text x="106" y="367" text-anchor="middle" font-size="11.5" font-weight="700" fill="#697770">1. 抽選・編成</text>
+              <rect x="210" y="349" width="140" height="28" rx="9" fill="#e6f2ee" />
+              <text x="280" y="367" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1b5e4b">2. 散歩中</text>
+              <text x="454" y="367" text-anchor="middle" font-size="11.5" font-weight="700" fill="#697770">3. 結果・履歴</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Mini Demo -->
+      <section id="interactive-demo" class="section section--tinted">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Interactive Preview</span>
+            <h2 class="section-title">公開モード＆難易度ウェイトをここで体験</h2>
+            <p class="section-desc">
+              同じ縛りルールでも、公開モードを切り替えると手元の見え方がガラッと変わり、難易度を切り替えると加点・減点ウェイトが自動で再計算されます。
+            </p>
+          </div>
+
+          <div id="quests-demo-stage" class="demo-stage reveal">
+            <div class="demo-toolbar">
+              <div class="control-group">
+                <span class="control-group-label" id="demo-mode-label">公開モード</span>
+                <div class="segment-group" role="group" aria-labelledby="demo-mode-label">
+                  <button type="button" class="segment-btn" data-demo-mode="open" aria-pressed="true">オープン</button>
+                  <button type="button" class="segment-btn" data-demo-mode="blind_hint" aria-pressed="false">ヒント</button>
+                  <button type="button" class="segment-btn" data-demo-mode="blind_secret" aria-pressed="false">シークレット</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-group-label" id="demo-diff-label">難易度</span>
+                <div class="segment-group" role="group" aria-labelledby="demo-diff-label">
+                  <button type="button" class="segment-btn" data-demo-diff="light" aria-pressed="false">ライト</button>
+                  <button type="button" class="segment-btn" data-demo-diff="standard" aria-pressed="true">スタンダード</button>
+                  <button type="button" class="segment-btn" data-demo-diff="hard" aria-pressed="false">ハード</button>
+                </div>
+              </div>
+
+              <button type="button" id="quests-demo-shuffle" class="btn btn-quests">
+                <span aria-hidden="true">🎲</span> 試しに3枠シャッフル
+              </button>
+            </div>
+
+            <div id="quests-demo-cards" class="quest-cards-grid" aria-live="polite"></div>
+
+            <div class="demo-footnote">
+              <span id="quests-demo-status" role="status" aria-live="polite"></span>
+              <a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">
+                本番アプリで全37ルール＋カスタム追加を使う ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Features -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Core Features</span>
+            <h2 class="section-title">街歩きが楽しくなる 6 つの仕掛け</h2>
+            <p class="section-desc">
+              ただのランダムお題帳ではなく、矛盾するルールの排他制御や現在地ワンショット距離判定、地図レイヤー強調まで丁寧に作り込まれています。
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">🎯</div>
+              <h3>賢いランダム抽選＆ピン留め</h3>
+              <p>
+                縛り数は <code>1〜8</code> 個から選択可能。同一カテゴリの重複防止、相反するルールの排他制御（<code>excludes</code>）、直近履歴の重複抑制を備え、気に入った枠だけピン留めして残りをリロールできます。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">🕵️</div>
+              <h3>3 種の公開モードで遊び方自在</h3>
+              <p>
+                リアルタイム採点の「オープン」、抽象的なヒントだけで歩く「条件秘匿（ヒント）」、すべてを <code>？？？</code> で隠して終了後に一括開示＋振り返り採点する「完全シークレット」を用意。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">⚙️</div>
+              <h3>4 種の純粋関数判定機 (Evaluator)</h3>
+              <p>
+                <code>manual</code>（達成/違反＋Undo）、<code>counter</code>（目標加点・上限超過自動減点）、<code>location_check</code>（登録した馴染み場所との Haversine 距離判定）、<code>session_rule</code>（経過時間・完走）の4種で的確に採点します。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">🗺️</div>
+              <h3>鉄道網＆河川を強調した無料地図</h3>
+              <p>
+                MapLibre GL JS と API キー不要の OpenFreeMap ベクタータイルを採用。街歩きの境界線になりやすい「鉄道網」と「河川・水辺」の2レイヤーをくっきり強調し、進行方向アイコンも切替可能です。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">✍️</div>
+              <h3>オリジナル縛りルールの追加</h3>
+              <p>
+                内蔵 37 件のカタログ閲覧に加え、自分だけの地元ルールやペア散歩ルールをブラウザ（<code>localStorage</code>）に追加して、そのまま抽選プールへ組み込めます。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">📦</div>
+              <h3>メモ出力・JSON連携・PWA対応</h3>
+              <p>
+                散歩結果のテキストメモコピーや、他ミニツール連携用 JSON（<code>handoffHint</code> 含む）の保存・復元に対応。Service Worker とマニフェストによりホーム画面からオフラインでも起動できます。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Difficulty Weights Table -->
+      <section class="section section--tinted">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Scoring Mechanics</span>
+            <h2 class="section-title">難易度ウェイトと判定システム</h2>
+            <p class="section-desc">
+              難易度ごとに加点と減点へ逆方向のウェイトを掛けることで、「ゆるく楽しむ日」も「シビアに挑む日」も心地よい手応えになります。
+            </p>
+          </div>
+
+          <div class="table-scroll reveal">
+            <table class="data-table">
+              <caption>Sanpo Quests 難易度別スコアウェイト一覧</caption>
+              <thead>
+                <tr>
+                  <th scope="col">難易度</th>
+                  <th scope="col">加点ウェイト</th>
+                  <th scope="col">減点ウェイト</th>
+                  <th scope="col">おすすめの気分・スタイル</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">ライト (<code>light</code>)</th>
+                  <td><code>× 0.8</code></td>
+                  <td><code>× 0.6</code></td>
+                  <td>違反ペナルティ控えめ。初めて遊ぶ日や、寄り道メインでのんびり歩きたい週末に。</td>
+                </tr>
+                <tr>
+                  <th scope="row">スタンダード (<code>standard</code>)</th>
+                  <td><code>× 1.0</code></td>
+                  <td><code>× 1.0</code></td>
+                  <td>標準バランス。ソロでもペアでも程よい緊張感と達成感を楽しめる基本設定。</td>
+                </tr>
+                <tr>
+                  <th scope="row">ハード (<code>hard</code>)</th>
+                  <td><code>× 1.4</code></td>
+                  <td><code>× 1.5</code></td>
+                  <td>ハイリスク・ハイリターン。シビアなルート制約や完全シークレットで高得点を狙う日に。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Category Catalog Explorer -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Rule Catalog (37 Built-in)</span>
+            <h2 class="section-title">5 カテゴリ・内蔵ルール図鑑（ピックアップ）</h2>
+            <p class="section-desc">
+              内蔵 37 件の中から代表的なルールをカテゴリ別に覗いてみましょう。アプリ本番では全 37 件の閲覧・除外カテゴリ指定・カスタム追加が可能です。
+            </p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-block-end:1.25rem;">
+            <div class="filter-pills" role="group" aria-label="ルールカテゴリ絞り込み">
+              <button type="button" class="filter-pill" data-catalog-filter="all" aria-pressed="true">すべて (10)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="route" aria-pressed="false">ルート (9件内蔵)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="waypoint" aria-pressed="false">立ち寄り (8件内蔵)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="constraint" aria-pressed="false">制約 (7件内蔵)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="pace_style" aria-pressed="false">ペース・スタイル (7件内蔵)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="time_area" aria-pressed="false">時間・エリア (6件内蔵)</button>
+            </div>
+            <span id="catalog-count" style="font-size:0.86rem; color:var(--text-muted);" role="status" aria-live="polite">10 件の代表ルールを表示中</span>
+          </div>
+
+          <ul class="catalog-list">
+            <li class="catalog-item" data-catalog-category="route">
+              <span class="catalog-item-title">鉄道線路をクロスしない</span>
+              <span class="catalog-item-hint">ヒント：鉄のラインのこちら側だけで完結</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ルート</span>
+                <span class="pt-bonus">+40 pt</span>
+                <span class="pt-penalty">-25 pt</span>
+              </div>
+            </li>
+            <li class="catalog-item" data-catalog-category="route">
+              <span class="catalog-item-title">大通り（片側2車線以上）を歩かない</span>
+              <span class="catalog-item-hint">ヒント：広い車道から一歩外れた道選び</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ルート</span>
+                <span class="pt-bonus">+35 pt</span>
+                <span class="pt-penalty">-20 pt</span>
+              </div>
+            </li>
+            <li class="catalog-item" data-catalog-category="waypoint">
+              <span class="catalog-item-title">パン屋に立ち寄る</span>
+              <span class="catalog-item-hint">ヒント：焼きたての香りを辿る寄り道</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">立ち寄り</span>
+                <span class="pt-bonus">+25 pt</span>
+                <span class="quest-cat-tag">manual</span>
+              </div>
+            </li>
+            <li class="catalog-item" data-catalog-category="waypoint">
+              <span class="catalog-item-title">史跡・寺社・記念碑を巡る</span>
+              <span class="catalog-item-hint">ヒント：土地の記憶に触れるスポット</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">立ち寄り</span>
+                <span class="pt-bonus">+20 pt</span>
+                <span class="quest-cat-tag">manual</span>
+              </div>
+            </li>
+            <li class="catalog-item" data-catalog-category="constraint">
+              <span class="catalog-item-title">立ち寄りは上限回数以内に抑える</span>
+              <span class="catalog-item-hint">ヒント：寄り道の回数にブレーキをかける</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">制約</span>
+                <span class="pt-penalty">-15 pt / 超過</span>
+                <span class="quest-cat-tag">counter</span>
+              </div>
+            </li>
+            <li class="catalog-item" data-catalog-category="constraint">
+              <span class="catalog-item-title">自治体境界を踏む回数に上限を設ける</span>
+              <span class="catalog-item-hint">ヒント：区市町村の境目を意識する境界戦</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">制約</span>
+                <span class="pt-penalty">-20 pt / 超過</span>
+                <span class="quest-cat-tag">counter</span>
+              </div>
+            </li>
+            <li class="catalog-item" data-catalog-category="pace_style">
+              <span class="catalog-item-title">目線を上げて建物の意匠・看板を見つける</span>
+              <span class="catalog-item-hint">ヒント：2階以上にある街のディテール探し</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ペース・スタイル</span>
+                <span class="pt-bonus">+30 pt</span>
+                <span class="quest-cat-tag">counter</span>
+              </div>
+            </li>
+            <li class="catalog-item" data-catalog-category="pace_style">
+              <span class="catalog-item-title">交差点ごとに交互に進行方向を選ぶ</span>
+              <span class="catalog-item-hint">ヒント：2人の直感を交互につなぐ即興ルート</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ペース・スタイル</span>
+                <span class="pt-bonus">+20 pt</span>
+                <span class="quest-cat-tag">pair対応</span>
+              </div>
+            </li>
+            <li class="catalog-item" data-catalog-category="time_area">
+              <span class="catalog-item-title">よく通る場所・最寄り駅に近づかない</span>
+              <span class="catalog-item-hint">ヒント：生活圏の重力から抜け出す距離チェック</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">時間・エリア</span>
+                <span class="pt-bonus">+25 pt</span>
+                <span class="quest-cat-tag">location_check</span>
+              </div>
+            </li>
+            <li class="catalog-item" data-catalog-category="time_area">
+              <span class="catalog-item-title">未踏の街区・路地を開拓する</span>
+              <span class="catalog-item-hint">ヒント：まだ足跡のないブロックを塗りつぶす</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">時間・エリア</span>
+                <span class="pt-bonus">+40 pt</span>
+                <span class="quest-cat-tag">counter</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- How to Play -->
+      <section class="section section--tinted">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">How to Play</span>
+            <h2 class="section-title">3 タブで完結するシンプルな遊び方</h2>
+          </div>
+
+          <ol class="workflow-steps">
+            <li class="workflow-step reveal">
+              <span class="step-num">1</span>
+              <h3>抽選・編成タブ</h3>
+              <p>
+                縛り数・難易度・公開モード・同行形態（ソロ／ペア）・除外カテゴリを選んで抽選。気に入った枠をピン留めして再抽選したり、「馴染み場所」に最寄り駅を登録したりできます。
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <span class="step-num">2</span>
+              <h3>散歩中タブ</h3>
+              <p>
+                「この縛りで散歩をスタート」で計測開始。カード上のボタンで達成・違反・カウント・現在地チェックを記録（Undo対応）。鉄道と河川が強調されたエリアマップもワンタップで確認できます。
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <span class="step-num">3</span>
+              <h3>結果・履歴タブ</h3>
+              <p>
+                「散歩を終了」すると最終スコアが確定し、ブラインド時は全ルールが一括開示されます。振り返り自己採点の微調整や、散歩メモ・連携用 JSON のコピー／ダウンロードができます。
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Tech Specs & Cross-link -->
+      <section class="section">
+        <div class="container" style="display:grid; gap:2.5rem;">
+          <div class="reveal" style="display:grid; gap:1.5rem;">
+            <div class="section-head" style="margin-block-end:0;">
+              <span class="section-kicker">Specs &amp; Privacy</span>
+              <h2 class="section-title">仕様とプライバシー設計</h2>
+            </div>
+
+            <div class="privacy-banner" role="note" aria-label="プライバシーと安心設計">
+              <div class="privacy-banner-icon" aria-hidden="true">🔒</div>
+              <div class="privacy-banner-body">
+                <h3>サーバーへ場所情報や散歩記録を送らないから、安心して使えます</h3>
+                <p>
+                  Sanpo Quests はバックエンドサーバーを持たない完全クライアント完結型です。サーバーと通信して現在地・生活圏・散歩ログを収集・保存することは一切ありません。
+                </p>
+                <ul class="privacy-banner-points">
+                  <li>現在地チェック（<code>location_check</code>）はボタンを押した瞬間だけ端末内で距離計算するワンショット方式で、位置情報を外部へ送信しません</li>
+                  <li>登録した「馴染み場所」・カスタムルール・履歴はすべてお使いのブラウザ内（<code>localStorage</code>）のみに保存されます</li>
+                  <li>※地図ビューを開いたときのみ、地図表示のため公開ベクタータイル（OpenFreeMap）を受信します</li>
+                </ul>
+              </div>
+            </div>
+
+            <dl class="spec-grid">
+              <div class="spec-item">
+                <dt>公開 URL</dt>
+                <dd><a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">daikihi.github.io/sanpo-quests/ ↗</a></dd>
+              </div>
+              <div class="spec-item">
+                <dt>データ保存先</dt>
+                <dd>ブラウザ内 <code>localStorage</code> のみ（サーバー保存なし）</dd>
+              </div>
+              <div class="spec-item">
+                <dt>位置情報の扱い</dt>
+                <dd>ワンショット取得・端末内計算のみ（外部送信なし）</dd>
+              </div>
+              <div class="spec-item">
+                <dt>技術構成</dt>
+                <dd>TypeScript / Vite / MapLibre GL JS / Vitest</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="callout-box callout-box--rewards reveal">
+            <div>
+              <span class="badge badge--rewards" style="margin-block-end:0.5rem;">あわせて使いたい姉妹ツール</span>
+              <h3>歩き終えたら「さんぽご褒美シミュレータ」へ</h3>
+              <p>
+                クエストを終えてゴールしたら、歩いた距離と浮いた交通費をご褒美枠へ換算。水分・飴・グミの補給代は別枠扱いなので、気持ちよくカフェやパン屋へ寄り道できます。
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+              <a class="btn btn-rewards" href="../rewards/index.html">ご褒美シミュレータを見る</a>
+              <a class="btn btn-quests" href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">Quests を開く ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="site-logo" href="../../index.html" style="margin-block-end:0.75rem;">
+              <img src="../../assets/favicon.svg" alt="" width="28" height="28" />
+              <span>sanpo</span>
+            </a>
+            <p style="color:var(--text-secondary); font-size:0.9rem; max-inline-size:24rem;">
+              週末の街歩きをちょっと面白くする、オープンソースの散歩ミニツール群。
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer-title">紹介ページ</h2>
+            <ul class="footer-links">
+              <li><a href="../../index.html">ホーム（ポータル）</a></li>
+              <li><a href="./index.html">Sanpo Quests 紹介ページ</a></li>
+              <li><a href="../rewards/index.html">さんぽご褒美シミュレータ 紹介ページ</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-title">公開アプリ・リポジトリ</h2>
+            <ul class="footer-links">
+              <li><a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">Sanpo Quests アプリ ↗</a></li>
+              <li><a href="https://daikihi.github.io/sanpo-rewards/" target="_blank" rel="noopener noreferrer">ご褒美シミュレータ アプリ ↗</a></li>
+              <li><a href="https://github.com/daikihi/sanpo-quests" target="_blank" rel="noopener noreferrer">daikihi/sanpo-quests (GitHub) ↗</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>MIT License — sanpo project</span>
+          <span>Sanpo Quests · Privacy-first SPA / PWA</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

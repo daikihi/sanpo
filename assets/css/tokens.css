@@ -1,0 +1,278 @@
+/* ==========================================================================
+   sanpo Design Tokens
+   Harmonizing Sanpo Quests (warm stone + deep forest) and
+   Sanpo Rewards (botanical mint + terracotta) with automatic light/dark mode.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw palette tokens — Light */
+  --bg-page-light: #f6f6f1;
+  --bg-tint-light: #e8f2ec;
+  --surface-light: #ffffff;
+  --surface-soft-light: #f0f2ec;
+  --surface-elevated-light: #ffffff;
+
+  --text-primary-light: #19241f;
+  --text-secondary-light: #475850;
+  --text-muted-light: #5c6e66;
+
+  --border-subtle-light: #dce2db;
+  --border-strong-light: #bec9c1;
+
+  --brand-light: #1b5e4b;
+  --brand-hover-light: #14493a;
+  --brand-soft-light: #e4f2ec;
+  --brand-ink-light: #134a3a;
+  --on-brand-light: #ffffff;
+
+  --quests-accent-light: #0f766e;
+  --quests-soft-light: #e3f4f1;
+  --quests-rail-light: #c2410c;
+  --quests-water-light: #0369a1;
+  --quests-secret-light: #4338ca;
+  --quests-secret-soft-light: #e8ecff;
+
+  --rewards-accent-light: #c74b1d;
+  --rewards-soft-light: #fff3ec;
+  --rewards-green-light: #1d7a4c;
+  --rewards-green-soft-light: #e6f5ed;
+  --rewards-amber-light: #9a5d00;
+  --rewards-amber-soft-light: #fff8e6;
+  --rewards-fare-light: #1a6994;
+  --rewards-fare-soft-light: #eaf6fc;
+
+  --bonus-light: #15803d;
+  --bonus-soft-light: #dcfce7;
+  --penalty-light: #be123c;
+  --penalty-soft-light: #ffe4e6;
+  --hint-light: #92400e;
+  --hint-soft-light: #fef3c7;
+
+  --shadow-card-light: 0 2px 14px rgb(25 36 31 / 0.06);
+  --shadow-card-hover-light: 0 12px 30px rgb(25 36 31 / 0.11);
+  --shadow-popover-light: 0 14px 36px rgb(25 36 31 / 0.16);
+  --header-bg-light: rgb(246 246 241 / 0.86);
+
+  /* Raw palette tokens — Dark */
+  --bg-page-dark: #111715;
+  --bg-tint-dark: #17241e;
+  --surface-dark: #19221e;
+  --surface-soft-dark: #212d28;
+  --surface-elevated-dark: #22302a;
+
+  --text-primary-dark: #eef3ef;
+  --text-secondary-dark: #b6c7be;
+  --text-muted-dark: #93a79c;
+
+  --border-subtle-dark: #2c3c35;
+  --border-strong-dark: #43594f;
+
+  --brand-dark: #58c99a;
+  --brand-hover-dark: #74d8ae;
+  --brand-soft-dark: #18352a;
+  --brand-ink-dark: #8ee5be;
+  --on-brand-dark: #0e1a15;
+
+  --quests-accent-dark: #4fd1c5;
+  --quests-soft-dark: #153433;
+  --quests-rail-dark: #fb923c;
+  --quests-water-dark: #56bdf4;
+  --quests-secret-dark: #a5b4fc;
+  --quests-secret-soft-dark: #23264a;
+
+  --rewards-accent-dark: #f2946d;
+  --rewards-soft-dark: #342119;
+  --rewards-green-dark: #6ad3a0;
+  --rewards-green-soft-dark: #173326;
+  --rewards-amber-dark: #f0be5b;
+  --rewards-amber-soft-dark: #312714;
+  --rewards-fare-dark: #72c4eb;
+  --rewards-fare-soft-dark: #162b36;
+
+  --bonus-dark: #6ee7a0;
+  --bonus-soft-dark: #153322;
+  --penalty-dark: #fda4af;
+  --penalty-soft-dark: #3b1721;
+  --hint-dark: #fcd34d;
+  --hint-soft-dark: #352912;
+
+  --shadow-card-dark: 0 4px 18px rgb(0 0 0 / 0.32);
+  --shadow-card-hover-dark: 0 14px 34px rgb(0 0 0 / 0.48);
+  --shadow-popover-dark: 0 18px 42px rgb(0 0 0 / 0.56);
+  --header-bg-dark: rgb(17 23 21 / 0.86);
+
+  /* Semantic tokens — default Light + prefers-color-scheme fallback */
+  --bg-page: var(--bg-page-light);
+  --bg-tint: var(--bg-tint-light);
+  --surface: var(--surface-light);
+  --surface-soft: var(--surface-soft-light);
+  --surface-elevated: var(--surface-elevated-light);
+
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+
+  --brand: var(--brand-light);
+  --brand-hover: var(--brand-hover-light);
+  --brand-soft: var(--brand-soft-light);
+  --brand-ink: var(--brand-ink-light);
+  --on-brand: var(--on-brand-light);
+
+  --quests-accent: var(--quests-accent-light);
+  --quests-soft: var(--quests-soft-light);
+  --quests-rail: var(--quests-rail-light);
+  --quests-water: var(--quests-water-light);
+  --quests-secret: var(--quests-secret-light);
+  --quests-secret-soft: var(--quests-secret-soft-light);
+
+  --rewards-accent: var(--rewards-accent-light);
+  --rewards-soft: var(--rewards-soft-light);
+  --rewards-green: var(--rewards-green-light);
+  --rewards-green-soft: var(--rewards-green-soft-light);
+  --rewards-amber: var(--rewards-amber-light);
+  --rewards-amber-soft: var(--rewards-amber-soft-light);
+  --rewards-fare: var(--rewards-fare-light);
+  --rewards-fare-soft: var(--rewards-fare-soft-light);
+
+  --bonus: var(--bonus-light);
+  --bonus-soft: var(--bonus-soft-light);
+  --penalty: var(--penalty-light);
+  --penalty-soft: var(--penalty-soft-light);
+  --hint: var(--hint-light);
+  --hint-soft: var(--hint-soft-light);
+
+  --shadow-card: var(--shadow-card-light);
+  --shadow-card-hover: var(--shadow-card-hover-light);
+  --shadow-popover: var(--shadow-popover-light);
+  --header-bg: var(--header-bg-light);
+
+  /* Layout & typography scale */
+  --target-size: 40px;
+  --header-height: 4.25rem;
+  --container-max: 72rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  --font-sans:
+    "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic UI",
+    "Noto Sans JP",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  --font-mono:
+    ui-monospace,
+    "SFMono-Regular",
+    Menlo,
+    Consolas,
+    monospace;
+
+  @media (prefers-color-scheme: dark) {
+    --bg-page: var(--bg-page-dark);
+    --bg-tint: var(--bg-tint-dark);
+    --surface: var(--surface-dark);
+    --surface-soft: var(--surface-soft-dark);
+    --surface-elevated: var(--surface-elevated-dark);
+
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+
+    --brand: var(--brand-dark);
+    --brand-hover: var(--brand-hover-dark);
+    --brand-soft: var(--brand-soft-dark);
+    --brand-ink: var(--brand-ink-dark);
+    --on-brand: var(--on-brand-dark);
+
+    --quests-accent: var(--quests-accent-dark);
+    --quests-soft: var(--quests-soft-dark);
+    --quests-rail: var(--quests-rail-dark);
+    --quests-water: var(--quests-water-dark);
+    --quests-secret: var(--quests-secret-dark);
+    --quests-secret-soft: var(--quests-secret-soft-dark);
+
+    --rewards-accent: var(--rewards-accent-dark);
+    --rewards-soft: var(--rewards-soft-dark);
+    --rewards-green: var(--rewards-green-dark);
+    --rewards-green-soft: var(--rewards-green-soft-dark);
+    --rewards-amber: var(--rewards-amber-dark);
+    --rewards-amber-soft: var(--rewards-amber-soft-dark);
+    --rewards-fare: var(--rewards-fare-dark);
+    --rewards-fare-soft: var(--rewards-fare-soft-dark);
+
+    --bonus: var(--bonus-dark);
+    --bonus-soft: var(--bonus-soft-dark);
+    --penalty: var(--penalty-dark);
+    --penalty-soft: var(--penalty-soft-dark);
+    --hint: var(--hint-dark);
+    --hint-soft: var(--hint-soft-dark);
+
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-card-hover: var(--shadow-card-hover-dark);
+    --shadow-popover: var(--shadow-popover-dark);
+    --header-bg: var(--header-bg-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-tint: light-dark(var(--bg-tint-light), var(--bg-tint-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-soft: light-dark(var(--surface-soft-light), var(--surface-soft-dark));
+    --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+    --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+    --brand-ink: light-dark(var(--brand-ink-light), var(--brand-ink-dark));
+    --on-brand: light-dark(var(--on-brand-light), var(--on-brand-dark));
+
+    --quests-accent: light-dark(var(--quests-accent-light), var(--quests-accent-dark));
+    --quests-soft: light-dark(var(--quests-soft-light), var(--quests-soft-dark));
+    --quests-rail: light-dark(var(--quests-rail-light), var(--quests-rail-dark));
+    --quests-water: light-dark(var(--quests-water-light), var(--quests-water-dark));
+    --quests-secret: light-dark(var(--quests-secret-light), var(--quests-secret-dark));
+    --quests-secret-soft: light-dark(var(--quests-secret-soft-light), var(--quests-secret-soft-dark));
+
+    --rewards-accent: light-dark(var(--rewards-accent-light), var(--rewards-accent-dark));
+    --rewards-soft: light-dark(var(--rewards-soft-light), var(--rewards-soft-dark));
+    --rewards-green: light-dark(var(--rewards-green-light), var(--rewards-green-dark));
+    --rewards-green-soft: light-dark(var(--rewards-green-soft-light), var(--rewards-green-soft-dark));
+    --rewards-amber: light-dark(var(--rewards-amber-light), var(--rewards-amber-dark));
+    --rewards-amber-soft: light-dark(var(--rewards-amber-soft-light), var(--rewards-amber-soft-dark));
+    --rewards-fare: light-dark(var(--rewards-fare-light), var(--rewards-fare-dark));
+    --rewards-fare-soft: light-dark(var(--rewards-fare-soft-light), var(--rewards-fare-soft-dark));
+
+    --bonus: light-dark(var(--bonus-light), var(--bonus-dark));
+    --bonus-soft: light-dark(var(--bonus-soft-light), var(--bonus-soft-dark));
+    --penalty: light-dark(var(--penalty-light), var(--penalty-dark));
+    --penalty-soft: light-dark(var(--penalty-soft-light), var(--penalty-soft-dark));
+    --hint: light-dark(var(--hint-light), var(--hint-dark));
+    --hint-soft: light-dark(var(--hint-soft-light), var(--hint-soft-dark));
+
+    --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
