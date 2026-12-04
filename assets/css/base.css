@@ -144,7 +144,7 @@ button {
   block-size: 3px;
   z-index: 120;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--brand), var(--quests-accent), var(--rewards-accent));
+  background: linear-gradient(90deg, var(--quests-accent), var(--rewards-accent), var(--refresh-accent));
   transform-origin: 0 50%;
   transform: scaleX(0);
 }
@@ -436,6 +436,16 @@ button {
   transform: translateY(-1px);
 }
 
+.btn-refresh {
+  background: var(--refresh-accent);
+  color: var(--on-brand);
+}
+
+.btn-refresh:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
 .btn-secondary {
   background: var(--surface);
   color: var(--text-primary);
@@ -480,6 +490,11 @@ button {
   color: var(--rewards-accent);
 }
 
+.badge--refresh {
+  background: var(--refresh-soft);
+  color: var(--refresh-accent);
+}
+
 .badge--neutral {
   background: var(--surface-soft);
   color: var(--text-secondary);
@@ -504,6 +519,18 @@ button {
 @media (min-width: 56rem) {
   .card-grid--two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card-grid--three {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 62rem) {
+  .card-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

@@ -109,6 +109,26 @@ const SAMPLE_RULES = [
     basePenalty: 15,
     evaluator: "counter",
   },
+  {
+    id: "pace-license-plate-regional",
+    category: "pace_style",
+    title: "近県外ナンバープレートを発見する",
+    hintTitle: "少し遠くから来た車を街角で見つける",
+    description: "生活圏の隣接都府県よりも遠い地域ナンバーの車を見つける（2段階遠方ナンバーの初級枠）。",
+    baseBonus: 15,
+    basePenalty: 0,
+    evaluator: "manual",
+  },
+  {
+    id: "pace-license-plate-far-island",
+    category: "pace_style",
+    title: "超遠方・離島ナンバープレートを発見する",
+    hintTitle: "はるばる海や山を越えてきた希少ナンバー探し",
+    description: "北海道・九州・沖縄・離島など遠隔地の希少ナンバープレートを発見するレア加点枠。",
+    baseBonus: 35,
+    basePenalty: 0,
+    evaluator: "manual",
+  },
 ];
 
 function pickDistinctCategoryRules(count = 3) {

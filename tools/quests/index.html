@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="週末ウォークにランダムな縛りルールとスコアメイクを添える完全フロントエンド完結型 SPA / PWA「Sanpo Quests」の公式紹介ページ。3種の公開モードや難易度ウェイトをその場で試せます。"
+      content="週末ウォークにランダムな縛りルールとスコアメイク、おかわり、独立地図タブ・徒歩距離計測、振り返りマップを添える完全フロントエンド完結型 SPA / PWA「Sanpo Quests」の公式紹介ページ。"
     />
     <title>Sanpo Quests — 週末ウォーク縛りルールジェネレータ | sanpo</title>
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
@@ -46,6 +46,7 @@
             <li><a href="../../index.html">ホーム</a></li>
             <li><a href="./index.html" aria-current="page">Sanpo Quests</a></li>
             <li><a href="../rewards/index.html">ご褒美シミュレータ</a></li>
+            <li><a href="../refresh/index.html">さんぽリフレッシュ</a></li>
             <li><a href="https://github.com/daikihi/sanpo-quests" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
           </ul>
         </nav>
@@ -66,7 +67,7 @@
           <div>
             <div class="hero-eyebrow">
               <span aria-hidden="true">🧭</span>
-              <span>SPA / PWA ・ 完全フロントエンド完結</span>
+              <span>SPA / PWA (v0.2) ・ 完全フロントエンド完結</span>
             </div>
             <h1 id="main-heading" class="hero-title" tabindex="-1">
               <span class="hero-title-accent--quests">Sanpo Quests</span><br />
@@ -74,7 +75,7 @@
             </h1>
             <p class="hero-lead">
               いつもの街並みも「鉄道線路をクロスしない」「パン屋に立ち寄る」などのランダムな縛りルールを添えるだけで、新しい発見に満ちた冒険へ変わります。
-              オープン／ヒント／完全シークレットの3モードと無料地図ビューで、ソロでもペアでも遊べる散歩ツールです。
+              道中の<strong>おかわり（追加／入れ替え）</strong>、地上鉄道・地下鉄点線・現在地を表示する<strong>独立地図タブ</strong>、徒歩距離計測＆電車ワープ区切り、振り返りマップ連動まで備えた散歩ツールです。
             </p>
             <div class="hero-actions">
               <a
@@ -96,70 +97,85 @@
               </a>
             </div>
             <ul class="hero-meta-list" aria-label="Sanpo Questsのハイライト">
-              <li><span aria-hidden="true">🔒</span> 場所情報・記録はサーバーへ一切送信なし</li>
-              <li><span aria-hidden="true">🎲</span> 5カテゴリ・内蔵37ルール＋カスタム追加</li>
-              <li><span aria-hidden="true">🗺️</span> MapLibre + OpenFreeMap（APIキー不要）</li>
-              <li><span aria-hidden="true">📱</span> ホーム画面追加・オフライン動作（PWA）</li>
+              <li><span aria-hidden="true">🔒</span> 位置情報・経路は端末内完結（外部送信なし）</li>
+              <li><span aria-hidden="true">🎲</span> 5カテゴリ・内蔵39ルール＋おかわり＆カスタム</li>
+              <li><span aria-hidden="true">🗺️</span> 独立地図タブ（地上鉄道・地下鉄点線・河川・現在地）</li>
+              <li><span aria-hidden="true">🔗</span> ご褒美シミュレータへの自動取り込み連携対応</li>
             </ul>
           </div>
 
           <div class="hero-visual">
-            <svg viewBox="0 0 560 400" role="img" aria-labelledby="quests-hero-svg-title">
-              <title id="quests-hero-svg-title">Sanpo Questsのアプリ画面イメージ：鉄道と河川を強調した地図と3つの縛りカード</title>
-              <rect width="560" height="400" rx="18" fill="#f5f4ef" />
+            <svg viewBox="0 0 560 404" role="img" aria-labelledby="quests-hero-svg-title">
+              <title id="quests-hero-svg-title">Sanpo Questsのアプリ画面イメージ：地上鉄道・地下鉄点線・河川・現在地精度リング・徒歩経路を表示する地図と縛りカード、4タブナビゲーション</title>
+              <rect width="560" height="404" rx="18" fill="#f5f4ef" />
               <!-- Top bar -->
-              <rect x="20" y="20" width="520" height="44" rx="12" fill="#1b5e4b" />
-              <text x="38" y="47" font-size="15" font-weight="800" fill="#ffffff">Sanpo Quests</text>
-              <rect x="330" y="30" width="90" height="24" rx="12" fill="#144a3b" />
-              <text x="375" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#d9efe6">スコア +85 pt</text>
-              <rect x="428" y="30" width="96" height="24" rx="12" fill="#fef3c7" />
-              <text x="476" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">01:12:40</text>
+              <rect x="20" y="18" width="520" height="44" rx="12" fill="#1b5e4b" />
+              <text x="38" y="45" font-size="15" font-weight="800" fill="#ffffff">Sanpo Quests</text>
+              <rect x="260" y="28" width="84" height="24" rx="12" fill="#144a3b" />
+              <text x="302" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d9efe6">徒歩 6.2 km</text>
+              <rect x="350" y="28" width="86" height="24" rx="12" fill="#144a3b" />
+              <text x="393" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d9efe6">スコア +85 pt</text>
+              <rect x="442" y="28" width="84" height="24" rx="12" fill="#fef3c7" />
+              <text x="484" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">01:12:40</text>
 
               <!-- Map preview pane -->
-              <g transform="translate(20, 80)">
-                <rect width="248" height="248" rx="14" fill="#eceae2" stroke="#dedbd0" stroke-width="1.5" />
-                <!-- Street grid subtle -->
-                <path d="M24 55H224M24 115H224M24 175H224M80 20V228M165 20V228" stroke="#d4d0c5" stroke-width="1.2" />
+              <g transform="translate(20, 76)">
+                <rect width="248" height="252" rx="14" fill="#eceae2" stroke="#dedbd0" stroke-width="1.5" />
+                <path d="M24 55H224M24 115H224M24 175H224M80 20V232M165 20V232" stroke="#d4d0c5" stroke-width="1.2" />
                 <!-- River layer -->
-                <path d="M18 210 C 75 180, 120 150, 168 122 C 202 102, 224 72, 236 32" fill="none" stroke="#0284c7" stroke-width="11" stroke-linecap="round" opacity="0.65" />
-                <!-- Railway layer -->
-                <path d="M18 76 L234 196" fill="none" stroke="#c2410c" stroke-width="4" stroke-dasharray="9 6" />
-                <!-- Current location & home radius -->
-                <circle cx="96" cy="148" r="28" fill="#1b5e4b" fill-opacity="0.14" stroke="#1b5e4b" stroke-dasharray="4 3" />
-                <circle cx="96" cy="148" r="7" fill="#1b5e4b" stroke="#ffffff" stroke-width="3" />
+                <path d="M18 214 C 75 184, 120 154, 168 126 C 202 106, 224 74, 236 34" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round" opacity="0.58" />
+                <!-- Ground rail + Subway dashed -->
+                <path d="M18 76 L234 196" fill="none" stroke="#c2410c" stroke-width="3.8" stroke-dasharray="9 6" />
+                <path d="M22 162 L232 94" fill="none" stroke="#0369a1" stroke-width="2.5" stroke-dasharray="4 5" />
+                <!-- Walking track + event pins -->
+                <path d="M46 218 C 68 188, 76 168, 98 148 C 122 128, 138 118, 164 110" fill="none" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round" />
+                <!-- Transit warp dotted line -->
+                <path d="M164 110 L204 72" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="3 4" />
+                <!-- Current location & GPS accuracy ring -->
+                <circle cx="98" cy="148" r="24" fill="#0f766e" fill-opacity="0.16" stroke="#0f766e" stroke-dasharray="4 3" />
+                <circle cx="98" cy="148" r="6.5" fill="#0f766e" stroke="#ffffff" stroke-width="3" />
+                <!-- Achievement pin -->
+                <circle cx="164" cy="110" r="6" fill="#15803d" stroke="#ffffff" stroke-width="2" />
                 <!-- Legend badges -->
-                <rect x="12" y="12" width="76" height="24" rx="12" fill="#ffffff" />
-                <circle cx="26" cy="24" r="4" fill="#c2410c" />
-                <text x="36" y="28" font-size="10.5" font-weight="700" fill="#1a2420">鉄道網</text>
-                <rect x="94" y="12" width="90" height="24" rx="12" fill="#ffffff" />
-                <circle cx="108" cy="24" r="4" fill="#0284c7" />
-                <text x="118" y="28" font-size="10.5" font-weight="700" fill="#1a2420">河川・水辺</text>
+                <rect x="10" y="10" width="66" height="22" rx="11" fill="#ffffff" />
+                <circle cx="22" cy="21" r="3.5" fill="#c2410c" />
+                <text x="30" y="25" font-size="9.5" font-weight="700" fill="#1a2420">地上鉄道</text>
+                <rect x="80" y="10" width="64" height="22" rx="11" fill="#ffffff" />
+                <circle cx="92" cy="21" r="3.5" fill="#0369a1" />
+                <text x="100" y="25" font-size="9.5" font-weight="700" fill="#1a2420">地下鉄</text>
+                <rect x="148" y="10" width="54" height="22" rx="11" fill="#ffffff" />
+                <circle cx="160" cy="21" r="3.5" fill="#0284c7" />
+                <text x="168" y="25" font-size="9.5" font-weight="700" fill="#1a2420">河川</text>
+                <!-- Bottom HUD pill -->
+                <rect x="12" y="216" width="224" height="24" rx="8" fill="#ffffff" fill-opacity="0.94" />
+                <text x="22" y="232" font-size="9.5" font-weight="700" fill="#1b5e4b">📍 現在地表示中 (±12m) • 🚃 ワープ区切り対応</text>
               </g>
 
               <!-- Right column: Quest Cards -->
-              <g transform="translate(284, 80)">
-                <rect width="256" height="76" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="1.5" />
-                <text x="14" y="24" font-size="10.5" font-weight="700" fill="#15803d">達成済み • +25 pt</text>
-                <text x="14" y="46" font-size="13" font-weight="800" fill="#1a2420">パン屋に立ち寄る</text>
-                <text x="14" y="65" font-size="11" fill="#4c5b54">manual 判定 • 1 / 2 回達成（Undo可）</text>
+              <g transform="translate(284, 76)">
+                <rect width="256" height="78" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="1.5" />
+                <text x="14" y="23" font-size="10.5" font-weight="700" fill="#15803d">達成済み • 合計 +50 pt (2回)</text>
+                <text x="14" y="45" font-size="13" font-weight="800" fill="#1a2420">パン屋に立ち寄る</text>
+                <text x="14" y="65" font-size="10.5" fill="#4c5b54">manual 判定 • 振り返りマップにピン記録 ✓</text>
 
-                <rect y="86" width="256" height="76" rx="12" fill="#fef3c7" stroke="#92400e" stroke-width="1.5" />
+                <rect y="87" width="256" height="78" rx="12" fill="#fef3c7" stroke="#92400e" stroke-width="1.5" />
                 <text x="14" y="110" font-size="10.5" font-weight="700" fill="#92400e">条件秘匿（ヒントモード）</text>
                 <text x="14" y="132" font-size="13" font-weight="800" fill="#1a2420">鉄のラインのこちら側だけで完結</text>
-                <text x="14" y="151" font-size="11" fill="#6b4410">具体的な条件・配点はゴール後に開示</text>
+                <text x="14" y="152" font-size="10.5" fill="#6b4410">具体的な条件・配点はゴール後に開示</text>
 
-                <rect y="172" width="256" height="76" rx="12" fill="#ffffff" stroke="#dedbd0" stroke-width="1.5" />
-                <text x="14" y="196" font-size="10.5" font-weight="700" fill="#0f766e">location_check • ワンショット</text>
-                <text x="14" y="218" font-size="13" font-weight="800" fill="#1a2420">最寄り駅に近づかない</text>
-                <text x="14" y="237" font-size="11" fill="#4c5b54">Haversine 距離チェック：1.8 km 圏外 ✓</text>
+                <rect y="174" width="256" height="78" rx="12" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.5" />
+                <text x="14" y="197" font-size="10.5" font-weight="700" fill="#0f766e">おかわり（Add / Swap）対応</text>
+                <text x="14" y="219" font-size="13" font-weight="800" fill="#1a2420">超遠方・離島ナンバー発見</text>
+                <text x="14" y="239" font-size="10.5" fill="#144a3b">残り1枠以下ならペナルティなしで追加・入替！</text>
               </g>
 
-              <!-- Bottom 3-tab nav bar -->
-              <rect x="20" y="344" width="520" height="38" rx="12" fill="#ffffff" stroke="#dedbd0" stroke-width="1.2" />
-              <text x="106" y="367" text-anchor="middle" font-size="11.5" font-weight="700" fill="#697770">1. 抽選・編成</text>
-              <rect x="210" y="349" width="140" height="28" rx="9" fill="#e6f2ee" />
-              <text x="280" y="367" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1b5e4b">2. 散歩中</text>
-              <text x="454" y="367" text-anchor="middle" font-size="11.5" font-weight="700" fill="#697770">3. 結果・履歴</text>
+              <!-- Bottom 4-tab nav bar -->
+              <rect x="20" y="344" width="520" height="40" rx="12" fill="#ffffff" stroke="#dedbd0" stroke-width="1.2" />
+              <text x="85" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#697770">1. 抽選・編成</text>
+              <rect x="155" y="350" width="114" height="28" rx="9" fill="#e6f2ee" />
+              <text x="212" y="368" text-anchor="middle" font-size="11" font-weight="800" fill="#1b5e4b">2. 散歩中</text>
+              <text x="340" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">3. 地図</text>
+              <text x="468" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#697770">4. 結果・履歴</text>
             </svg>
           </div>
         </div>
@@ -206,7 +222,7 @@
             <div class="demo-footnote">
               <span id="quests-demo-status" role="status" aria-live="polite"></span>
               <a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">
-                本番アプリで全37ルール＋カスタム追加を使う ↗
+                本番アプリで全39ルール＋おかわり・カスタム追加を使う ↗
               </a>
             </div>
           </div>
@@ -218,9 +234,9 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-kicker">Core Features</span>
-            <h2 class="section-title">街歩きが楽しくなる 6 つの仕掛け</h2>
+            <h2 class="section-title">街歩きがもっと楽しくなる 8 つの仕掛け</h2>
             <p class="section-desc">
-              ただのランダムお題帳ではなく、矛盾するルールの排他制御や現在地ワンショット距離判定、地図レイヤー強調まで丁寧に作り込まれています。
+              v0.2 のアップデートで、道中のおかわり・独立地図タブ・徒歩距離＆電車ワープ区切り・振り返りマップ連動まで大幅に進化しました。
             </p>
           </div>
 
@@ -234,6 +250,14 @@
             </article>
 
             <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">🔄</div>
+              <h3>道中の「おかわり」（追加 / 入れ替え）</h3>
+              <p>
+                早く達成できた日や歩きたりない日は途中でルールを追加・入れ替え可能。未達成が残り1枠以下ならペナルティなし、早期実行時はコスト（追加 <code>-5pt</code> / 入替 <code>-10pt</code>）が掛かり、減点済み枠のペナルティ回避も防止します。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
               <div class="feature-icon feature-icon--quests" aria-hidden="true">🕵️</div>
               <h3>3 種の公開モードで遊び方自在</h3>
               <p>
@@ -242,34 +266,42 @@
             </article>
 
             <article class="feature-card reveal">
-              <div class="feature-icon feature-icon--quests" aria-hidden="true">⚙️</div>
-              <h3>4 種の純粋関数判定機 (Evaluator)</h3>
-              <p>
-                <code>manual</code>（達成/違反＋Undo）、<code>counter</code>（目標加点・上限超過自動減点）、<code>location_check</code>（登録した馴染み場所との Haversine 距離判定）、<code>session_rule</code>（経過時間・完走）の4種で的確に採点します。
-              </p>
-            </article>
-
-            <article class="feature-card reveal">
               <div class="feature-icon feature-icon--quests" aria-hidden="true">🗺️</div>
-              <h3>鉄道網＆河川を強調した無料地図</h3>
+              <h3>独立「地図タブ」＆現在地追従</h3>
               <p>
-                MapLibre GL JS と API キー不要の OpenFreeMap ベクタータイルを採用。街歩きの境界線になりやすい「鉄道網」と「河川・水辺」の2レイヤーをくっきり強調し、進行方向アイコンも切替可能です。
+                MapLibre GL JS + OpenFreeMap（APIキー不要）を採用。地上鉄道・地下鉄（点線）・河川・水辺を強調し、現在地マーカー・GPS精度リング・現在地追従コントロールと、スコア＆徒歩距離の HUD を常時表示します。
               </p>
             </article>
 
             <article class="feature-card reveal">
-              <div class="feature-icon feature-icon--quests" aria-hidden="true">✍️</div>
-              <h3>オリジナル縛りルールの追加</h3>
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">🚃</div>
+              <h3>徒歩距離計測＆電車ワープ区間区切り</h3>
               <p>
-                内蔵 37 件のカタログ閲覧に加え、自分だけの地元ルールやペア散歩ルールをブラウザ（<code>localStorage</code>）に追加して、そのまま抽選プールへ組み込めます。
+                移動経路から Haversine 公式で徒歩距離を自動計算。途中で電車移動したいときは「電車移動で区切る」ボタン、または大ジャンプ検知バナーでワープ区間として分離し、徒歩距離が水増しされません。
               </p>
             </article>
 
             <article class="feature-card reveal">
-              <div class="feature-icon feature-icon--quests" aria-hidden="true">📦</div>
-              <h3>メモ出力・JSON連携・PWA対応</h3>
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">📍</div>
+              <h3>振り返りマップ＆タイムライン連動</h3>
               <p>
-                散歩結果のテキストメモコピーや、他ミニツール連携用 JSON（<code>handoffHint</code> 含む）の保存・復元に対応。Service Worker とマニフェストによりホーム画面からオフラインでも起動できます。
+                散歩終了後は、達成・違反・メモなどのイベントを地図上の地点ピンと時系列タイムラインで連動表示。複数回達成ルールの合計スコア表記や、履歴の個別削除／全消去確認モーダルにも対応しています。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">⚙️</div>
+              <h3>4 種の判定機＆39内蔵ルール＋カスタム</h3>
+              <p>
+                <code>manual</code>・<code>counter</code>・<code>location_check</code>・<code>session_rule</code> の4種判定機を搭載。遠方ナンバー2段階ルールを含む39件に加え、オリジナル縛りルールをブラウザへ追加できます。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--quests" aria-hidden="true">🔗</div>
+              <h3>ご褒美シミュレータ連携＆PWA</h3>
+              <p>
+                散歩結果のテキストメモコピーや連携用 JSON（<code>handoffHint</code>・軌跡・徒歩距離含む）入出力に対応。姉妹ツール「さんぽご褒美シミュレータ」からワンタップで自動取り込みできます。
               </p>
             </article>
           </div>
@@ -327,23 +359,23 @@
       <section class="section">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-kicker">Rule Catalog (37 Built-in)</span>
+            <span class="section-kicker">Rule Catalog (39 Built-in)</span>
             <h2 class="section-title">5 カテゴリ・内蔵ルール図鑑（ピックアップ）</h2>
             <p class="section-desc">
-              内蔵 37 件の中から代表的なルールをカテゴリ別に覗いてみましょう。アプリ本番では全 37 件の閲覧・除外カテゴリ指定・カスタム追加が可能です。
+              内蔵 39 件の中から代表的なルールをカテゴリ別に覗いてみましょう。アプリ本番では全 39 件の閲覧・除外カテゴリ指定・おかわり・カスタム追加が可能です。
             </p>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-block-end:1.25rem;">
             <div class="filter-pills" role="group" aria-label="ルールカテゴリ絞り込み">
-              <button type="button" class="filter-pill" data-catalog-filter="all" aria-pressed="true">すべて (10)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="all" aria-pressed="true">すべて (12)</button>
               <button type="button" class="filter-pill" data-catalog-filter="route" aria-pressed="false">ルート (9件内蔵)</button>
               <button type="button" class="filter-pill" data-catalog-filter="waypoint" aria-pressed="false">立ち寄り (8件内蔵)</button>
               <button type="button" class="filter-pill" data-catalog-filter="constraint" aria-pressed="false">制約 (7件内蔵)</button>
-              <button type="button" class="filter-pill" data-catalog-filter="pace_style" aria-pressed="false">ペース・スタイル (7件内蔵)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="pace_style" aria-pressed="false">ペース・スタイル (9件内蔵)</button>
               <button type="button" class="filter-pill" data-catalog-filter="time_area" aria-pressed="false">時間・エリア (6件内蔵)</button>
             </div>
-            <span id="catalog-count" style="font-size:0.86rem; color:var(--text-muted);" role="status" aria-live="polite">10 件の代表ルールを表示中</span>
+            <span id="catalog-count" style="font-size:0.86rem; color:var(--text-muted);" role="status" aria-live="polite">12 件の代表ルールを表示中</span>
           </div>
 
           <ul class="catalog-list">
@@ -419,6 +451,24 @@
                 <span class="quest-cat-tag">pair対応</span>
               </div>
             </li>
+            <li class="catalog-item" data-catalog-category="pace_style">
+              <span class="catalog-item-title">近県外ナンバープレートを発見する</span>
+              <span class="catalog-item-hint">ヒント：少し遠くから来た車を街角で見つける</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ペース・スタイル</span>
+                <span class="pt-bonus">+15 pt</span>
+                <span class="quest-cat-tag">NEW・2段階</span>
+              </div>
+            </li>
+            <li class="catalog-item" data-catalog-category="pace_style">
+              <span class="catalog-item-title">超遠方・離島ナンバープレートを発見する</span>
+              <span class="catalog-item-hint">ヒント：はるばる海や山を越えてきた希少ナンバー探し</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ペース・スタイル</span>
+                <span class="pt-bonus">+35 pt</span>
+                <span class="quest-cat-tag">NEW・2段階</span>
+              </div>
+            </li>
             <li class="catalog-item" data-catalog-category="time_area">
               <span class="catalog-item-title">よく通る場所・最寄り駅に近づかない</span>
               <span class="catalog-item-hint">ヒント：生活圏の重力から抜け出す距離チェック</span>
@@ -446,29 +496,36 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-kicker">How to Play</span>
-            <h2 class="section-title">3 タブで完結するシンプルな遊び方</h2>
+            <h2 class="section-title">4 タブで完結するシンプルな遊び方</h2>
           </div>
 
-          <ol class="workflow-steps">
+          <ol class="workflow-steps workflow-steps--four">
             <li class="workflow-step reveal">
               <span class="step-num">1</span>
               <h3>抽選・編成タブ</h3>
               <p>
-                縛り数・難易度・公開モード・同行形態（ソロ／ペア）・除外カテゴリを選んで抽選。気に入った枠をピン留めして再抽選したり、「馴染み場所」に最寄り駅を登録したりできます。
+                縛り数・難易度・公開モード・同行形態（ソロ／ペア）・除外カテゴリを選んで抽選。ピン留め＆再抽選や「馴染み場所」の登録もここで行います。
               </p>
             </li>
             <li class="workflow-step reveal">
               <span class="step-num">2</span>
               <h3>散歩中タブ</h3>
               <p>
-                「この縛りで散歩をスタート」で計測開始。カード上のボタンで達成・違反・カウント・現在地チェックを記録（Undo対応）。鉄道と河川が強調されたエリアマップもワンタップで確認できます。
+                計測開始後、達成・違反・カウント・現在地チェックを記録（Undo対応）。途中で歩きたりなければ「おかわり（追加／入れ替え）」やメモ追加もできます。
               </p>
             </li>
             <li class="workflow-step reveal">
               <span class="step-num">3</span>
+              <h3>地図タブ</h3>
+              <p>
+                地上鉄道・地下鉄点線・河川・現在地マーカー＆精度リングを確認。徒歩経路の記録や「電車移動で区切る」ワープ操作、スコア＆徒歩距離 HUD を一覧できます。
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <span class="step-num">4</span>
               <h3>結果・履歴タブ</h3>
               <p>
-                「散歩を終了」すると最終スコアが確定し、ブラインド時は全ルールが一括開示されます。振り返り自己採点の微調整や、散歩メモ・連携用 JSON のコピー／ダウンロードができます。
+                終了でスコア確定＆シークレット一括開示。振り返りマップの地点ピンとタイムラインが連動し、散歩メモ出力やご褒美シミュレータ連携用 JSON の保存も可能です。
               </p>
             </li>
           </ol>
@@ -489,12 +546,12 @@
               <div class="privacy-banner-body">
                 <h3>サーバーへ場所情報や散歩記録を送らないから、安心して使えます</h3>
                 <p>
-                  Sanpo Quests はバックエンドサーバーを持たない完全クライアント完結型です。サーバーと通信して現在地・生活圏・散歩ログを収集・保存することは一切ありません。
+                  Sanpo Quests はバックエンドサーバーを持たない完全クライアント完結型です。サーバーと通信して現在地・移動経路・生活圏・散歩ログを収集・保存することは一切ありません。
                 </p>
                 <ul class="privacy-banner-points">
-                  <li>現在地チェック（<code>location_check</code>）はボタンを押した瞬間だけ端末内で距離計算するワンショット方式で、位置情報を外部へ送信しません</li>
-                  <li>登録した「馴染み場所」・カスタムルール・履歴はすべてお使いのブラウザ内（<code>localStorage</code>）のみに保存されます</li>
-                  <li>※地図ビューを開いたときのみ、地図表示のため公開ベクタータイル（OpenFreeMap）を受信します</li>
+                  <li>現在地マーカー・徒歩経路・距離チェック（<code>location_check</code>）はすべて端末内でのみ計算され、位置情報を外部へ送信しません</li>
+                  <li>登録した「馴染み場所」・カスタムルール・履歴（個別削除／全消去確認付き）はすべてお使いのブラウザ内（<code>localStorage</code>）のみに保存されます</li>
+                  <li>※地図タブ・振り返りマップを開いたときのみ、地図表示のため公開ベクタータイル（OpenFreeMap）を受信します</li>
                 </ul>
               </div>
             </div>
@@ -505,30 +562,31 @@
                 <dd><a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">daikihi.github.io/sanpo-quests/ ↗</a></dd>
               </div>
               <div class="spec-item">
-                <dt>データ保存先</dt>
-                <dd>ブラウザ内 <code>localStorage</code> のみ（サーバー保存なし）</dd>
+                <dt>データ保存・連携</dt>
+                <dd>ブラウザ内 <code>localStorage</code> ／ JSON入出力 ／ Rewards 自動取り込み対応</dd>
               </div>
               <div class="spec-item">
                 <dt>位置情報の扱い</dt>
-                <dd>ワンショット取得・端末内計算のみ（外部送信なし）</dd>
+                <dd>端末内計算・ローカル保存のみ（外部送信なし）</dd>
               </div>
               <div class="spec-item">
                 <dt>技術構成</dt>
-                <dd>TypeScript / Vite / MapLibre GL JS / Vitest</dd>
+                <dd>TypeScript / Vite / MapLibre GL JS / OpenFreeMap / Vitest</dd>
               </div>
             </dl>
           </div>
 
           <div class="callout-box callout-box--rewards reveal">
             <div>
-              <span class="badge badge--rewards" style="margin-block-end:0.5rem;">あわせて使いたい姉妹ツール</span>
-              <h3>歩き終えたら「さんぽご褒美シミュレータ」へ</h3>
+              <span class="badge badge--rewards" style="margin-block-end:0.5rem;">連携対応・姉妹ツール</span>
+              <h3>歩き終えたら「さんぽご褒美シミュレータ」へワンタップ取り込み</h3>
               <p>
-                クエストを終えてゴールしたら、歩いた距離と浮いた交通費をご褒美枠へ換算。水分・飴・グミの補給代は別枠扱いなので、気持ちよくカフェやパン屋へ寄り道できます。
+                クエストを終えてゴールしたら、徒歩距離と移動軌跡をそのままご褒美シミュレータへ取り込み可能。想定運賃が自動算出され、補給代別枠のまま気持ちよくご褒美タイムを楽しめます。
               </p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
               <a class="btn btn-rewards" href="../rewards/index.html">ご褒美シミュレータを見る</a>
+              <a class="btn btn-refresh" href="../refresh/index.html">さんぽリフレッシュを見る</a>
               <a class="btn btn-quests" href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">Quests を開く ↗</a>
             </div>
           </div>
@@ -545,7 +603,7 @@
               <span>sanpo</span>
             </a>
             <p style="color:var(--text-secondary); font-size:0.9rem; max-inline-size:24rem;">
-              週末の街歩きをちょっと面白くする、オープンソースの散歩ミニツール群。
+              週末の街歩きをちょっと面白く、心地よくするオープンソースの散歩ミニツール群。
             </p>
           </div>
 
@@ -555,6 +613,7 @@
               <li><a href="../../index.html">ホーム（ポータル）</a></li>
               <li><a href="./index.html">Sanpo Quests 紹介ページ</a></li>
               <li><a href="../rewards/index.html">さんぽご褒美シミュレータ 紹介ページ</a></li>
+              <li><a href="../refresh/index.html">さんぽリフレッシュ 紹介ページ</a></li>
             </ul>
           </div>
 
@@ -563,6 +622,7 @@
             <ul class="footer-links">
               <li><a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">Sanpo Quests アプリ ↗</a></li>
               <li><a href="https://daikihi.github.io/sanpo-rewards/" target="_blank" rel="noopener noreferrer">ご褒美シミュレータ アプリ ↗</a></li>
+              <li><a href="https://daikihi.github.io/sanpo-refresh-quests/" target="_blank" rel="noopener noreferrer">さんぽリフレッシュ アプリ ↗</a></li>
               <li><a href="https://github.com/daikihi/sanpo-quests" target="_blank" rel="noopener noreferrer">daikihi/sanpo-quests (GitHub) ↗</a></li>
             </ul>
           </div>

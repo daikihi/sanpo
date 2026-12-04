@@ -1,7 +1,8 @@
 /* ==========================================================================
    sanpo Design Tokens
-   Harmonizing Sanpo Quests (warm stone + deep forest) and
-   Sanpo Rewards (botanical mint + terracotta) with automatic light/dark mode.
+   Harmonizing Sanpo Quests (warm stone + deep forest),
+   Sanpo Rewards (botanical mint + terracotta), and
+   Sanpo Refresh Quests (warm linen + botanical sage) with automatic light/dark mode.
    ========================================================================== */
 
 :root {
@@ -42,6 +43,12 @@
   --rewards-amber-soft-light: #fff8e6;
   --rewards-fare-light: #1a6994;
   --rewards-fare-soft-light: #eaf6fc;
+
+  --refresh-accent-light: #3d6d58;
+  --refresh-soft-light: #e6f0ea;
+  --refresh-warm-light: #96662c;
+  --refresh-warm-soft-light: #f6ede0;
+  --refresh-linen-light: #f4efe6;
 
   --bonus-light: #15803d;
   --bonus-soft-light: #dcfce7;
@@ -91,6 +98,12 @@
   --rewards-fare-dark: #72c4eb;
   --rewards-fare-soft-dark: #162b36;
 
+  --refresh-accent-dark: #80c9a8;
+  --refresh-soft-dark: #193127;
+  --refresh-warm-dark: #dfb074;
+  --refresh-warm-soft-dark: #332718;
+  --refresh-linen-dark: #202723;
+
   --bonus-dark: #6ee7a0;
   --bonus-soft-dark: #153322;
   --penalty-dark: #fda4af;
@@ -138,6 +151,12 @@
   --rewards-amber-soft: var(--rewards-amber-soft-light);
   --rewards-fare: var(--rewards-fare-light);
   --rewards-fare-soft: var(--rewards-fare-soft-light);
+
+  --refresh-accent: var(--refresh-accent-light);
+  --refresh-soft: var(--refresh-soft-light);
+  --refresh-warm: var(--refresh-warm-light);
+  --refresh-warm-soft: var(--refresh-warm-soft-light);
+  --refresh-linen: var(--refresh-linen-light);
 
   --bonus: var(--bonus-light);
   --bonus-soft: var(--bonus-soft-light);
@@ -211,6 +230,12 @@
     --rewards-fare: var(--rewards-fare-dark);
     --rewards-fare-soft: var(--rewards-fare-soft-dark);
 
+    --refresh-accent: var(--refresh-accent-dark);
+    --refresh-soft: var(--refresh-soft-dark);
+    --refresh-warm: var(--refresh-warm-dark);
+    --refresh-warm-soft: var(--refresh-warm-soft-dark);
+    --refresh-linen: var(--refresh-linen-dark);
+
     --bonus: var(--bonus-dark);
     --bonus-soft: var(--bonus-soft-dark);
     --penalty: var(--penalty-dark);
@@ -259,6 +284,12 @@
     --rewards-amber-soft: light-dark(var(--rewards-amber-soft-light), var(--rewards-amber-soft-dark));
     --rewards-fare: light-dark(var(--rewards-fare-light), var(--rewards-fare-dark));
     --rewards-fare-soft: light-dark(var(--rewards-fare-soft-light), var(--rewards-fare-soft-dark));
+
+    --refresh-accent: light-dark(var(--refresh-accent-light), var(--refresh-accent-dark));
+    --refresh-soft: light-dark(var(--refresh-soft-light), var(--refresh-soft-dark));
+    --refresh-warm: light-dark(var(--refresh-warm-light), var(--refresh-warm-dark));
+    --refresh-warm-soft: light-dark(var(--refresh-warm-soft-light), var(--refresh-warm-soft-dark));
+    --refresh-linen: light-dark(var(--refresh-linen-light), var(--refresh-linen-dark));
 
     --bonus: light-dark(var(--bonus-light), var(--bonus-dark));
     --bonus-soft: light-dark(var(--bonus-soft-light), var(--bonus-soft-dark));

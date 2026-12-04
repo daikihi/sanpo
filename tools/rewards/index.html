@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="歩いたぶんだけご褒美がたまる週末おさんぽ手帳「さんぽご褒美シミュレータ（Sanpo Rewards）」の公式紹介ページ。補給コスト別枠設計や3種のご褒美換算をスライダーで体験できます。"
+      content="歩いたぶんだけご褒美がたまる週末おさんぽ手帳「さんぽご褒美シミュレータ（Sanpo Rewards）」の公式紹介ページ。補給コスト別枠設計、距離ベース想定運賃自動計算、ポチッ仮登録、MapLibre 軌跡マップ、Sanpo Quests 連携に対応。"
     />
     <title>さんぽご褒美シミュレータ（Sanpo Rewards） | sanpo</title>
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
@@ -46,6 +46,7 @@
             <li><a href="../../index.html">ホーム</a></li>
             <li><a href="../quests/index.html">Sanpo Quests</a></li>
             <li><a href="./index.html" aria-current="page">ご褒美シミュレータ</a></li>
+            <li><a href="../refresh/index.html">さんぽリフレッシュ</a></li>
             <li><a href="https://github.com/daikihi/sanpo-rewards" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
           </ul>
         </nav>
@@ -66,7 +67,7 @@
           <div>
             <div class="hero-eyebrow">
               <span aria-hidden="true">🍰</span>
-              <span>週末おさんぽ＆ご褒美手帳 ・ 端末内完結</span>
+              <span>週末おさんぽ＆ご褒美手帳 (v0.2) ・ 端末内完結</span>
             </div>
             <h1 id="main-heading" class="hero-title" tabindex="-1">
               <span class="hero-title-accent--rewards">さんぽご褒美シミュレータ</span><br />
@@ -74,7 +75,7 @@
             </h1>
             <p class="hero-lead">
               電車やバスに乗らずに歩いた「浮いた交通費」と距離を、カフェ・パン屋・積立などのご褒美へ自動換算。
-              <strong>水分・飴・グミなどの補給コストは別枠</strong>なので、熱中症対策や小休憩を我慢せずに思いきり歩けます。
+              <strong>水分・飴・グミなどの補給コストは別枠</strong>のまま、歩き中の<strong>ワンタップ「ポチッ」仮登録</strong>、距離からの想定運賃自動計算、<strong>MapLibre 軌跡マップ</strong>、さらに <strong>Sanpo Quests からのワンタップ取り込み</strong>にも対応しました。
             </p>
             <div class="hero-actions">
               <a
@@ -96,100 +97,102 @@
               </a>
             </div>
             <ul class="hero-meta-list" aria-label="さんぽご褒美シミュレータのハイライト">
-              <li><span aria-hidden="true">🔒</span> 場所情報・記録のサーバー通信なし（端末内完結）</li>
-              <li><span aria-hidden="true">💧</span> 補給代は別枠（ご褒美枠を減らさない）</li>
-              <li><span aria-hidden="true">📊</span> 歩数×お金の「おさんぽグラフ」</li>
-              <li><span aria-hidden="true">👀</span> サンプル10件で即お試し可能</li>
+              <li><span aria-hidden="true">🔒</span> 記録・位置情報はサーバー送信なし（端末内完結）</li>
+              <li><span aria-hidden="true">💧</span> 補給代は別枠 ＋ ⚡ ポチッ仮登録</li>
+              <li><span aria-hidden="true">🔗</span> Sanpo Quests 自動取り込み＆JSONインポート</li>
+              <li><span aria-hidden="true">🗺️</span> MapLibre 歩行軌跡・鉄道網マップ搭載</li>
             </ul>
           </div>
 
           <div class="hero-visual">
-            <svg viewBox="0 0 560 400" role="img" aria-labelledby="rewards-hero-svg-title">
-              <title id="rewards-hero-svg-title">さんぽご褒美シミュレータの画面イメージ：4つの集計カード、ご褒美換算パターン、歩数とお金のグラフ</title>
-              <rect width="560" height="400" rx="18" fill="#f7faf8" />
+            <svg viewBox="0 0 560 404" role="img" aria-labelledby="rewards-hero-svg-title">
+              <title id="rewards-hero-svg-title">さんぽご褒美シミュレータの画面イメージ：4つの集計カード、歩数とお金のグラフ、ポチッ仮登録とQuests連携パネル</title>
+              <rect width="560" height="404" rx="18" fill="#f7faf8" />
               <!-- Top banner -->
               <rect x="20" y="18" width="520" height="52" rx="14" fill="#ebf5f0" stroke="#dfe7e2" />
-              <text x="38" y="42" font-size="15" font-weight="800" fill="#1c2722">🚶 さんぽご褒美シミュレータ</text>
-              <text x="38" y="60" font-size="11" fill="#4e5e56">累積表示（全 10 件） • ブラウザ内 localStorage 完結</text>
+              <text x="38" y="41" font-size="14.5" font-weight="800" fill="#1c2722">🚶 さんぽご褒美シミュレータ</text>
+              <text x="38" y="59" font-size="10.5" fill="#4e5e56">累積表示 • Quests自動同期 &amp; 距離ベース運賃 (65円/km)</text>
               <rect x="372" y="30" width="152" height="28" rx="14" fill="#ffffff" stroke="#dfe7e2" />
-              <text x="448" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#1d7a4c">🎉 たっぷりご褒美OK</text>
+              <text x="448" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d7a4c">🎉 たっぷりご褒美OK</text>
 
               <!-- 4 KPI Cards -->
-              <g transform="translate(20, 84)">
-                <rect width="124" height="78" rx="12" fill="#eef7fc" stroke="#a7d0e6" stroke-width="1.3" />
-                <text x="12" y="24" font-size="10.5" font-weight="700" fill="#1a6994">🚃 浮いた交通費</text>
-                <text x="12" y="52" font-size="19" font-weight="800" fill="#1c2722">4,720 円</text>
-                <text x="12" y="68" font-size="9.5" fill="#4e5e56">グロス節約額</text>
+              <g transform="translate(20, 82)">
+                <rect width="124" height="76" rx="12" fill="#eef7fc" stroke="#a7d0e6" stroke-width="1.3" />
+                <text x="12" y="23" font-size="10" font-weight="700" fill="#1a6994">🚃 浮いた交通費</text>
+                <text x="12" y="50" font-size="18.5" font-weight="800" fill="#1c2722">4,720 円</text>
+                <text x="12" y="66" font-size="9.5" fill="#4e5e56">距離連動で自動算出</text>
 
-                <rect x="132" width="124" height="78" rx="12" fill="#fff4ee" stroke="#f0b59c" stroke-width="1.3" />
-                <text x="144" y="24" font-size="10.5" font-weight="700" fill="#c74b1d">🍰 ご褒美残余枠</text>
-                <text x="144" y="52" font-size="19" font-weight="800" fill="#1c2722">3,370 円</text>
-                <text x="144" y="68" font-size="9.5" fill="#4e5e56">使用済 1,350 円</text>
+                <rect x="132" width="124" height="76" rx="12" fill="#fff4ee" stroke="#f0b59c" stroke-width="1.3" />
+                <text x="144" y="23" font-size="10" font-weight="700" fill="#c74b1d">🍰 ご褒美残余枠</text>
+                <text x="144" y="50" font-size="18.5" font-weight="800" fill="#1c2722">3,370 円</text>
+                <text x="144" y="66" font-size="9.5" fill="#4e5e56">使用済 1,350 円</text>
 
-                <rect x="264" width="124" height="78" rx="12" fill="#fff9eb" stroke="#ebd089" stroke-width="1.3" />
-                <text x="276" y="24" font-size="10.5" font-weight="700" fill="#9a5d00">💧 補給コスト</text>
-                <text x="276" y="52" font-size="19" font-weight="800" fill="#1c2722">2,140 円</text>
-                <text x="276" y="68" font-size="9.5" fill="#4e5e56">別枠（減額対象外）</text>
+                <rect x="264" width="124" height="76" rx="12" fill="#fff9eb" stroke="#ebd089" stroke-width="1.3" />
+                <text x="276" y="23" font-size="10" font-weight="700" fill="#9a5d00">💧 補給コスト</text>
+                <text x="276" y="50" font-size="18.5" font-weight="800" fill="#1c2722">2,140 円</text>
+                <text x="276" y="66" font-size="9.5" fill="#4e5e56">別枠（減額対象外）</text>
 
-                <rect x="396" width="124" height="78" rx="12" fill="#e8f7ef" stroke="#9cd6b8" stroke-width="1.3" />
-                <text x="408" y="24" font-size="10.5" font-weight="700" fill="#1d7a4c">👟 歩数・距離</text>
-                <text x="408" y="52" font-size="17" font-weight="800" fill="#1c2722">116,900 歩</text>
-                <text x="408" y="68" font-size="9.5" fill="#4e5e56">83.5 km ・ 寄り道31</text>
+                <rect x="396" width="124" height="76" rx="12" fill="#e8f7ef" stroke="#9cd6b8" stroke-width="1.3" />
+                <text x="408" y="23" font-size="10" font-weight="700" fill="#1d7a4c">👟 歩数・距離</text>
+                <text x="408" y="50" font-size="16.5" font-weight="800" fill="#1c2722">116,900 歩</text>
+                <text x="408" y="66" font-size="9.5" fill="#4e5e56">83.5 km ・ 軌跡あり</text>
               </g>
 
               <!-- Chart Panel -->
-              <g transform="translate(20, 178)">
-                <rect width="332" height="202" rx="14" fill="#ffffff" stroke="#dfe7e2" stroke-width="1.3" />
-                <text x="16" y="28" font-size="12" font-weight="800" fill="#1c2722">📊 おさんぽグラフ（歩数 × お金）</text>
-                <!-- Gridlines -->
-                <line x1="20" y1="62" x2="312" y2="62" stroke="#edf2ee" />
-                <line x1="20" y1="104" x2="312" y2="104" stroke="#edf2ee" />
-                <line x1="20" y1="146" x2="312" y2="146" stroke="#dfe7e2" />
+              <g transform="translate(20, 172)">
+                <rect width="318" height="212" rx="14" fill="#ffffff" stroke="#dfe7e2" stroke-width="1.3" />
+                <text x="16" y="26" font-size="11.5" font-weight="800" fill="#1c2722">📊 おさんぽグラフ（歩数 × お金）</text>
+                <line x1="20" y1="60" x2="298" y2="60" stroke="#edf2ee" />
+                <line x1="20" y1="100" x2="298" y2="100" stroke="#edf2ee" />
+                <line x1="20" y1="140" x2="298" y2="140" stroke="#dfe7e2" />
                 <!-- Bars -->
-                <rect x="30" y="106" width="18" height="40" rx="3" fill="#1a6994" />
-                <rect x="50" y="128" width="10" height="18" rx="2" fill="#c48208" />
+                <rect x="28" y="102" width="17" height="38" rx="3" fill="#1a6994" />
+                <rect x="47" y="122" width="9" height="18" rx="2" fill="#c48208" />
 
-                <rect x="86" y="88" width="18" height="58" rx="3" fill="#1a6994" />
-                <rect x="106" y="120" width="10" height="26" rx="2" fill="#c48208" />
+                <rect x="82" y="84" width="17" height="56" rx="3" fill="#1a6994" />
+                <rect x="101" y="114" width="9" height="26" rx="2" fill="#c48208" />
 
-                <rect x="142" y="72" width="18" height="74" rx="3" fill="#1a6994" />
-                <rect x="162" y="114" width="10" height="32" rx="2" fill="#c48208" />
-                <rect x="174" y="102" width="10" height="44" rx="2" fill="#b83b72" />
+                <rect x="136" y="68" width="17" height="72" rx="3" fill="#1a6994" />
+                <rect x="155" y="108" width="9" height="32" rx="2" fill="#c48208" />
+                <rect x="166" y="96" width="9" height="44" rx="2" fill="#b83b72" />
 
-                <rect x="206" y="96" width="18" height="50" rx="3" fill="#1a6994" />
-                <rect x="226" y="126" width="10" height="20" rx="2" fill="#c48208" />
+                <rect x="198" y="92" width="17" height="48" rx="3" fill="#1a6994" />
+                <rect x="217" y="120" width="9" height="20" rx="2" fill="#c48208" />
 
-                <rect x="262" y="74" width="18" height="72" rx="3" fill="#1a6994" />
-                <rect x="282" y="118" width="10" height="28" rx="2" fill="#c48208" />
-                <rect x="294" y="100" width="10" height="46" rx="2" fill="#b83b72" />
+                <rect x="252" y="70" width="17" height="70" rx="3" fill="#1a6994" />
+                <rect x="271" y="112" width="9" height="28" rx="2" fill="#c48208" />
+                <rect x="282" y="94" width="9" height="46" rx="2" fill="#b83b72" />
 
                 <!-- Steps Polyline -->
-                <polyline points="42,102 98,84 156,56 218,92 276,62" fill="none" stroke="#1d7a4c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="42" cy="102" r="4" fill="#1d7a4c" />
-                <circle cx="98" cy="84" r="4" fill="#1d7a4c" />
-                <circle cx="156" cy="56" r="4.5" fill="#1d7a4c" />
-                <circle cx="218" cy="92" r="4" fill="#1d7a4c" />
-                <circle cx="276" cy="62" r="4.5" fill="#c74b1d" />
+                <polyline points="40,98 94,80 150,54 210,88 266,58" fill="none" stroke="#1d7a4c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="40" cy="98" r="4" fill="#1d7a4c" />
+                <circle cx="94" cy="80" r="4" fill="#1d7a4c" />
+                <circle cx="150" cy="54" r="4.5" fill="#1d7a4c" />
+                <circle cx="210" cy="88" r="4" fill="#1d7a4c" />
+                <circle cx="266" cy="58" r="4.5" fill="#c74b1d" />
 
-                <!-- Legend -->
-                <text x="20" y="182" font-size="10" fill="#4e5e56">● 歩数ライン　■ 浮いた運賃　■ 補給代　■ ご褒美支出</text>
+                <text x="18" y="170" font-size="9.5" fill="#4e5e56">● 歩数ライン　■ 浮いた運賃　■ 補給代　■ ご褒美支出</text>
+                <!-- Quests sync strip -->
+                <rect x="14" y="180" width="290" height="22" rx="7" fill="#e4f2ec" />
+                <text x="159" y="195" text-anchor="middle" font-size="10" font-weight="700" fill="#1b5e4b">🔗 Sanpo Quests 取り込み完了 → ご褒美枠へ即反映</text>
               </g>
 
-              <!-- Right side: Conversion pattern stack -->
-              <g transform="translate(366, 178)">
-                <rect width="174" height="94" rx="14" fill="#ffffff" stroke="#f0b59c" stroke-width="1.3" />
-                <text x="14" y="24" font-size="10.5" font-weight="700" fill="#c74b1d">🍰 即席プチご褒美</text>
-                <text x="14" y="54" font-size="20" font-weight="800" fill="#1c2722">3,000 円分</text>
-                <rect x="14" y="66" width="146" height="7" rx="3.5" fill="#e6ece8" />
-                <rect x="14" y="66" width="108" height="7" rx="3.5" fill="#c74b1d" />
-                <text x="14" y="86" font-size="9.5" fill="#4e5e56">次の500円まであと130円</text>
+              <!-- Right side: Quick-Pick + Map/Conversion stack -->
+              <g transform="translate(352, 172)">
+                <rect width="188" height="99" rx="14" fill="#ffffff" stroke="#ebd089" stroke-width="1.3" />
+                <text x="14" y="23" font-size="10.5" font-weight="700" fill="#9a5d00">⚡ 買ったときにポチッ</text>
+                <rect x="14" y="34" width="76" height="30" rx="8" fill="#fff4ee" stroke="#f0b59c" />
+                <text x="52" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="#c74b1d">🍰 ご褒美</text>
+                <rect x="98" y="34" width="76" height="30" rx="8" fill="#fff9eb" stroke="#ebd089" />
+                <text x="136" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="#9a5d00">💧 補給</text>
+                <text x="14" y="84" font-size="9.5" fill="#4e5e56">未入力 2 件（帰宅後に金額確定）</text>
 
-                <rect y="108" width="174" height="94" rx="14" fill="#ffffff" stroke="#9cd6b8" stroke-width="1.3" />
-                <text x="14" y="132" font-size="10.5" font-weight="700" fill="#1d7a4c">👟 距離連動（5km/回）</text>
-                <text x="14" y="162" font-size="20" font-weight="800" fill="#1c2722">16 回分</text>
-                <rect x="14" y="174" width="146" height="7" rx="3.5" fill="#e6ece8" />
-                <rect x="14" y="174" width="102" height="7" rx="3.5" fill="#1d7a4c" />
-                <text x="14" y="194" font-size="9.5" fill="#4e5e56">次の1回まであと1.5km</text>
+                <rect y="111" width="188" height="101" rx="14" fill="#ffffff" stroke="#9cd6b8" stroke-width="1.3" />
+                <text x="14" y="134" font-size="10.5" font-weight="700" fill="#1d7a4c">🗺️ 軌跡・鉄道マップ</text>
+                <rect x="14" y="144" width="160" height="36" rx="8" fill="#edf4f0" />
+                <path d="M 24 170 L 66 156 L 118 164 L 162 150" fill="none" stroke="#1d7a4c" stroke-width="3" stroke-linecap="round" />
+                <path d="M 24 154 L 164 174" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="5 4" />
+                <text x="14" y="198" font-size="9.5" fill="#4e5e56">地上鉄道・地下鉄分離 / z14切替</text>
               </g>
             </svg>
           </div>
@@ -201,22 +204,39 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-kicker">Interactive Mini-Simulator</span>
-            <h2 class="section-title">「補給コスト別枠」と 3 種のご褒美換算を体感</h2>
+            <h2 class="section-title">「補給コスト別枠」と距離ベース運賃・3 種のご褒美換算を体感</h2>
             <p class="section-desc">
-              スライダーを動かしてみてください。とくに<strong>「補給コスト（水分・飴・グミ）」を上げても「ご褒美に使える残余枠」が1円も減らない</strong>気持ちよさを確かめられます。
+              スライダーを動かしてみてください。<strong>「距離から想定運賃を自動計算（65円/km）」</strong>をオンにすると距離に連動して運賃が自動算出され、さらに<strong>「補給コスト」を上げても「ご褒美に使える残余枠」が1円も減らない</strong>気持ちよさを確かめられます。
             </p>
           </div>
 
           <div id="rewards-demo-stage" class="demo-stage reveal">
             <div class="rewards-sim-layout">
               <form class="sim-controls" aria-label="さんぽ条件のミニ試算フォーム" onsubmit="return false;">
+                <div class="sim-auto-fare-row">
+                  <label class="sim-auto-fare-label" for="sim-auto-fare">
+                    <input id="sim-auto-fare" type="checkbox" checked />
+                    <span>距離から想定運賃を自動計算</span>
+                  </label>
+                  <span class="sim-auto-fare-rate">65 円 / km</span>
+                </div>
+
+                <div class="sim-field">
+                  <div class="sim-field-head">
+                    <label for="sim-distance">歩いた距離（km）</label>
+                    <output id="sim-distance-val" class="sim-field-val" for="sim-distance">8.5 km</output>
+                  </div>
+                  <input id="sim-distance" type="range" min="0" max="25" step="0.5" value="8.5" aria-describedby="sim-distance-hint" />
+                  <span id="sim-distance-hint" class="sim-field-hint">歩数は 1km ≈ 1,400歩で自動推定（アプリでは単価変更・手入力補正も可）</span>
+                </div>
+
                 <div class="sim-field">
                   <div class="sim-field-head">
                     <label for="sim-planned-fare">想定運賃（電車・バスに乗っていたら）</label>
-                    <output id="sim-planned-fare-val" class="sim-field-val" for="sim-planned-fare">680 円</output>
+                    <output id="sim-planned-fare-val" class="sim-field-val" for="sim-planned-fare">560 円（自動）</output>
                   </div>
-                  <input id="sim-planned-fare" type="range" min="0" max="2000" step="20" value="680" aria-describedby="sim-planned-hint" />
-                  <span id="sim-planned-hint" class="sim-field-hint">往復または片道で使うはずだった交通費の目安</span>
+                  <input id="sim-planned-fare" type="range" min="0" max="2000" step="20" value="560" aria-describedby="sim-planned-hint" />
+                  <span id="sim-planned-hint" class="sim-field-hint">手動で動かすと自由設定に切り替わります</span>
                 </div>
 
                 <div class="sim-field">
@@ -226,15 +246,6 @@
                   </div>
                   <input id="sim-actual-fare" type="range" min="0" max="1500" step="20" value="180" aria-describedby="sim-actual-hint" />
                   <span id="sim-actual-hint" class="sim-field-hint">全区間歩いた日は 0 円に設定</span>
-                </div>
-
-                <div class="sim-field">
-                  <div class="sim-field-head">
-                    <label for="sim-distance">歩いた距離（km）</label>
-                    <output id="sim-distance-val" class="sim-field-val" for="sim-distance">8.5 km</output>
-                  </div>
-                  <input id="sim-distance" type="range" min="0" max="25" step="0.5" value="8.5" aria-describedby="sim-distance-hint" />
-                  <span id="sim-distance-hint" class="sim-field-hint">歩数は 1km ≈ 1,400歩で自動推定（アプリでは手入力修正も可）</span>
                 </div>
 
                 <div class="sim-field">
@@ -251,13 +262,13 @@
                 <div class="sim-kpi-grid">
                   <div class="sim-kpi sim-kpi--fare">
                     <span class="sim-kpi-label">🚃 浮いた交通費（グロス）</span>
-                    <strong id="kpi-saved-fare" class="sim-kpi-value">500 円</strong>
+                    <strong id="kpi-saved-fare" class="sim-kpi-value">380 円</strong>
                     <span class="sim-kpi-note">想定運賃 − 実支払運賃</span>
                   </div>
 
                   <div class="sim-kpi sim-kpi--reward">
                     <span class="sim-kpi-label">🍰 ご褒美に使える残余枠</span>
-                    <strong id="kpi-reward-remaining" class="sim-kpi-value">500 円</strong>
+                    <strong id="kpi-reward-remaining" class="sim-kpi-value">380 円</strong>
                     <span class="sim-kpi-note">補給コストは引かれません</span>
                   </div>
 
@@ -277,22 +288,22 @@
                 <div class="sim-patterns-grid" aria-label="ご褒美換算プレビュー">
                   <div class="sim-pattern-card">
                     <span class="sim-pattern-title">🍰 即席プチご褒美（500円単位）</span>
-                    <strong id="pat-500-val" class="sim-pattern-val">500 円分</strong>
-                    <progress id="pat-500-bar" max="500" value="0" aria-label="即席プチご褒美の進捗"></progress>
+                    <strong id="pat-500-val" class="sim-pattern-val">0 円分</strong>
+                    <progress id="pat-500-bar" max="500" value="380" aria-label="即席プチご褒美の進捗"></progress>
                     <span id="pat-500-next" class="sim-pattern-next"></span>
                   </div>
 
                   <div class="sim-pattern-card">
                     <span class="sim-pattern-title">☕ 即席ご褒美（1,000円基準）</span>
-                    <strong id="pat-1000-val" class="sim-pattern-val">500 円分</strong>
-                    <progress id="pat-1000-bar" max="1000" value="500" aria-label="即席1,000円ご褒美の進捗"></progress>
+                    <strong id="pat-1000-val" class="sim-pattern-val">380 円分</strong>
+                    <progress id="pat-1000-bar" max="1000" value="380" aria-label="即席1,000円ご褒美の進捗"></progress>
                     <span id="pat-1000-next" class="sim-pattern-next"></span>
                   </div>
 
                   <div class="sim-pattern-card">
                     <span class="sim-pattern-title">🪙 ためる・積立（1,000円/口）</span>
                     <strong id="pat-acc-val" class="sim-pattern-val">0 口</strong>
-                    <progress id="pat-acc-bar" max="1000" value="500" aria-label="ためる積立ユニットの進捗"></progress>
+                    <progress id="pat-acc-bar" max="1000" value="380" aria-label="ためる積立ユニットの進捗"></progress>
                     <span id="pat-acc-next" class="sim-pattern-next"></span>
                   </div>
 
@@ -309,7 +320,7 @@
             <div class="demo-footnote">
               <span id="rewards-demo-mood" role="status" aria-live="polite"></span>
               <a href="https://daikihi.github.io/sanpo-rewards/" target="_blank" rel="noopener noreferrer">
-                本番アプリで自分の記録や10件サンプルを見る ↗
+                本番アプリでポチッ仮登録・Quests連携・10件サンプルを試す ↗
               </a>
             </div>
           </div>
@@ -321,9 +332,9 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-kicker">Core Features</span>
-            <h2 class="section-title">続けるのが楽しくなる 6 つのこだわり</h2>
+            <h2 class="section-title">続けるのが楽しくなる 8 つのこだわり</h2>
             <p class="section-desc">
-              ストイックな節約管理ではなく、「安全に楽しく歩いて、気持ちよくご褒美を受け取る」ための細やかな設計が詰まっています。
+              v0.2 のアップデートで、歩き中の「ポチッ」仮登録・距離からの自動運賃計算・MapLibre 軌跡マップ・Sanpo Quests 取り込み連携まで備えました。
             </p>
           </div>
 
@@ -333,6 +344,38 @@
               <h3>補給コストは完全別枠</h3>
               <p>
                 飲み物・飴・グミなどの道中補給は「減額対象外」として別集計。「水を飲んだらご褒美が減る」という心理的ブレーキをなくし、健康第一で歩けるようにしています。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--rewards" aria-hidden="true">⚡</div>
+              <h3>2ステップ「ポチッ」仮登録（Quick-Pick）</h3>
+              <p>
+                散歩中は「🍰 ご褒美ポチッ」「💧 補給ポチッ」をワンタップで仮登録するだけ。未入力件数バッジで管理し、休憩中や帰宅後にまとめて金額・種別・対象ウォークを確定できます。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--rewards" aria-hidden="true">🔗</div>
+              <h3>Sanpo Quests 自動取り込み＆JSON連携</h3>
+              <p>
+                同一オリジン（<code>daikihi.github.io</code>）の <code>localStorage</code> から Sanpo Quests の記録を自動検出してワンタップ取り込み（JSON 貼付／ファイル読込も対応）。即座にご褒美枠へ反映され、後からコスト編集やサマリーコピーも可能です。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--rewards" aria-hidden="true">🧮</div>
+              <h3>距離ベース想定運賃の自動計算</h3>
+              <p>
+                歩行距離から <code>65円/km</code>（単価カスタマイズ可）で想定運賃を自動算出。記録の新規追加・編集・Quests インポート・単価変更のすべてで、ご褒美残余枠がリアルタイムに同期します。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--rewards" aria-hidden="true">🗺️</div>
+              <h3>MapLibre 歩行軌跡＆鉄道網マップ</h3>
+              <p>
+                OpenFreeMap ベクタータイル上で歩行軌跡ラインと鉄道網を表示。地上鉄道・地下鉄・JRトンネルを厳密分離し、z14 地下鉄詳細ズーム切替にも対応。軌跡から距離と想定運賃をそのままフォームへ反映できます。
               </p>
             </article>
 
@@ -354,25 +397,9 @@
 
             <article class="feature-card reveal">
               <div class="feature-icon feature-icon--rewards" aria-hidden="true">👀</div>
-              <h3>自分の記録を汚さないサンプル体験</h3>
+              <h3>10件サンプル体験＆寄り道 +1・安全削除</h3>
               <p>
-                初回アクセス時でも「サンプルを見る」ボタンを押すだけで10件の週末ウォークデータでグラフや累積換算を体験可能。自分の記録とは完全に分離されています。
-              </p>
-            </article>
-
-            <article class="feature-card reveal">
-              <div class="feature-icon feature-icon--rewards" aria-hidden="true">👣</div>
-              <h3>距離からの歩数自動推定＋手動補正</h3>
-              <p>
-                距離を入力すると <code>1km ≈ 1,400歩</code> で歩数を自動入力。スマートウォッチ等の実測値があれば手入力で上書きでき、「目安に戻す」リンクでいつでもリセットできます。
-              </p>
-            </article>
-
-            <article class="feature-card reveal">
-              <div class="feature-icon feature-icon--rewards" aria-hidden="true">📍</div>
-              <h3>「寄り道 +1」ボタンと安全削除</h3>
-              <p>
-                ログ一覧からワンタップで「寄り道 +1」を加算して発見の数を記録。削除時はネイティブ <code>&lt;dialog&gt;</code> モーダルで確認するため誤操作の心配もありません。
+                自分の記録を汚さずに試せる10件サンプルプレビュー、距離からの歩数自動推定（手動補正・リセット対応）、ワンタップ「寄り道 +1」、ネイティブ <code>&lt;dialog&gt;</code> の削除確認を備えています。
               </p>
             </article>
           </div>
@@ -443,23 +470,23 @@
           <ol class="workflow-steps">
             <li class="workflow-step reveal">
               <span class="step-num">1</span>
-              <h3>まずはサンプル10件で動きを見る</h3>
+              <h3>散歩中：買ったときにワンタップ「ポチッ」</h3>
               <p>
-                アプリを開いたら「サンプルを見る」をクリック。単発表示と累積表示の切り替え、パターン絞り込み、グラフからの日付選択を気軽に試せます。
+                飲み物やカフェに立ち寄ったら「🍰 ご褒美ポチッ」「💧 補給ポチッ」を押すだけ。金額入力は後回しにできるので、歩くテンポを崩しません。
               </p>
             </li>
             <li class="workflow-step reveal">
               <span class="step-num">2</span>
-              <h3>おさんぽ記録を追加する</h3>
+              <h3>ゴール後：Quests 取り込み or 距離で自動換算</h3>
               <p>
-                タイトル・想定運賃・実支払運賃・補給コスト・距離を入力して追加。歩数は距離から自動計算されるので、帰宅後 30 秒ほどで記録が終わります。
+                Sanpo Quests で歩いた日はワンタップ自動取り込み、単体利用の日も距離（または地図軌跡）から想定運賃と歩数が自動算出されます。
               </p>
             </li>
             <li class="workflow-step reveal">
               <span class="step-num">3</span>
-              <h3>たまった残余枠でご褒美タイム</h3>
+              <h3>振り返り：残余枠とグラフでご褒美タイム</h3>
               <p>
-                単発でも週末の累積でも、たまったご褒美枠と達成タグをチェック。使ったご褒美額を記録すれば残余枠も自動で更新されます。
+                未入力だった「ポチッ」の金額を確定すれば、補給別枠のまま残余枠と「おさんぽグラフ」が更新。サマリーテキストのワンクリックコピーにも対応しています。
               </p>
             </li>
           </ol>
@@ -480,12 +507,12 @@
               <div class="privacy-banner-body">
                 <h3>サーバーへ場所情報や散歩記録を送らないから、安心して使えます</h3>
                 <p>
-                  さんぽご褒美シミュレータはバックエンドサーバーを持たず、GPS などの位置情報も一切取得しません。サーバーと通信して行動履歴や支出データを収集することはないため、安心して日々の散歩を記録できます。
+                  さんぽご褒美シミュレータはバックエンドサーバーを持たない完全ブラウザ完結型です。行動履歴・軌跡・支出データを外部サーバーへ送信・収集することは一切ないため、安心して日々の散歩を記録できます。
                 </p>
                 <ul class="privacy-banner-points">
-                  <li>位置情報の取得自体を行わず、移動経路や生活圏が外部に知られることはありません</li>
-                  <li>入力したタイトル・運賃・距離・ご褒美ログはすべてお使いのブラウザ内（<code>localStorage</code>）だけで完結します</li>
-                  <li>ログインや会員登録も不要で、開いた瞬間からそのまま使い始められます</li>
+                  <li>記録したタイトル・運賃・距離・軌跡・ポチッ仮登録はすべてお使いのブラウザ内（<code>localStorage</code>）だけで完結します</li>
+                  <li>Sanpo Quests からのデータ取り込みも同一ブラウザ内の <code>localStorage</code> 読み取りまたはローカル JSON ファイル経由で完結します</li>
+                  <li>※軌跡マップ機能を開いたときのみ、地図表示のため公開ベクタータイル（OpenFreeMap）を受信します（位置情報の取得は任意・端末内完結）</li>
                 </ul>
               </div>
             </div>
@@ -496,30 +523,31 @@
                 <dd><a href="https://daikihi.github.io/sanpo-rewards/" target="_blank" rel="noopener noreferrer">daikihi.github.io/sanpo-rewards/ ↗</a></dd>
               </div>
               <div class="spec-item">
-                <dt>データ保存先</dt>
-                <dd>ブラウザ内 <code>localStorage</code> のみ（サーバー保存なし）</dd>
+                <dt>データ保存・連携</dt>
+                <dd>ブラウザ内 <code>localStorage</code> ／ Sanpo Quests 自動取り込み＆JSONインポート</dd>
               </div>
               <div class="spec-item">
                 <dt>位置情報・外部通信</dt>
-                <dd>取得なし・記録の外部送信なし</dd>
+                <dd>任意利用・端末内完結（記録の外部送信なし）</dd>
               </div>
               <div class="spec-item">
                 <dt>技術構成</dt>
-                <dd>React 18 / TypeScript / Vite / SVG Chart</dd>
+                <dd>React 18 / TypeScript / Vite / MapLibre GL JS / SVG Chart / Vitest</dd>
               </div>
             </dl>
           </div>
 
           <div class="callout-box callout-box--quests reveal">
             <div>
-              <span class="badge badge--quests" style="margin-block-end:0.5rem;">出発前にあわせて使いたい姉妹ツール</span>
-              <h3>歩くコースに迷ったら「Sanpo Quests」へ</h3>
+              <span class="badge badge--quests" style="margin-block-end:0.5rem;">連携対応・姉妹ツール</span>
+              <h3>歩くコースに迷ったら「Sanpo Quests」、気分を残すなら「さんぽリフレッシュ」</h3>
               <p>
-                いつもの散歩道に飽きたら、ランダムな縛りルールを1〜8個抽選して出発。鉄道や河川が強調された地図を眺めながら、ゲーム感覚で距離を伸ばせます。
+                Sanpo Quests で縛りルールと徒歩ルートを楽しんだら、そのままご褒美シミュレータへワンタップ取り込み。ゆったり気分転換したい日は「さんぽリフレッシュ」もおすすめです。
               </p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
               <a class="btn btn-quests" href="../quests/index.html">Sanpo Quests を見る</a>
+              <a class="btn btn-refresh" href="../refresh/index.html">さんぽリフレッシュを見る</a>
               <a class="btn btn-rewards" href="https://daikihi.github.io/sanpo-rewards/" target="_blank" rel="noopener noreferrer">ご褒美シミュレータを開く ↗</a>
             </div>
           </div>
@@ -536,7 +564,7 @@
               <span>sanpo</span>
             </a>
             <p style="color:var(--text-secondary); font-size:0.9rem; max-inline-size:24rem;">
-              週末の街歩きをちょっと面白くする、オープンソースの散歩ミニツール群。
+              週末の街歩きをちょっと面白く、心地よくするオープンソースの散歩ミニツール群。
             </p>
           </div>
 
@@ -546,6 +574,7 @@
               <li><a href="../../index.html">ホーム（ポータル）</a></li>
               <li><a href="../quests/index.html">Sanpo Quests 紹介ページ</a></li>
               <li><a href="./index.html">さんぽご褒美シミュレータ 紹介ページ</a></li>
+              <li><a href="../refresh/index.html">さんぽリフレッシュ 紹介ページ</a></li>
             </ul>
           </div>
 
@@ -554,6 +583,7 @@
             <ul class="footer-links">
               <li><a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">Sanpo Quests アプリ ↗</a></li>
               <li><a href="https://daikihi.github.io/sanpo-rewards/" target="_blank" rel="noopener noreferrer">ご褒美シミュレータ アプリ ↗</a></li>
+              <li><a href="https://daikihi.github.io/sanpo-refresh-quests/" target="_blank" rel="noopener noreferrer">さんぽリフレッシュ アプリ ↗</a></li>
               <li><a href="https://github.com/daikihi/sanpo-rewards" target="_blank" rel="noopener noreferrer">daikihi/sanpo-rewards (GitHub) ↗</a></li>
             </ul>
           </div>

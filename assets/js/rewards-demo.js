@@ -1,10 +1,12 @@
 /* ==========================================================================
    Sanpo Rewards Interactive Mini-Simulator
-   Lets visitors drag fare, distance, and sustenance sliders to experience
-   how saved fare converts into 3 reward patterns while sustenance stays separate.
+   Lets visitors drag fare, distance, and sustenance sliders (plus distance-based
+   auto planned-fare mode at 65 yen/km) to experience how saved fare converts
+   into 3 reward patterns while sustenance stays separate.
    ========================================================================== */
 
 const STEPS_PER_KM = 1400;
+const FARE_PER_KM_YEN = 65;
 
 function formatNum(value) {
   return Math.round(value).toLocaleString("ja-JP");
@@ -19,10 +21,16 @@ function calcRuleProgress(value, unitAmount) {
   return { units, remainder, currentStep, pct };
 }
 
+function estimatePlannedFareFromKm(distanceKm) {
+  const raw = Math.round((Math.max(0, distanceKm) * FARE_PER_KM_YEN) / 20) * 20;
+  return Math.min(2000, Math.max(0, raw));
+}
+
 function initRewardsDemo() {
   const root = document.getElementById("rewards-demo-stage");
   if (!root) return;
 
+  const autoFareToggle = document.getElementById("sim-auto-fare");
   const plannedInput = document.getElementById("sim-planned-fare");
   const actualInput = document.getElementById("sim-actual-fare");
   const distanceInput = document.getElementById("sim-distance");
@@ -55,13 +63,31 @@ function initRewardsDemo() {
   const pDistBar = document.getElementById("pat-dist-bar");
   const pDistNext = document.getElementById("pat-dist-next");
 
+  const syncRangeFallback = (slider) => {
+    if (CSS.supports("accent-color", "auto")) return;
+    const min = Number(slider.min) || 0;
+    const max = Number(slider.max) || 100;
+    const val = Number(slider.value) || 0;
+    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    slider.style.setProperty("--progress", `${pct}%`);
+  };
+
   const render = () => {
+    const distance = Number(distanceInput.value) || 0;
+
+    if (autoFareToggle?.checked) {
+      const autoFare = estimatePlannedFareFromKm(distance);
+      plannedInput.value = String(autoFare);
+      syncRangeFallback(plannedInput);
+    }
+
     const planned = Number(plannedInput.value) || 0;
     const actual = Number(actualInput.value) || 0;
-    const distance = Number(distanceInput.value) || 0;
     const sustenance = Number(sustenanceInput.value) || 0;
 
-    plannedOut.textContent = `${formatNum(planned)} 円`;
+    plannedOut.textContent = autoFareToggle?.checked
+      ? `${formatNum(planned)} 円（自動）`
+      : `${formatNum(planned)} 円`;
     actualOut.textContent = `${formatNum(actual)} 円`;
     distanceOut.textContent = `${distance.toFixed(1)} km`;
     sustenanceOut.textContent = `${formatNum(sustenance)} 円`;
@@ -114,7 +140,16 @@ function initRewardsDemo() {
     pDistNext.textContent = `次の1回分まであと ${(rDist.remainder / 10).toFixed(1)} km（${rDist.pct}%）`;
   };
 
-  [plannedInput, actualInput, distanceInput, sustenanceInput].forEach((input) => {
+  plannedInput.addEventListener("input", () => {
+    if (autoFareToggle?.checked) {
+      autoFareToggle.checked = false;
+    }
+    render();
+  });
+
+  autoFareToggle?.addEventListener("change", render);
+
+  [actualInput, distanceInput, sustenanceInput].forEach((input) => {
     input.addEventListener("input", render);
   });
 

@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="散歩の中で感じた気分のうつりかわりと小さなリフレッシュを、2Dボタニカル気分マップとワンタップスタンプでゆるく残せる PWA アプリ「さんぽリフレッシュ（Sanpo Refresh Quests）」の公式紹介ページ。"
+    />
+    <title>さんぽリフレッシュ（Sanpo Refresh Quests） | sanpo</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/pages.css" />
+    <script type="module" src="../../assets/js/site.js"></script>
+    <script type="module" src="../../assets/js/refresh-demo.js"></script>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link visually-hidden" href="#main-heading">メインコンテンツへ移動</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo" href="../../index.html">
+          <img src="../../assets/favicon.svg" alt="" width="32" height="32" />
+          <span>sanpo</span>
+          <span class="site-logo-tag">Project Portal</span>
+        </a>
+
+        <nav class="site-nav" aria-label="サイト内メニュー">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <span>メニュー</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../../index.html">ホーム</a></li>
+            <li><a href="../quests/index.html">Sanpo Quests</a></li>
+            <li><a href="../rewards/index.html">ご褒美シミュレータ</a></li>
+            <li><a href="./index.html" aria-current="page">さんぽリフレッシュ</a></li>
+            <li><a href="https://github.com/daikihi/sanpo-refresh-quests" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <nav class="breadcrumb container" aria-label="パンくずリスト">
+        <ol>
+          <li><a href="../../index.html">sanpo ホーム</a></li>
+          <li aria-current="page">さんぽリフレッシュ</li>
+        </ol>
+      </nav>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span aria-hidden="true">🌿</span>
+              <span>NEW ・ React + PWA ・ 端末内完結</span>
+            </div>
+            <h1 id="main-heading" class="hero-title" tabindex="-1">
+              <span class="hero-title-accent--refresh">さんぽリフレッシュ</span><br />
+              気分のうつりかわりを、ゆるく残す
+            </h1>
+            <p class="hero-lead">
+              ちょっと憂鬱な朝やイライラした帰り道でも、外へ出て深呼吸したり木漏れ日を見つけたりするうちに、心は少しずつほどけていきます。
+              <strong>さんぽリフレッシュ（Sanpo Refresh Quests）</strong>は、ネガティブな出発点から「ほっと」「すっきり」へ移ろう過程を、<strong>2Dボタニカル気分マップ</strong>とワンタップスタンプでそのまま残せる散歩手帳です。
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-refresh"
+                href="https://daikihi.github.io/sanpo-refresh-quests/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                さんぽリフレッシュを開く ↗
+              </a>
+              <a class="btn btn-secondary" href="#interactive-demo">2D気分マップを試す</a>
+              <a
+                class="btn btn-ghost"
+                href="https://github.com/daikihi/sanpo-refresh-quests"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub リポジトリ ↗
+              </a>
+            </div>
+            <ul class="hero-meta-list" aria-label="さんぽリフレッシュのハイライト">
+              <li><span aria-hidden="true">🔒</span> 日記・気分・位置ピンは端末内完結（外部送信なし）</li>
+              <li><span aria-hidden="true">🎨</span> ウォームリネン配色＆2Dボタニカル気分マップ</li>
+              <li><span aria-hidden="true">🌸</span> 基本7種＋定番4パック（全23種）＋マイスタンプ</li>
+              <li><span aria-hidden="true">📱</span> ホーム画面追加・オフライン動作（PWA）</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <svg viewBox="0 0 560 404" role="img" aria-labelledby="refresh-hero-svg-title">
+              <title id="refresh-hero-svg-title">さんぽリフレッシュのアプリ画面イメージ：2Dボタニカル気分マップ、1日の気分軌跡、タイムラインカードと4タブナビゲーション</title>
+              <rect width="560" height="404" rx="18" fill="#f5f0e7" />
+              <!-- Day mood ribbon -->
+              <defs>
+                <linearGradient id="refresh-ribbon" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#6e869e" />
+                  <stop offset="40%" stop-color="#8e8476" />
+                  <stop offset="72%" stop-color="#52826c" />
+                  <stop offset="100%" stop-color="#c08949" />
+                </linearGradient>
+              </defs>
+              <rect x="20" y="18" width="520" height="8" rx="4" fill="url(#refresh-ribbon)" />
+              <rect x="20" y="32" width="520" height="44" rx="12" fill="#fbf8f2" stroke="#dfd7c9" />
+              <text x="38" y="59" font-size="15" font-weight="800" fill="#2c3530">🌿 さんぽリフレッシュ</text>
+              <rect x="330" y="42" width="194" height="24" rx="12" fill="#e6f0ea" />
+              <text x="427" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f392d">今日のうつりかわり：🌧️ → 🌿 → ☀️</text>
+
+              <!-- Left: 2D Botanical Mood Map -->
+              <g transform="translate(20, 88)">
+                <rect width="260" height="240" rx="14" fill="#f4efe6" stroke="#cfc6b8" stroke-width="1.5" />
+                <circle cx="48" cy="48" r="56" fill="#e7b6af" fill-opacity="0.32" />
+                <circle cx="212" cy="48" r="60" fill="#e9c17c" fill-opacity="0.36" />
+                <circle cx="48" cy="192" r="56" fill="#9fb6cd" fill-opacity="0.32" />
+                <circle cx="212" cy="192" r="60" fill="#89bca2" fill-opacity="0.36" />
+                <line x1="20" y1="120" x2="240" y2="120" stroke="#bfb6a6" stroke-width="1.3" />
+                <line x1="130" y1="20" x2="130" y2="220" stroke="#bfb6a6" stroke-width="1.3" />
+                <rect x="12" y="12" width="76" height="22" rx="11" fill="#ffffff" fill-opacity="0.88" />
+                <text x="50" y="27" text-anchor="middle" font-size="10" font-weight="700" fill="#6b3b35">⚡ イライラ</text>
+                <rect x="172" y="12" width="76" height="22" rx="11" fill="#ffffff" fill-opacity="0.88" />
+                <text x="210" y="27" text-anchor="middle" font-size="10" font-weight="700" fill="#734c18">☀️ すっきり</text>
+                <rect x="12" y="206" width="64" height="22" rx="11" fill="#ffffff" fill-opacity="0.88" />
+                <text x="44" y="221" text-anchor="middle" font-size="10" font-weight="700" fill="#324a62">🌧️ 憂鬱</text>
+                <rect x="178" y="206" width="70" height="22" rx="11" fill="#ffffff" fill-opacity="0.88" />
+                <text x="213" y="221" text-anchor="middle" font-size="10" font-weight="700" fill="#254d3b">🌿 ほっと</text>
+
+                <!-- Trajectory -->
+                <path d="M 64 176 L 118 134 L 184 156 L 204 72" fill="none" stroke="#3d6d58" stroke-width="2.8" stroke-dasharray="5 4" stroke-linecap="round" />
+                <circle cx="64" cy="176" r="11" fill="#e7edf3" stroke="#6e869e" stroke-width="2" />
+                <text x="64" y="180" text-anchor="middle" font-size="10" font-weight="800" fill="#253445">1</text>
+                <circle cx="118" cy="134" r="11" fill="#f3efe8" stroke="#8e8476" stroke-width="2" />
+                <text x="118" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#35312c">2</text>
+                <circle cx="184" cy="156" r="11" fill="#e6f0ea" stroke="#52826c" stroke-width="2" />
+                <text x="184" y="160" text-anchor="middle" font-size="10" font-weight="800" fill="#1f392d">3</text>
+                <circle cx="204" cy="72" r="15" fill="#f7ede0" stroke="#c08949" stroke-width="3" />
+                <text x="204" y="77" text-anchor="middle" font-size="14">☀️</text>
+              </g>
+
+              <!-- Right: Timeline cards -->
+              <g transform="translate(294, 88)">
+                <rect width="246" height="72" rx="12" fill="#e7edf3" stroke="#b3c2d1" stroke-width="1.4" />
+                <text x="14" y="24" font-size="10" font-weight="700" fill="#253445">09:15 • 🌧️ 憂鬱・ぐったり</text>
+                <text x="14" y="45" font-size="13" font-weight="800" fill="#1a2420">🚪 とりあえず外に出た</text>
+                <text x="14" y="62" font-size="10" fill="#465768">一歩踏み出せただけでOK</text>
+
+                <rect y="84" width="246" height="72" rx="12" fill="#e6f0ea" stroke="#a9c7b8" stroke-width="1.4" />
+                <text x="14" y="108" font-size="10" font-weight="700" fill="#1f392d">09:42 • 🌿 ほっと・穏やか</text>
+                <text x="14" y="129" font-size="13" font-weight="800" fill="#1a2420">🌿 木漏れ日がきれい</text>
+                <text x="14" y="146" font-size="10" fill="#375749">📍 公園のベンチでピン記録</text>
+
+                <rect y="168" width="246" height="72" rx="12" fill="#f7ede0" stroke="#dbbe97" stroke-width="1.4" />
+                <text x="14" y="192" font-size="10" font-weight="700" fill="#473014">10:18 • ☀️ すっきり • ★ 今日のベスト</text>
+                <text x="14" y="213" font-size="13" font-weight="800" fill="#1a2420">☕ お気に入りコーヒー</text>
+                <text x="14" y="230" font-size="10" fill="#6d4c25">香りだけで頭が軽くなった</text>
+              </g>
+
+              <!-- Bottom 4-tab nav bar -->
+              <rect x="20" y="344" width="520" height="40" rx="12" fill="#fbf8f2" stroke="#dfd7c9" stroke-width="1.2" />
+              <rect x="30" y="350" width="118" height="28" rx="9" fill="#e6f0ea" />
+              <text x="89" y="368" text-anchor="middle" font-size="11" font-weight="800" fill="#1f392d">🌸 スタンプ</text>
+              <text x="218" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#697770">🪜 タイムライン</text>
+              <text x="348" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#697770">🗺️ マップ</text>
+              <text x="474" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#697770">📔 ふりかえり</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 2D Botanical Mood Map Demo -->
+      <section id="interactive-demo" class="section section--tinted">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Interactive Preview</span>
+            <h2 class="section-title">2D ボタニカル気分マップ＆スタンプをここで体験</h2>
+            <p class="section-desc">
+              マップ上をクリック／ドラッグ（または矢印キー・クイック選択ボタン）で「今の気分」を決め、スタンプを押してみてください。右側のタイムラインとマップ上の軌跡がリアルタイムにつながります。
+            </p>
+          </div>
+
+          <div id="refresh-demo-stage" class="demo-stage reveal">
+            <div class="refresh-demo-layout">
+              <!-- Left: 2D Mood Map + Presets -->
+              <div class="mood-demo-panel">
+                <div
+                  id="refresh-mood-pad"
+                  class="mood-map-pad"
+                  role="application"
+                  tabindex="0"
+                  aria-label="2Dボタニカル気分マップ：クリック、ドラッグ、または矢印キーで気分の位置を調整できます"
+                >
+                  <div class="mood-map-axis mood-map-axis--h" aria-hidden="true"></div>
+                  <div class="mood-map-axis mood-map-axis--v" aria-hidden="true"></div>
+
+                  <span class="mood-corner mood-corner--tl" aria-hidden="true">⚡ イライラ</span>
+                  <span class="mood-corner mood-corner--tr" aria-hidden="true">☀️ すっきり</span>
+                  <span class="mood-corner mood-corner--bl" aria-hidden="true">🌧️ 憂鬱</span>
+                  <span class="mood-corner mood-corner--br" aria-hidden="true">🌿 ほっと</span>
+
+                  <svg class="mood-trajectory-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path
+                      id="refresh-traj-path"
+                      d=""
+                      fill="none"
+                      stroke="#3d6d58"
+                      stroke-width="1.5"
+                      stroke-dasharray="2.8 2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      opacity="0.78"
+                    />
+                  </svg>
+
+                  <div id="refresh-traj-nodes" aria-hidden="true"></div>
+                  <div id="refresh-mood-thumb" class="mood-thumb" aria-hidden="true">☀️</div>
+                </div>
+
+                <div class="mood-preset-row" role="group" aria-label="気分のクイック選択">
+                  <button type="button" class="mood-preset-btn" data-mood-preset="irritated" aria-pressed="false">⚡ イライラ</button>
+                  <button type="button" class="mood-preset-btn" data-mood-preset="gloomy" aria-pressed="false">🌧️ 憂鬱</button>
+                  <button type="button" class="mood-preset-btn" data-mood-preset="neutral" aria-pressed="false">⛅ ふつう</button>
+                  <button type="button" class="mood-preset-btn" data-mood-preset="calm" aria-pressed="false">🌿 ほっと</button>
+                  <button type="button" class="mood-preset-btn" data-mood-preset="bright" aria-pressed="true">☀️ すっきり</button>
+                </div>
+
+                <div class="mood-current-banner">
+                  <span id="refresh-current-title" class="mood-current-title">☀️ すっきり・軽やか</span>
+                  <span id="refresh-current-coords" class="mood-current-coords"></span>
+                </div>
+              </div>
+
+              <!-- Right: Stamp Pad + Mini Timeline -->
+              <div class="mood-demo-panel">
+                <div>
+                  <span class="control-group-label" style="display:block; margin-block-end:0.55rem;">今の気分でワンタップスタンプを押す</span>
+                  <div class="mood-stamp-grid">
+                    <button type="button" class="mood-stamp-btn" data-stamp-icon="🚪" data-stamp-label="とりあえず外に出た">🚪 とりあえず外に出た</button>
+                    <button type="button" class="mood-stamp-btn" data-stamp-icon="🌬️" data-stamp-label="きもちいい深呼吸">🌬️ きもちいい深呼吸</button>
+                    <button type="button" class="mood-stamp-btn" data-stamp-icon="🌿" data-stamp-label="木漏れ日がきれい">🌿 木漏れ日がきれい</button>
+                    <button type="button" class="mood-stamp-btn" data-stamp-icon="☕" data-stamp-label="お気に入りコーヒー">☕ お気に入りコーヒー</button>
+                    <button type="button" class="mood-stamp-btn" data-stamp-icon="🥐" data-stamp-label="焼きたてパンの香り">🥐 焼きたてパンの香り</button>
+                    <button type="button" class="mood-stamp-btn" data-stamp-icon="✨" data-stamp-label="いいもの見つけた">✨ いいもの見つけた</button>
+                  </div>
+                </div>
+
+                <div class="mood-timeline-card">
+                  <div id="refresh-demo-ribbon" class="mood-ribbon" aria-hidden="true"></div>
+                  <div class="mood-timeline-head">
+                    <h3 id="refresh-journey-summary">気分のうつりかわり</h3>
+                    <button type="button" id="refresh-demo-reset" class="btn btn-ghost" style="padding:0.3rem 0.75rem; font-size:0.82rem;">リセット</button>
+                  </div>
+                  <ol id="refresh-demo-timeline" class="mood-timeline-list" aria-live="polite"></ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-footnote">
+              <span id="refresh-demo-status" role="status" aria-live="polite"></span>
+              <a href="https://daikihi.github.io/sanpo-refresh-quests/" target="_blank" rel="noopener noreferrer">
+                本番アプリで定番4パック・地図ピン・日記も使ってみる ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Features -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Core Features</span>
+            <h2 class="section-title">心がふっと軽くなる 6 つの工夫</h2>
+            <p class="section-desc">
+              「ポジティブなことだけ書かなきゃ」というプレッシャーをなくし、もやもやした出発点から穏やかに回復していく流れそのものを肯定する設計です。
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--refresh" aria-hidden="true">🧭</div>
+              <h3>2D ボタニカル気分マップ</h3>
+              <p>
+                「ここちよさ（横軸）」と「エネルギー（縦軸）」の2軸で、⚡イライラ・🌧️憂鬱・⛅ふつう・🌿ほっと・☀️すっきり・✨とびきりを直感的にプロット。1日の気分の軌跡が点線でつながります。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--refresh" aria-hidden="true">🌸</div>
+              <h3>ワンタップスタンプ＆定番4パック</h3>
+              <p>
+                基本7種に加え、「朝さんぽ」「カフェ＆おやつ」「自然＆きせつ」「まち歩き＆発見」の定番4パック（全23種）を ON/OFF 可能。自分だけのマイスタンプも自由に追加できます。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--refresh" aria-hidden="true">🪜</div>
+              <h3>縦型タイムライン＆スペシャルタグ</h3>
+              <p>
+                上から下へ1日の散歩の彩りを眺められ、時刻の微調整・メモ追記・★スペシャルタグ（「今日のベスト」「また来たい」等）・ハイライト設定がいつでも行えます。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--refresh" aria-hidden="true">🗺️</div>
+              <h3>MapLibre 地図ピン＆振り返り</h3>
+              <p>
+                API キー不要の OpenFreeMap を採用。現在地へのワンタップスタンプや地図タップによるピン配置ができ、「あのベンチでほっとした」を場所と一緒に残せます。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--refresh" aria-hidden="true">📔</div>
+              <h3>1日のふりかえり＆JSON入出力</h3>
+              <p>
+                気分のうつりかわり・スタンプ数・スペシャル数・彩りリボンを自動集計。ひとこと日記の記録や、JSON ファイルでのバックアップ書き出し／復元にも対応しています。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--refresh" aria-hidden="true">🧺</div>
+              <h3>ウォームリネン配色＆オフライン PWA</h3>
+              <p>
+                屋外でも室内でも目にやさしいウォームリネン＆低彩度ボタニカル配色。Service Worker 対応の PWA なので、ホーム画面からオフラインでも軽快に記録できます。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories & Packs Table -->
+      <section class="section section--tinted">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Stamps &amp; Packs (23 Built-in)</span>
+            <h2 class="section-title">基本スタンプ＋定番 4 パック一覧</h2>
+            <p class="section-desc">
+              「自然・そら」「カフェ・おやつ」「発見・寄り道」「からだ・深呼吸」「ひと・どうぶつ」「ひと息・余白」の 6 カテゴリに分かれたスタンプを、ライフスタイルに合わせて ON/OFF できます。
+            </p>
+          </div>
+
+          <div class="table-scroll reveal">
+            <table class="data-table">
+              <caption>さんぽリフレッシュの内蔵スタンプパック構成（全23種＋マイスタンプ）</caption>
+              <thead>
+                <tr>
+                  <th scope="col">パック名</th>
+                  <th scope="col">収録数</th>
+                  <th scope="col">主なスタンプ例</th>
+                  <th scope="col">こんな日にぴったり</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">🌿 基本汎用（常時ON）</th>
+                  <td>7 種</td>
+                  <td>🚪 とりあえず外に出た / 🌬️ きもちいい深呼吸 / ☁️ 空を見上げた / 🪑 ベンチでひと息</td>
+                  <td>まずは外へ出て深呼吸したい、どんな気分の日の散歩にも。</td>
+                </tr>
+                <tr>
+                  <th scope="row">🌅 朝さんぽパック</th>
+                  <td>4 種</td>
+                  <td>🌅 朝日をあびた / 🥐 焼きたてパンの香り / 🙆 のび〜っとストレッチ / 🌤️ 静かな朝の道</td>
+                  <td>休日の早朝や、始業前に少し頭をすっきりさせたい朝に。</td>
+                </tr>
+                <tr>
+                  <th scope="row">☕ カフェ＆おやつパック</th>
+                  <td>4 種</td>
+                  <td>☕ お気に入りコーヒー / 🍰 ごほうびスイーツ / 🪟 窓ぎわ席でまったり / 🧁 気になるお店メモ</td>
+                  <td>甘い香りや窓ぎわ席でのんびりひと息つきたい午後に。</td>
+                </tr>
+                <tr>
+                  <th scope="row">🌿 自然＆きせつパック</th>
+                  <td>4 種</td>
+                  <td>🌼 季節の花が咲いてた / 🌿 木漏れ日がきれい / 川辺の風・夕焼けなど</td>
+                  <td>公園や川沿いで季節のうつろいを感じながら歩きたい日に。</td>
+                </tr>
+                <tr>
+                  <th scope="row">🏙️ まち歩き＆発見パック</th>
+                  <td>4 種</td>
+                  <td>路地裏や本屋さん、街角の小さなときめきを集めるスタンプ群</td>
+                  <td>いつもの街で新しい路地や気になるお店を見つけたい週末に。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Use -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">How to Use</span>
+            <h2 class="section-title">4 タブでゆるく続ける 1 日の流れ</h2>
+          </div>
+
+          <ol class="workflow-steps workflow-steps--four">
+            <li class="workflow-step reveal">
+              <span class="step-num">1</span>
+              <h3>🌸 スタンプタブ</h3>
+              <p>
+                2D気分マップで今の気分をポイっと選び、スタンプをワンタップ。もやもやした出発点もそのまま残せます。
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <span class="step-num">2</span>
+              <h3>🪜 タイムラインタブ</h3>
+              <p>
+                記録したスタンプが時系列で並びます。気になった出来事にはひとことメモや★スペシャルタグを添えて編集。
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <span class="step-num">3</span>
+              <h3>🗺️ マップタブ</h3>
+              <p>
+                現在地や地図タップで場所ピン付きのスタンプを配置。お気に入りのベンチや景色を地図上で振り返れます。
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <span class="step-num">4</span>
+              <h3>📔 ふりかえりタブ</h3>
+              <p>
+                1日の気分軌跡と彩りリボンを眺めながら日記を記録。定番パックの切替・マイスタンプ追加・JSONバックアップも行えます。
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Specs & Cross-link -->
+      <section class="section section--tinted">
+        <div class="container" style="display:grid; gap:2.5rem;">
+          <div class="reveal" style="display:grid; gap:1.5rem;">
+            <div class="section-head" style="margin-block-end:0;">
+              <span class="section-kicker">Specs &amp; Privacy</span>
+              <h2 class="section-title">仕様とプライバシー設計</h2>
+            </div>
+
+            <div class="privacy-banner" role="note" aria-label="プライバシーと安心設計">
+              <div class="privacy-banner-icon" aria-hidden="true">🔒</div>
+              <div class="privacy-banner-body">
+                <h3>気分の日記も場所ピンも、すべて端末の中だけで大切に保管されます</h3>
+                <p>
+                  さんぽリフレッシュはバックエンドサーバーを持たない完全ブラウザ完結型です。繊細な気分の記録や日記、位置ピンを外部サーバーへ送信・収集することは一切ありません。
+                </p>
+                <ul class="privacy-banner-points">
+                  <li>すべてのスタンプ・気分データ・日記・マイテンプレートはお使いのブラウザ内（<code>localStorage</code>）のみに保存されます</li>
+                  <li>位置ピン機能は任意利用で、現在地取得も端末内完結（バックアップが必要なときだけローカル JSON として書き出せます）</li>
+                  <li>※マップタブを開いたときのみ、地図表示のため公開ベクタータイル（OpenFreeMap）を受信します</li>
+                </ul>
+              </div>
+            </div>
+
+            <dl class="spec-grid">
+              <div class="spec-item">
+                <dt>公開 URL</dt>
+                <dd><a href="https://daikihi.github.io/sanpo-refresh-quests/" target="_blank" rel="noopener noreferrer">daikihi.github.io/sanpo-refresh-quests/ ↗</a></dd>
+              </div>
+              <div class="spec-item">
+                <dt>データ保存先</dt>
+                <dd>ブラウザ内 <code>localStorage</code> ／ JSON書き出し・読み込み対応</dd>
+              </div>
+              <div class="spec-item">
+                <dt>オフライン・PWA</dt>
+                <dd>Service Worker &amp; マニフェスト対応（ホーム画面追加可）</dd>
+              </div>
+              <div class="spec-item">
+                <dt>技術構成</dt>
+                <dd>React 19 / TypeScript / Vite / MapLibre GL JS / OpenFreeMap / Vitest</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="callout-box callout-box--quests reveal">
+            <div>
+              <span class="badge badge--quests" style="margin-block-end:0.5rem;">あわせて使いたい姉妹ツール</span>
+              <h3>遊び心やご褒美も添えたい日は、他の sanpo ツールへ</h3>
+              <p>
+                縛りルールでゲーム感覚の散歩を楽しむ「Sanpo Quests」や、浮いた運賃をご褒美枠へ換算する「さんぽご褒美シミュレータ」もあわせて使えます。
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+              <a class="btn btn-quests" href="../quests/index.html">Sanpo Quests を見る</a>
+              <a class="btn btn-rewards" href="../rewards/index.html">ご褒美シミュレータを見る</a>
+              <a class="btn btn-refresh" href="https://daikihi.github.io/sanpo-refresh-quests/" target="_blank" rel="noopener noreferrer">さんぽリフレッシュを開く ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="site-logo" href="../../index.html" style="margin-block-end:0.75rem;">
+              <img src="../../assets/favicon.svg" alt="" width="28" height="28" />
+              <span>sanpo</span>
+            </a>
+            <p style="color:var(--text-secondary); font-size:0.9rem; max-inline-size:24rem;">
+              週末の街歩きをちょっと面白く、心地よくするオープンソースの散歩ミニツール群。
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer-title">紹介ページ</h2>
+            <ul class="footer-links">
+              <li><a href="../../index.html">ホーム（ポータル）</a></li>
+              <li><a href="../quests/index.html">Sanpo Quests 紹介ページ</a></li>
+              <li><a href="../rewards/index.html">さんぽご褒美シミュレータ 紹介ページ</a></li>
+              <li><a href="./index.html">さんぽリフレッシュ 紹介ページ</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-title">公開アプリ・リポジトリ</h2>
+            <ul class="footer-links">
+              <li><a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">Sanpo Quests アプリ ↗</a></li>
+              <li><a href="https://daikihi.github.io/sanpo-rewards/" target="_blank" rel="noopener noreferrer">ご褒美シミュレータ アプリ ↗</a></li>
+              <li><a href="https://daikihi.github.io/sanpo-refresh-quests/" target="_blank" rel="noopener noreferrer">さんぽリフレッシュ アプリ ↗</a></li>
+              <li><a href="https://github.com/daikihi/sanpo-refresh-quests" target="_blank" rel="noopener noreferrer">daikihi/sanpo-refresh-quests (GitHub) ↗</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>MIT License — sanpo project</span>
+          <span>Sanpo Refresh Quests · Privacy-first React PWA</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
