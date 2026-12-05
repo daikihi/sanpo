@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./assets/css/base.css" />
     <link rel="stylesheet" href="./assets/css/pages.css" />
     <script type="module" src="./assets/js/site.js"></script>
+    <script type="module" src="./assets/js/portal-highlights.js"></script>
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -71,8 +72,9 @@
               ランダムな縛りルールでいつもの道に新鮮な視点を添え、歩いた成果を罪悪感ゼロのご褒美へ換算し、移り変わる気分までやさしく記録できます。
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#tools">3つのツールを見る</a>
-              <a class="btn btn-secondary" href="#workflow">1日の使い方を見る</a>
+              <a class="btn btn-primary" href="#whats-new">✨ 新着クエスト・更新を見る</a>
+              <a class="btn btn-secondary" href="#tools">3つのツールを見る</a>
+              <a class="btn btn-ghost" href="#changelog">アップデート手帖</a>
             </div>
             <ul class="hero-meta-list" aria-label="プロジェクトの特徴">
               <li><span aria-hidden="true">🚶</span> 週末の街歩き向けミニツール</li>
@@ -124,7 +126,7 @@
                 <rect width="234" height="106" rx="14" fill="#ffffff" stroke="#bddbd6" stroke-width="1.5" />
                 <rect x="14" y="13" width="96" height="21" rx="10.5" fill="#e3f4f1" />
                 <text x="62" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Sanpo Quests</text>
-                <text x="122" y="27" font-size="10" font-weight="700" fill="#5c6e66">39ルール・おかわり</text>
+                <text x="122" y="27" font-size="10" font-weight="700" fill="#5c6e66">47ルール・新8枠</text>
                 <text x="14" y="56" font-size="13" font-weight="800" fill="#19241f">鉄道線路をクロスしない</text>
                 <rect x="14" y="69" width="56" height="21" rx="10.5" fill="#dcfce7" />
                 <text x="42" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">+40 pt</text>
@@ -139,7 +141,7 @@
                 <rect width="230" height="122" rx="14" fill="#faf6ef" stroke="#b9cfc3" stroke-width="1.5" />
                 <rect x="14" y="12" width="118" height="21" rx="10.5" fill="#e6f0ea" />
                 <text x="73" y="26" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3d6d58">さんぽリフレッシュ</text>
-                <text x="140" y="26" font-size="10" font-weight="700" fill="#8f6d43">2D気分マップ</text>
+                <text x="140" y="26" font-size="10" font-weight="700" fill="#8f6d43">6パック・ヒント12種</text>
                 <!-- Mini 2D quadrant -->
                 <rect x="14" y="42" width="102" height="66" rx="10" fill="#f3eee5" stroke="#d5cec1" stroke-width="1" />
                 <line x1="20" y1="75" x2="110" y2="75" stroke="#c7bfb0" stroke-width="1" />
@@ -167,6 +169,85 @@
                 <text x="14" y="102" font-size="10.5" fill="#475850">💧 補給 220円（別枠） ・ ⚡ ポチッ仮登録対応</text>
               </g>
             </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- What's New & Mini Gacha -->
+      <section id="whats-new" class="section section--tinted">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">What&apos;s New — おさんぽ便り</span>
+            <h2 class="section-title">新しく仲間入りしたクエスト＆アップデート</h2>
+            <p class="section-desc">
+              各ツールへ追加された新クエスト・新スタンプパック・UX 刷新をピックアップ。下のミニガチャで、今日の新着お題を 1 枚だけ引いてみることもできます。
+            </p>
+          </div>
+
+          <div class="whats-new-grid">
+            <article class="whats-new-card whats-new-card--quests reveal">
+              <div class="whats-new-meta">
+                <span class="badge-new">NEW</span>
+                <span class="badge badge--quests">Sanpo Quests</span>
+                <time class="whats-new-date" datetime="2026-12-05">2026.12.05</time>
+              </div>
+              <h3>新規クエスト 8 件追加（全 47 件）＆ 個別加点に対応</h3>
+              <p>
+                「地図を見ずに直感でゴール」「右折・左折交互ターン」「コンビニ看板・カラーコーン回避」「AEDなど役立つ設備探し」など8件が追加。見つけるたびに増える個別加点とハイブリッド判定にも対応しました。
+              </p>
+              <a class="whats-new-link" href="./tools/quests/index.html#rule-catalog">新クエスト 8 件を図鑑で見る →</a>
+            </article>
+
+            <article class="whats-new-card whats-new-card--refresh reveal">
+              <div class="whats-new-meta">
+                <span class="badge-new">NEW</span>
+                <span class="badge badge--refresh">さんぽリフレッシュ</span>
+                <time class="whats-new-date" datetime="2026-12-05">2026.12.05</time>
+              </div>
+              <h3>「プチ家出」「おうち」新2パック ＆ 気分転換ヒント12種</h3>
+              <p>
+                定番パックが 4 → 6 種（全 35 スタンプ）に拡大。「5分だけ外の風にあたる」「ぷちリッチなトースト」など、ワンタップでスタンプできる気分転換ヒントカードとマイリフレッシュ保存機能も追加しました。
+              </p>
+              <a class="whats-new-link" href="./tools/refresh/index.html#interactive-demo">気分転換ヒントを試してみる →</a>
+            </article>
+
+            <article class="whats-new-card whats-new-card--rewards reveal">
+              <div class="whats-new-meta">
+                <span class="badge badge--rewards">ご褒美シミュレータ</span>
+                <span class="badge badge--neutral">UX 刷新</span>
+                <time class="whats-new-date" datetime="2026-12-04">2026.12.04</time>
+              </div>
+              <h3>モバイルファースト UI・ご褒美残余枠ヒーロー＆モーダル刷新</h3>
+              <p>
+                スマホ片手の散歩中でも迷わないナビゲーションとご褒美残余枠ヒーローへ再設計。散歩記録の追加と設定を専用モーダルへ整理し、より軽快に記録できるようになりました。
+              </p>
+              <a class="whats-new-link" href="./tools/rewards/index.html">ご褒美シミュレータを見る →</a>
+            </article>
+          </div>
+
+          <!-- Interactive 1-Card Mini Gacha -->
+          <div id="portal-gacha-stage" class="gacha-stage reveal">
+            <div class="gacha-head">
+              <div class="gacha-head-title">
+                <h3>🎲 今日の新着さんぽガチャ（1枚おみくじ）</h3>
+                <p>新しく追加された 8 クエスト＆12 種の気分転換ヒントから、今すぐ試したくなる 1 枚を引いてみましょう。</p>
+              </div>
+              <button type="button" id="portal-gacha-draw" class="btn btn-primary">
+                <span aria-hidden="true">🎲</span> もう1枚ひく
+              </button>
+            </div>
+
+            <div class="gacha-controls">
+              <div class="segment-group" role="group" aria-label="ミニガチャの対象を切り替え">
+                <button type="button" class="segment-btn" data-gacha-scope="all" aria-pressed="true">すべて (20)</button>
+                <button type="button" class="segment-btn" data-gacha-scope="quests" aria-pressed="false">🧭 新クエスト (8)</button>
+                <button type="button" class="segment-btn" data-gacha-scope="escape" aria-pressed="false">🎒 プチ家出 (6)</button>
+                <button type="button" class="segment-btn" data-gacha-scope="home" aria-pressed="false">🏡 おうち (6)</button>
+              </div>
+              <span id="portal-gacha-status" style="font-size:0.84rem; color:var(--text-muted);" role="status" aria-live="polite"></span>
+            </div>
+
+            <article id="portal-gacha-card" class="gacha-card" aria-live="polite"></article>
           </div>
         </div>
       </section>
@@ -219,7 +300,7 @@
               <header class="tool-card-header">
                 <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
                   <span class="badge badge--quests">SPA / PWA • v0.2</span>
-                  <span class="badge badge--neutral">39ルール + おかわり</span>
+                  <span class="badge badge--neutral">47ルール（+8新着）</span>
                 </div>
                 <h3 class="tool-card-title">
                   <a class="card-link" href="./tools/quests/index.html">Sanpo Quests</a>
@@ -232,7 +313,7 @@
                   出発前に1〜8個の「縛りルール」をランダム抽選。道中のおかわり（追加／入れ替え）、独立した地図タブでの徒歩距離・現在地表示、電車ワープ区切り、振り返りタイムライン連動まで備えています。
                 </p>
                 <ul class="tool-highlights">
-                  <li>5カテゴリ39件の内蔵ルール＋おかわり（Add / Swap）＆カスタム追加</li>
+                  <li>5カテゴリ47件の内蔵ルール（新規8件・個別加点＆ハイブリッド判定対応）＋おかわり</li>
                   <li>独立地図タブ（地上鉄道・地下鉄点線・河川・現在地マーカー＆精度リング）</li>
                   <li>電車移動ワープ区間区切り ＆ 振り返り地点ピン連動</li>
                 </ul>
@@ -310,7 +391,7 @@
                 </p>
                 <ul class="tool-highlights">
                   <li>補給コスト別枠設計＆距離からの想定運賃自動計算（65円/km 調整可）</li>
-                  <li>歩き中は「ご褒美ポチッ／補給ポチッ」で仮登録し、帰宅後に金額確定</li>
+                  <li>モバイルファースト UI・ご褒美残余枠ヒーロー＆歩き中の「ポチッ」仮登録</li>
                   <li>MapLibre 歩行軌跡・鉄道マップ ＆ Sanpo Quests 自動取り込み連携</li>
                 </ul>
               </div>
@@ -378,8 +459,8 @@
 
               <header class="tool-card-header">
                 <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
-                  <span class="badge badge--refresh">NEW • React + PWA</span>
-                  <span class="badge badge--neutral">2D気分マップ</span>
+                  <span class="badge badge--refresh">React + PWA</span>
+                  <span class="badge badge--neutral">6パック35種 + ヒント12種</span>
                 </div>
                 <h3 class="tool-card-title">
                   <a class="card-link" href="./tools/refresh/index.html">さんぽリフレッシュ</a>
@@ -393,8 +474,8 @@
                 </p>
                 <ul class="tool-highlights">
                   <li>2Dボタニカル気分マップ（⚡イライラ・🌧️憂鬱〜🌿ほっと・☀️すっきり）</li>
-                  <li>基本7種＋定番4パック（全23種）＋マイスタンプ＆縦型タイムライン</li>
-                  <li>MapLibre 地図ピン打ち・日別日記・JSON入出力・オフライン動作</li>
+                  <li>基本7種＋定番6パック（プチ家出・おうち追加／全35種）＋気分転換ヒント12種</li>
+                  <li>マイリフレッシュ保存・MapLibre 地図ピン・日別日記・オフライン動作</li>
                 </ul>
               </div>
 
@@ -519,7 +600,7 @@
                     <a href="./tools/quests/index.html">Sanpo Quests</a>
                   </th>
                   <td>縛りルール抽選・採点・徒歩ルート記録</td>
-                  <td>39内蔵ルール＋カスタム、3公開モード、おかわり（Add/Swap）、独立地図タブ（地上鉄道・地下鉄点線・河川・現在地）、電車ワープ区切り、振り返りピン連動</td>
+                  <td>47内蔵ルール（新規8件・個別加点＆ハイブリッド判定）＋カスタム、3公開モード、おかわり（Add/Swap）、独立地図タブ、電車ワープ区切り、振り返りピン連動</td>
                   <td><code>localStorage</code> / メモ・JSON入出力 / Rewards連携 / PWAオフライン対応</td>
                   <td>TypeScript, Vite, MapLibre GL JS, OpenFreeMap, Vitest</td>
                 </tr>
@@ -528,7 +609,7 @@
                     <a href="./tools/rewards/index.html">さんぽご褒美シミュレータ</a>
                   </th>
                   <td>浮いた交通費＆距離のご褒美換算・ログ管理</td>
-                  <td>補給コスト別枠設計、距離からの想定運賃自動計算、2ステップ「ポチッ」仮登録、3種換算＆グラフ、MapLibre 軌跡・鉄道マップ、10件サンプル</td>
+                  <td>補給コスト別枠設計、距離からの想定運賃自動計算、モバイルファーストUI＆モーダル、2ステップ「ポチッ」仮登録、3種換算＆グラフ、MapLibre 軌跡マップ</td>
                   <td><code>localStorage</code> / Quests自動取り込み＆JSONインポート / サマリーコピー</td>
                   <td>React 18, TypeScript, Vite, MapLibre GL JS, SVG Chart, Vitest</td>
                 </tr>
@@ -537,7 +618,7 @@
                     <a href="./tools/refresh/index.html">さんぽリフレッシュ</a>
                   </th>
                   <td>気分の変化と小さなリフレッシュの記録・振り返り</td>
-                  <td>2Dボタニカル気分マップ（ネガティブ〜リフレッシュ）、基本7種＋定番4パック＋マイスタンプ、縦型タイムライン、地図ピン打ち、日別日記・彩り集計</td>
+                  <td>2Dボタニカル気分マップ、基本7種＋定番6パック（プチ家出・おうち追加／全35種）、気分転換ヒント12種、マイリフレッシュ保存、縦型タイムライン＆地図ピン</td>
                   <td><code>localStorage</code> / JSON書き出し・復元 / PWAオフライン対応</td>
                   <td>React 19, TypeScript, Vite, MapLibre GL JS, OpenFreeMap, Vitest</td>
                 </tr>
@@ -547,8 +628,33 @@
         </div>
       </section>
 
+      <!-- Update Log / Changelog -->
+      <section id="changelog" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Update Log — アップデート手帖</span>
+            <h2 class="section-title">最近のアップデート履歴</h2>
+            <p class="section-desc">
+              各リポジトリで進めている新クエスト・スタンプパック追加や UX 改善の歩みを、ツール別にさっと振り返れます。
+            </p>
+          </div>
+
+          <div class="changelog-toolbar reveal">
+            <div class="filter-pills" role="group" aria-label="アップデート履歴をツール別に絞り込み">
+              <button type="button" class="filter-pill" data-changelog-filter="all" aria-pressed="true">すべて</button>
+              <button type="button" class="filter-pill" data-changelog-filter="quests" aria-pressed="false">Sanpo Quests</button>
+              <button type="button" class="filter-pill" data-changelog-filter="refresh" aria-pressed="false">さんぽリフレッシュ</button>
+              <button type="button" class="filter-pill" data-changelog-filter="rewards" aria-pressed="false">ご褒美シミュレータ</button>
+            </div>
+            <span id="portal-changelog-count" style="font-size:0.86rem; color:var(--text-muted);" role="status" aria-live="polite"></span>
+          </div>
+
+          <ol id="portal-changelog-list" class="changelog-list reveal" role="list"></ol>
+        </div>
+      </section>
+
       <!-- Roadmap -->
-      <section id="roadmap" class="section">
+      <section id="roadmap" class="section section--tinted">
         <div class="container">
           <div class="section-head reveal">
             <span class="section-kicker">Project Evolution</span>

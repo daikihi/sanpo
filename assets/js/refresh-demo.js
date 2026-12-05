@@ -4,6 +4,8 @@
    supporting pointer drag, arrow-key adjustment, mood presets, and live stamping.
    ========================================================================== */
 
+import { REFRESH_HINTS } from "./updates-data.js";
+
 const MOOD_ZONES = {
   irritated: {
     label: "イライラ・焦り",
@@ -145,9 +147,49 @@ function initRefreshDemo() {
   const timelineList = document.getElementById("refresh-demo-timeline");
   const statusEl = document.getElementById("refresh-demo-status");
 
+  // Refresh Hints (NEW: escape & home)
+  const hintScopeBtns = stage.querySelectorAll("[data-hint-scope]");
+  const hintBadgeEl = document.getElementById("refresh-hint-badge");
+  const hintIconEl = document.getElementById("refresh-hint-icon");
+  const hintLabelEl = document.getElementById("refresh-hint-label");
+  const hintPromptEl = document.getElementById("refresh-hint-prompt");
+  const hintNextBtn = document.getElementById("refresh-hint-next");
+  const hintStampBtn = document.getElementById("refresh-hint-stamp");
+
   let currentMood = { valence: 0.72, arousal: 0.58 };
   let events = INITIAL_EVENTS.map((e) => ({ ...e, mood: { ...e.mood } }));
   let isDragging = false;
+  let hintScope = "all";
+  let hintIndex = 0;
+
+  const getScopedHints = () =>
+    hintScope === "all"
+      ? REFRESH_HINTS
+      : REFRESH_HINTS.filter((h) => h.scope === hintScope);
+
+  const renderHint = () => {
+    const pool = getScopedHints();
+    if (pool.length === 0 || !hintLabelEl || !hintPromptEl) return;
+    const active = pool[hintIndex % pool.length];
+    if (hintBadgeEl) hintBadgeEl.textContent = active.scopeLabel;
+    if (hintIconEl) hintIconEl.textContent = active.icon;
+    hintLabelEl.textContent = active.label;
+    hintPromptEl.textContent = active.prompt;
+  };
+
+  const addStampEvent = (icon, label) => {
+    const desc = resolveMoodDescriptor(currentMood);
+    if (events.length >= 6) {
+      events = events.slice(1);
+    }
+    events.push({
+      icon,
+      label,
+      time: formatDemoTime(events.length),
+      mood: { ...currentMood },
+    });
+    render(`${icon}「${label}」（${desc.icon} ${desc.shortLabel}）をタイムラインに追加しました！`);
+  };
 
   const render = (announcement = "") => {
     const desc = resolveMoodDescriptor(currentMood);
@@ -305,18 +347,33 @@ function initRefreshDemo() {
     btn.addEventListener("click", () => {
       const label = btn.dataset.stampLabel;
       const icon = btn.dataset.stampIcon || "✨";
-      const desc = resolveMoodDescriptor(currentMood);
-      if (events.length >= 6) {
-        events = events.slice(1);
-      }
-      events.push({
-        icon,
-        label,
-        time: formatDemoTime(events.length),
-        mood: { ...currentMood },
-      });
-      render(`${icon}「${label}」（${desc.icon} ${desc.shortLabel}）をタイムラインに追加しました！`);
+      addStampEvent(icon, label);
     });
+  });
+
+  hintScopeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      hintScope = btn.dataset.hintScope || "all";
+      hintIndex = 0;
+      hintScopeBtns.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === btn))
+      );
+      renderHint();
+    });
+  });
+
+  hintNextBtn?.addEventListener("click", () => {
+    const pool = getScopedHints();
+    if (pool.length <= 1) return;
+    hintIndex = (hintIndex + 1) % pool.length;
+    renderHint();
+  });
+
+  hintStampBtn?.addEventListener("click", () => {
+    const pool = getScopedHints();
+    if (pool.length === 0) return;
+    const active = pool[hintIndex % pool.length];
+    addStampEvent(active.icon, active.label);
   });
 
   resetBtn?.addEventListener("click", () => {
@@ -325,6 +382,7 @@ function initRefreshDemo() {
     render("サンプルの初期タイムラインへリセットしました");
   });
 
+  renderHint();
   render();
 }
 

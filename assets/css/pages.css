@@ -1218,11 +1218,465 @@
   .mood-map-pad,
   .mood-thumb,
   .mood-preset-btn,
-  .mood-stamp-btn {
+  .mood-stamp-btn,
+  .whats-new-card,
+  .gacha-card,
+  .changelog-item,
+  .refresh-hint-card,
+  .catalog-item--new {
     border: 1px solid CanvasText;
   }
 
   .mood-preset-btn[aria-pressed="true"] {
     outline: 2px solid Highlight;
   }
+}
+
+/* ==========================================================================
+   What's New Highlights Strip & Badges
+   ========================================================================== */
+.badge-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--rewards-accent);
+  color: var(--on-brand);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.whats-new-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-block-end: 1.75rem;
+}
+
+@media (min-width: 56rem) {
+  .whats-new-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.whats-new-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  border-block-start-width: 4px;
+  background: var(--surface);
+  padding: 1.2rem 1.25rem;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.whats-new-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .whats-new-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.whats-new-card--quests {
+  border-block-start-color: var(--quests-accent);
+}
+
+.whats-new-card--refresh {
+  border-block-start-color: var(--refresh-accent);
+}
+
+.whats-new-card--rewards {
+  border-block-start-color: var(--rewards-accent);
+}
+
+.whats-new-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.whats-new-date {
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.whats-new-card h3 {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.whats-new-card p {
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+
+.whats-new-link {
+  margin-block-start: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--brand-ink);
+}
+
+.whats-new-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Portal Mini-Gacha (1-Card Showcase for New Quests & Refresh Hints)
+   ========================================================================== */
+.gacha-stage {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.2rem, 3vw, 1.85rem);
+  box-shadow: var(--shadow-card-hover);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.gacha-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.gacha-head-title {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.gacha-head-title h3 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.gacha-head-title p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.gacha-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.gacha-card {
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--surface-soft);
+  padding: clamp(1.15rem, 2.5vw, 1.5rem);
+  display: grid;
+  gap: 0.7rem;
+}
+
+.gacha-card--quests {
+  border-color: var(--quests-accent);
+  background: linear-gradient(135deg, var(--quests-soft) 0%, var(--surface) 62%);
+}
+
+.gacha-card--refresh {
+  border-color: var(--refresh-accent);
+  background: linear-gradient(135deg, var(--refresh-linen) 0%, var(--surface) 64%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sanpo-gacha-pop {
+    from {
+      opacity: 0.55;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .gacha-card.is-pop {
+    animation: sanpo-gacha-pop 0.24s ease-out;
+  }
+}
+
+.gacha-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gacha-card-title {
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.gacha-card-body {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-inline-size: 52rem;
+}
+
+.gacha-card-sub {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.gacha-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.gacha-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-block-start: 0.35rem;
+}
+
+/* ==========================================================================
+   New Highlight Styling for Quests Catalog & Demo Cards
+   ========================================================================== */
+.catalog-item--new {
+  border-color: var(--quests-accent);
+  border-inline-start-width: 4px;
+  background: linear-gradient(180deg, var(--quests-soft) 0%, var(--surface) 38%);
+}
+
+.quest-card--new {
+  border-color: var(--quests-accent);
+}
+
+.filter-pill--new {
+  border-color: var(--rewards-accent);
+  color: var(--rewards-accent);
+}
+
+.filter-pill--new[aria-pressed="true"] {
+  background: var(--rewards-accent);
+  border-color: var(--rewards-accent);
+  color: var(--on-brand);
+}
+
+.catalog-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Refresh Page: Interactive Mood Refresh Hint Card
+   ========================================================================== */
+.refresh-hint-card {
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--refresh-accent);
+  background: linear-gradient(135deg, var(--refresh-linen) 0%, var(--surface) 70%);
+  padding: 1rem 1.1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.refresh-hint-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.refresh-hint-heading {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--refresh-accent);
+}
+
+.refresh-hint-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7rem;
+  align-items: start;
+}
+
+.refresh-hint-icon {
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+}
+
+.refresh-hint-text {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.refresh-hint-label {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.refresh-hint-prompt {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.refresh-hint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Update Log / Changelog ("アップデート手帖")
+   ========================================================================== */
+.changelog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 1.35rem;
+}
+
+.changelog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.changelog-item {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  border-inline-start-width: 5px;
+  background: var(--surface);
+  padding: clamp(1.15rem, 2.5vw, 1.5rem);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.changelog-item--quests {
+  border-inline-start-color: var(--quests-accent);
+}
+
+.changelog-item--refresh {
+  border-inline-start-color: var(--refresh-accent);
+}
+
+.changelog-item--rewards {
+  border-inline-start-color: var(--rewards-accent);
+}
+
+.changelog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.changelog-date {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-inline-end: 0.25rem;
+}
+
+.changelog-content {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.changelog-content h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.changelog-content p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.changelog-points {
+  list-style: none;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.changelog-points li {
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+}
+
+.changelog-points li::before {
+  content: "•";
+  color: var(--brand);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.changelog-link {
+  justify-self: start;
+  margin-block-start: 0.2rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--brand-ink);
+}
+
+.changelog-link:hover {
+  text-decoration: underline;
+}
+
+#stamp-packs .data-table th:nth-child(2),
+#stamp-packs .data-table td:nth-child(2) {
+  white-space: nowrap;
 }

@@ -98,7 +98,7 @@
             </div>
             <ul class="hero-meta-list" aria-label="Sanpo Questsのハイライト">
               <li><span aria-hidden="true">🔒</span> 位置情報・経路は端末内完結（外部送信なし）</li>
-              <li><span aria-hidden="true">🎲</span> 5カテゴリ・内蔵39ルール＋おかわり＆カスタム</li>
+              <li><span aria-hidden="true">🎲</span> 5カテゴリ・内蔵47ルール（+8新着）＋おかわり＆カスタム</li>
               <li><span aria-hidden="true">🗺️</span> 独立地図タブ（地上鉄道・地下鉄点線・河川・現在地）</li>
               <li><span aria-hidden="true">🔗</span> ご褒美シミュレータへの自動取り込み連携対応</li>
             </ul>
@@ -212,9 +212,14 @@
                 </div>
               </div>
 
-              <button type="button" id="quests-demo-shuffle" class="btn btn-quests">
-                <span aria-hidden="true">🎲</span> 試しに3枠シャッフル
-              </button>
+              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+                <button type="button" id="quests-demo-shuffle-new" class="btn btn-quests">
+                  <span aria-hidden="true">✨</span> 新着から3枠シャッフル
+                </button>
+                <button type="button" id="quests-demo-shuffle" class="btn btn-secondary">
+                  <span aria-hidden="true">🎲</span> 全体から3枠シャッフル
+                </button>
+              </div>
             </div>
 
             <div id="quests-demo-cards" class="quest-cards-grid" aria-live="polite"></div>
@@ -222,7 +227,7 @@
             <div class="demo-footnote">
               <span id="quests-demo-status" role="status" aria-live="polite"></span>
               <a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">
-                本番アプリで全39ルール＋おかわり・カスタム追加を使う ↗
+                本番アプリで全47ルール＋おかわり・カスタム追加を使う ↗
               </a>
             </div>
           </div>
@@ -291,9 +296,9 @@
 
             <article class="feature-card reveal">
               <div class="feature-icon feature-icon--quests" aria-hidden="true">⚙️</div>
-              <h3>4 種の判定機＆39内蔵ルール＋カスタム</h3>
+              <h3>4 種の判定機＆47内蔵ルール（個別加点・ハイブリッド対応）</h3>
               <p>
-                <code>manual</code>・<code>counter</code>・<code>location_check</code>・<code>session_rule</code> の4種判定機を搭載。遠方ナンバー2段階ルールを含む39件に加え、オリジナル縛りルールをブラウザへ追加できます。
+                <code>manual</code>・<code>counter</code>・<code>location_check</code>・<code>session_rule</code> の4種判定機を搭載。新規8クエスト追加で全47件へ拡充し、カウント個別加点とハイブリッド <code>session_rule</code>、オリジナル縛り追加にも対応しています。
               </p>
             </article>
 
@@ -356,29 +361,132 @@
       </section>
 
       <!-- 5-Category Catalog Explorer -->
-      <section class="section">
+      <section id="rule-catalog" class="section">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-kicker">Rule Catalog (39 Built-in)</span>
-            <h2 class="section-title">5 カテゴリ・内蔵ルール図鑑（ピックアップ）</h2>
+            <span class="section-kicker">Rule Catalog (47 Built-in • +8 NEW)</span>
+            <h2 class="section-title">5 カテゴリ・内蔵ルール図鑑（新着8件＋ピックアップ）</h2>
             <p class="section-desc">
-              内蔵 39 件の中から代表的なルールをカテゴリ別に覗いてみましょう。アプリ本番では全 39 件の閲覧・除外カテゴリ指定・おかわり・カスタム追加が可能です。
+              新しく仲間入りした 8 件のクエスト（個別加点カウント・ハイブリッド判定対応）と代表的なルールをカテゴリ別に覗いてみましょう。アプリ本番では全 47 件の閲覧・除外カテゴリ指定・おかわり・カスタム追加が可能です。
             </p>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-block-end:1.25rem;">
             <div class="filter-pills" role="group" aria-label="ルールカテゴリ絞り込み">
-              <button type="button" class="filter-pill" data-catalog-filter="all" aria-pressed="true">すべて (12)</button>
-              <button type="button" class="filter-pill" data-catalog-filter="route" aria-pressed="false">ルート (9件内蔵)</button>
-              <button type="button" class="filter-pill" data-catalog-filter="waypoint" aria-pressed="false">立ち寄り (8件内蔵)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="all" aria-pressed="true">すべて (20)</button>
+              <button type="button" class="filter-pill filter-pill--new" data-catalog-filter="new" aria-pressed="false">✨ 新着のみ (8)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="route" aria-pressed="false">ルート (12件内蔵)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="waypoint" aria-pressed="false">立ち寄り (9件内蔵)</button>
               <button type="button" class="filter-pill" data-catalog-filter="constraint" aria-pressed="false">制約 (7件内蔵)</button>
-              <button type="button" class="filter-pill" data-catalog-filter="pace_style" aria-pressed="false">ペース・スタイル (9件内蔵)</button>
-              <button type="button" class="filter-pill" data-catalog-filter="time_area" aria-pressed="false">時間・エリア (6件内蔵)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="pace_style" aria-pressed="false">ペース・スタイル (12件内蔵)</button>
+              <button type="button" class="filter-pill" data-catalog-filter="time_area" aria-pressed="false">時間・エリア (7件内蔵)</button>
             </div>
-            <span id="catalog-count" style="font-size:0.86rem; color:var(--text-muted);" role="status" aria-live="polite">12 件の代表ルールを表示中</span>
+            <span id="catalog-count" style="font-size:0.86rem; color:var(--text-muted);" role="status" aria-live="polite">20 件の代表ルールを表示中</span>
           </div>
 
-          <ul class="catalog-list">
+          <ul class="catalog-list" role="list">
+            <!-- NEW 8 Quests (2026-12-05) -->
+            <li class="catalog-item catalog-item--new" data-catalog-category="route" data-catalog-new="true">
+              <div class="catalog-item-head">
+                <span class="catalog-item-title">地図を見ずに直感でゴールへ向かう</span>
+                <span class="badge-new">NEW</span>
+              </div>
+              <span class="catalog-item-hint">ヒント：ナビ・地図封印の進行チャレンジ</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ルート</span>
+                <span class="pt-bonus">+35 pt</span>
+                <span class="pt-penalty">-15 pt</span>
+                <span class="quest-cat-tag">ハイブリッド</span>
+              </div>
+            </li>
+            <li class="catalog-item catalog-item--new" data-catalog-category="route" data-catalog-new="true">
+              <div class="catalog-item-head">
+                <span class="catalog-item-title">交差点で右折と左折を交互に繰り返す</span>
+                <span class="badge-new">NEW</span>
+              </div>
+              <span class="catalog-item-hint">ヒント：曲がり方のリズム縛り</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ルート</span>
+                <span class="pt-penalty">-15 pt / 崩れ</span>
+                <span class="quest-cat-tag">counter</span>
+              </div>
+            </li>
+            <li class="catalog-item catalog-item--new" data-catalog-category="pace_style" data-catalog-new="true">
+              <div class="catalog-item-head">
+                <span class="catalog-item-title">指定の「色・形」の被写体を3つ見つける</span>
+                <span class="badge-new">NEW</span>
+              </div>
+              <span class="catalog-item-hint">ヒント：街中の色や形を探す観察お題</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ペース・スタイル</span>
+                <span class="pt-bonus">+15 pt / 件</span>
+                <span class="quest-cat-tag">個別加点・最大3件</span>
+              </div>
+            </li>
+            <li class="catalog-item catalog-item--new" data-catalog-category="pace_style" data-catalog-new="true">
+              <div class="catalog-item-head">
+                <span class="catalog-item-title">超遠方ナンバーの車を見つける</span>
+                <span class="badge-new">NEW</span>
+              </div>
+              <span class="catalog-item-hint">ヒント：レア車両・遠方ナンバー発見お題</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ペース・スタイル</span>
+                <span class="pt-bonus">+25 pt / 台</span>
+                <span class="quest-cat-tag">個別加点・最大2台</span>
+              </div>
+            </li>
+            <li class="catalog-item catalog-item--new" data-catalog-category="pace_style" data-catalog-new="true">
+              <div class="catalog-item-head">
+                <span class="catalog-item-title">大手コンビニ看板・カラーコーンを見たら減点</span>
+                <span class="badge-new">NEW</span>
+              </div>
+              <span class="catalog-item-hint">ヒント：視界に入る特定モチーフの回避縛り</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ペース・スタイル</span>
+                <span class="pt-penalty">-10 pt / 回</span>
+                <span class="quest-cat-tag">回避縛り</span>
+              </div>
+            </li>
+            <li class="catalog-item catalog-item--new" data-catalog-category="waypoint" data-catalog-new="true">
+              <div class="catalog-item-head">
+                <span class="catalog-item-title">AED・公衆トイレ・避難場所など「役立つ設備」を2つ見つける</span>
+                <span class="badge-new">NEW</span>
+              </div>
+              <span class="catalog-item-hint">ヒント：もしもの時に役立つ街の設備探し</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">立ち寄り</span>
+                <span class="pt-bonus">+20 pt / 箇所</span>
+                <span class="quest-cat-tag">個別加点・防災</span>
+              </div>
+            </li>
+            <li class="catalog-item catalog-item--new" data-catalog-category="route" data-catalog-new="true">
+              <div class="catalog-item-head">
+                <span class="catalog-item-title">鉄道横断・河川並走・自治体境界越えを意識して歩く</span>
+                <span class="badge-new">NEW</span>
+              </div>
+              <span class="catalog-item-hint">ヒント：鉄道・河川・境界のインフラ攻略</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">ルート</span>
+                <span class="pt-bonus">+30 pt</span>
+                <span class="pt-penalty">-15 pt</span>
+                <span class="quest-cat-tag">ハイブリッド session_rule</span>
+              </div>
+            </li>
+            <li class="catalog-item catalog-item--new" data-catalog-category="time_area" data-catalog-new="true">
+              <div class="catalog-item-head">
+                <span class="catalog-item-title">結果の着地・長時間ウェーブで後半も盛り上げる</span>
+                <span class="badge-new">NEW</span>
+              </div>
+              <span class="catalog-item-hint">ヒント：着地結果や長時間経過で評価するお題</span>
+              <div class="catalog-item-meta">
+                <span class="quest-cat-tag">時間・エリア</span>
+                <span class="pt-bonus">+25 pt</span>
+                <span class="pt-penalty">-10 pt</span>
+                <span class="quest-cat-tag">ハイブリッド session_rule</span>
+              </div>
+            </li>
+
+            <!-- Classic Pickup Rules -->
             <li class="catalog-item" data-catalog-category="route">
               <span class="catalog-item-title">鉄道線路をクロスしない</span>
               <span class="catalog-item-hint">ヒント：鉄のラインのこちら側だけで完結</span>
@@ -457,7 +565,7 @@
               <div class="catalog-item-meta">
                 <span class="quest-cat-tag">ペース・スタイル</span>
                 <span class="pt-bonus">+15 pt</span>
-                <span class="quest-cat-tag">NEW・2段階</span>
+                <span class="quest-cat-tag">2段階</span>
               </div>
             </li>
             <li class="catalog-item" data-catalog-category="pace_style">
@@ -466,7 +574,7 @@
               <div class="catalog-item-meta">
                 <span class="quest-cat-tag">ペース・スタイル</span>
                 <span class="pt-bonus">+35 pt</span>
-                <span class="quest-cat-tag">NEW・2段階</span>
+                <span class="quest-cat-tag">2段階</span>
               </div>
             </li>
             <li class="catalog-item" data-catalog-category="time_area">

@@ -99,7 +99,7 @@
             <ul class="hero-meta-list" aria-label="さんぽリフレッシュのハイライト">
               <li><span aria-hidden="true">🔒</span> 日記・気分・位置ピンは端末内完結（外部送信なし）</li>
               <li><span aria-hidden="true">🎨</span> ウォームリネン配色＆2Dボタニカル気分マップ</li>
-              <li><span aria-hidden="true">🌸</span> 基本7種＋定番4パック（全23種）＋マイスタンプ</li>
+              <li><span aria-hidden="true">🌸</span> 基本7種＋定番6パック（全35種）＋気分転換ヒント12種</li>
               <li><span aria-hidden="true">📱</span> ホーム画面追加・オフライン動作（PWA）</li>
             </ul>
           </div>
@@ -245,16 +245,46 @@
                 </div>
               </div>
 
-              <!-- Right: Stamp Pad + Mini Timeline -->
+              <!-- Right: Refresh Hint + Stamp Pad + Mini Timeline -->
               <div class="mood-demo-panel">
+                <aside class="refresh-hint-card" aria-label="ちょっと気分転換のヒント（新機能体験）">
+                  <div class="refresh-hint-head">
+                    <div class="refresh-hint-heading">
+                      <span class="badge-new">NEW</span>
+                      <span>ちょっと気分転換のヒント</span>
+                      <span id="refresh-hint-badge" class="badge badge--refresh">🎒 プチ家出</span>
+                    </div>
+                    <div class="segment-group" role="group" aria-label="気分転換ヒントの種類を切り替え">
+                      <button type="button" class="segment-btn" data-hint-scope="all" aria-pressed="true">ぜんぶ</button>
+                      <button type="button" class="segment-btn" data-hint-scope="escape" aria-pressed="false">🎒 プチ家出</button>
+                      <button type="button" class="segment-btn" data-hint-scope="home" aria-pressed="false">🏡 おうち</button>
+                    </div>
+                  </div>
+                  <div class="refresh-hint-body">
+                    <span id="refresh-hint-icon" class="refresh-hint-icon" aria-hidden="true">🥤</span>
+                    <div class="refresh-hint-text">
+                      <strong id="refresh-hint-label" class="refresh-hint-label">自販機・コンビニへふらっと</strong>
+                      <p id="refresh-hint-prompt" class="refresh-hint-prompt">温かい飲み物やアイス・おやつを1つ買いに、近くの自販機やコンビニまでふらっと出てみる</p>
+                    </div>
+                  </div>
+                  <div class="refresh-hint-actions">
+                    <button type="button" id="refresh-hint-stamp" class="btn btn-refresh" style="padding:0.42rem 0.95rem; font-size:0.86rem;">
+                      これを今の気分でスタンプ
+                    </button>
+                    <button type="button" id="refresh-hint-next" class="btn btn-secondary" style="padding:0.42rem 0.95rem; font-size:0.86rem;">
+                      べつのヒントを見る
+                    </button>
+                  </div>
+                </aside>
+
                 <div>
                   <span class="control-group-label" style="display:block; margin-block-end:0.55rem;">今の気分でワンタップスタンプを押す</span>
                   <div class="mood-stamp-grid">
                     <button type="button" class="mood-stamp-btn" data-stamp-icon="🚪" data-stamp-label="とりあえず外に出た">🚪 とりあえず外に出た</button>
-                    <button type="button" class="mood-stamp-btn" data-stamp-icon="🌬️" data-stamp-label="きもちいい深呼吸">🌬️ きもちいい深呼吸</button>
+                    <button type="button" class="mood-stamp-btn" data-stamp-icon="🍃" data-stamp-label="5分だけ外の風にあたる">🍃 5分だけ外の風にあたる</button>
+                    <button type="button" class="mood-stamp-btn" data-stamp-icon="🍞" data-stamp-label="ぷちリッチなトースト">🍞 ぷちリッチなトースト</button>
                     <button type="button" class="mood-stamp-btn" data-stamp-icon="🌿" data-stamp-label="木漏れ日がきれい">🌿 木漏れ日がきれい</button>
                     <button type="button" class="mood-stamp-btn" data-stamp-icon="☕" data-stamp-label="お気に入りコーヒー">☕ お気に入りコーヒー</button>
-                    <button type="button" class="mood-stamp-btn" data-stamp-icon="🥐" data-stamp-label="焼きたてパンの香り">🥐 焼きたてパンの香り</button>
                     <button type="button" class="mood-stamp-btn" data-stamp-icon="✨" data-stamp-label="いいもの見つけた">✨ いいもの見つけた</button>
                   </div>
                 </div>
@@ -273,7 +303,7 @@
             <div class="demo-footnote">
               <span id="refresh-demo-status" role="status" aria-live="polite"></span>
               <a href="https://daikihi.github.io/sanpo-refresh-quests/" target="_blank" rel="noopener noreferrer">
-                本番アプリで定番4パック・地図ピン・日記も使ってみる ↗
+                本番アプリで定番6パック・気分転換ヒント12種・地図ピンも使ってみる ↗
               </a>
             </div>
           </div>
@@ -302,9 +332,9 @@
 
             <article class="feature-card reveal">
               <div class="feature-icon feature-icon--refresh" aria-hidden="true">🌸</div>
-              <h3>ワンタップスタンプ＆定番4パック</h3>
+              <h3>定番6パック（全35種）＆ 気分転換ヒント12種</h3>
               <p>
-                基本7種に加え、「朝さんぽ」「カフェ＆おやつ」「自然＆きせつ」「まち歩き＆発見」の定番4パック（全23種）を ON/OFF 可能。自分だけのマイスタンプも自由に追加できます。
+                基本7種＋定番6パック（新設の「プチ家出・外気浴」「おうち・まったり」含む全35種）を ON/OFF 可能。ワンタップで押せる気分転換ヒントカードや、クイック入力からのマイリフレッシュ保存にも対応しました。
               </p>
             </article>
 
@@ -344,19 +374,19 @@
       </section>
 
       <!-- Categories & Packs Table -->
-      <section class="section section--tinted">
+      <section id="stamp-packs" class="section section--tinted">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-kicker">Stamps &amp; Packs (23 Built-in)</span>
-            <h2 class="section-title">基本スタンプ＋定番 4 パック一覧</h2>
+            <span class="section-kicker">Stamps &amp; Packs (35 Built-in • +2 NEW Packs)</span>
+            <h2 class="section-title">基本スタンプ＋定番 6 パック一覧</h2>
             <p class="section-desc">
-              「自然・そら」「カフェ・おやつ」「発見・寄り道」「からだ・深呼吸」「ひと・どうぶつ」「ひと息・余白」の 6 カテゴリに分かれたスタンプを、ライフスタイルに合わせて ON/OFF できます。
+              「プチ家出・外気浴」「おうち・まったり」の2パックが新しく仲間入り。外へガッツリ歩かない日でも、今の気分に寄り添うスタンプをライフスタイルに合わせて ON/OFF できます。
             </p>
           </div>
 
           <div class="table-scroll reveal">
             <table class="data-table">
-              <caption>さんぽリフレッシュの内蔵スタンプパック構成（全23種＋マイスタンプ）</caption>
+              <caption>さんぽリフレッシュの内蔵スタンプパック構成（全35種＋気分転換ヒント12種＋マイリフレッシュ）</caption>
               <thead>
                 <tr>
                   <th scope="col">パック名</th>
@@ -366,6 +396,18 @@
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <th scope="row">🎒 プチ家出・外気浴パック <span class="badge-new">NEW</span></th>
+                  <td>5 種</td>
+                  <td>🥤 自販機・コンビニへふらっと / 🍃 5分だけ外の風にあたる / 👟 いつもの角までUターン散歩 / 🌳 公園・水辺へちょっと避難 / ♨️ 図書館・カフェ・銭湯へ避難</td>
+                  <td>遠くへ歩く気力はないけれど、少しだけ外の空気を吸って気分を変えたい日に。</td>
+                </tr>
+                <tr>
+                  <th scope="row">🏡 おうち・まったりパック <span class="badge-new">NEW</span></th>
+                  <td>7 種</td>
+                  <td>🍞 ぷちリッチなトースト / 🫖 おうちで丁寧に一杯淹れた / 🍷 今晩のお酒が美味かった / 🍱 作らず気楽にホッとした / 🫧 窓を開けて空気入れ替え / 🕯️ 音・照明・香りでくつろぐ</td>
+                  <td>雨の日や外に出ない休日、おうちの小さな心地よさをそのまま残したいときに。</td>
+                </tr>
                 <tr>
                   <th scope="row">🌿 基本汎用（常時ON）</th>
                   <td>7 種</td>
