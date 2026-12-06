@@ -15,6 +15,7 @@
 | **Sanpo Quests** *(v0.2)* | ランダムな縛りルール、おかわり、独立地図タブ・徒歩距離＆電車ワープ区切りで街歩きにゲーム性を添える SPA / PWA | [`tools/quests/`](./tools/quests/index.html) | [daikihi.github.io/sanpo-quests/](https://daikihi.github.io/sanpo-quests/) | [daikihi/sanpo-quests](https://github.com/daikihi/sanpo-quests) |
 | **さんぽご褒美シミュレータ**<br>*(Sanpo Rewards v0.2)* | 浮いた交通費と歩行距離をご褒美枠へ自動換算。補給コスト別枠、ポチッ仮登録、MapLibre 軌跡マップ、Sanpo Quests 自動取り込み対応 | [`tools/rewards/`](./tools/rewards/index.html) | [daikihi.github.io/sanpo-rewards/](https://daikihi.github.io/sanpo-rewards/) | [daikihi/sanpo-rewards](https://github.com/daikihi/sanpo-rewards) |
 | **さんぽリフレッシュ**<br>*(Sanpo Refresh Quests)* | 2Dボタニカル気分マップとワンタップスタンプで気分のうつりかわりをゆるく残す PWA 散歩手帳 | [`tools/refresh/`](./tools/refresh/index.html) | [daikihi.github.io/sanpo-refresh-quests/](https://daikihi.github.io/sanpo-refresh-quests/) | [daikihi/sanpo-refresh-quests](https://github.com/daikihi/sanpo-refresh-quests) |
+| **Sanpo-tabi** *(NEW)* | 時間の連なりとしての旅のセットをゆるく編み、ズレ比較や 5 テーマ×4 フォントの SNS 旅カード PNG 出力までブラウザ内完結で行うツール | [`tools/tabi/`](./tools/tabi/index.html) | [daikihi.github.io/sanpo-tabi/](https://daikihi.github.io/sanpo-tabi/) | [daikihi/sanpo-tabi](https://github.com/daikihi/sanpo-tabi) |
 
 ---
 
@@ -49,6 +50,14 @@
 - **縦型タイムライン・MapLibre 地図ピン・1日のふりかえり**: 時刻調整・メモ追記・★スペシャルタグ・ハイライト設定、現在地／地図タップでの場所ピン配置、日別日記、JSON 書き出し＆復元に対応。
 - **ウォームリネン配色・端末内完結・PWA**: 目にやさしい低彩度ボタニカル配色。全データはブラウザ内（`localStorage`）完結で、Service Worker によりオフラインでも動作します。
 
+### 4. Sanpo-tabi — 時間の連なりとしての旅をゆるく編む（NEW）
+
+- **C → A ルート並び替え＆自宅非露出の起点差し替え**: 起点・終点を固定した幹線道路ベース最短目安たたき台（C）から、`≡` ハンドルで手動並び替え（A）した瞬間にカスタム順をプライマリ保持。旅カード公開時の自宅露出を防ぐ起点・終点の経路上差し替えに対応します。
+- **距離ベース計算（速度非考慮）＆事前 `prepare` ＋区間別移動手段**: 直線距離 × 幹線道路係数で目安距離を算出（車利用時はカーナビ等での現地確認を明記）。基本のレンタカー設定に加え、区間ごとに自転車・徒歩・電車/バス（列車名・複数乗換メモ付き）へ個別切替可能です。
+- **`prepare` → `v1 / v2` バージョニング＆「ズレ」ひとことバッジ**: 編集はすべて下書き（`prepare`）に行い、明示的な確定コミット時のみ `v1 / v2` を保存。寄り道・見送り・滞在時間増減・順番変更・移動手段変更を「ズレ」バッジとして自動検出＋手動追加できます。
+- **複数案の比較・合算（`Sum / Diff / 併記`）＆ 固定UUID + VectorClock**: ブラウザごとの固定 UUID をキーにした `VectorClock` と「最終的に通った道」を JSON に保持し、他案との合算・差分比較・復元を行えます。
+- **ハイブリッド枚数ルール＆ 5 テーマ × 4 フォント動的 PNG 旅カード出力**: 基本 `Index 1枚 + 各日 n 枚（n + 1）`（6箇所超過日のみ自動分割）。5テーマ・4フォント・ムードコピー手編集・バージョン印字・Instagram 4:5 / 1:1 PNG 保存＆キャプションコピー、さらに複数旅切替・場所検索・MapLibre 地図プレビューに対応します。
+
 ---
 
 ## ポータルサイトの構成と特徴
@@ -56,11 +65,12 @@
 このリポジトリの Web サイトは **ビルド不要・依存パッケージゼロの静的マルチページ構成（HTML / CSS / ES Modules）** で構築されています。
 
 - **新着アピール・ミニガチャ・アップデート手帖**:
-  - トップページに **What's New（おさんぽ便り）**・**今日の新着さんぽガチャ（新クエスト8件＋気分転換ヒント12種の1枚おみくじ）**・ツール別フィルタ付きの **アップデート手帖（Changelog）** を備え、更新データは `assets/js/updates-data.js` で一元管理しています。
-- **インタラクティブ体験付きの紹介ページ（全3ツール）**:
+  - トップページに **What's New（おさんぽ便り）**・**今日の新着さんぽガチャ（Sanpo-tabi 5テーマ＋新クエスト8件＋気分転換ヒント12種の1枚おみくじ）**・ツール別フィルタ付きの **アップデート手帖（Changelog）** を備え、更新データは `assets/js/updates-data.js` で一元管理しています。
+- **インタラクティブ体験付きの紹介ページ（全4ツール）**:
   - `Sanpo Quests` 紹介ページでは、**公開モード切替・難易度ウェイト再計算・新着8件を含む3枠シャッフル抽選・「✨ 新着のみ」付きカテゴリ別ルール図鑑絞り込み** をその場で試せます。
   - `さんぽご褒美シミュレータ` 紹介ページでは、**距離ベース想定運賃の自動計算トグル（65円/km）と各スライダー試算** により、「補給代を増やしてもご褒美残余枠が減らない仕組み」と 4 種の換算進捗バーをリアルタイム体験できます。
   - `さんぽリフレッシュ` 紹介ページでは、**2D ボタニカル気分マップ＆「ちょっと気分転換のヒント」カード（プチ家出／おうち切替＋ワンタップスタンプ）** をリアルタイム体験できます。
+  - `Sanpo-tabi` 紹介ページでは、**起点・終点固定の C→A ルート手動並び替え・区間別移動手段切替・予定(`v1`)との「ズレ」バッジ自動検出・5テーマ×4フォント×4:5/1:1 の旅カードライブプレビュー＆ムードコピー手編集** をその場で体験できます。
 - **モダン Web プラットフォーム準拠 & アクセシビリティ**:
   - OS のライト／ダークモードへ自動追従（`color-scheme: light dark` + `light-dark()` + `prefers-color-scheme` フォールバック）
   - Cross-Document View Transitions（`@view-transition`）による滑らかなページ遷移
@@ -80,23 +90,26 @@ sanpo/
 ├── assets/
 │   ├── favicon.svg             # sanpo プロジェクト共通アイコン
 │   ├── css/
-│   │   ├── tokens.css          # 3ツール調和・ライト／ダーク両対応デザイントークン
-│   │   ├── base.css            # ナビゲーション・3カラムカード・モーション・基本スタイル
+│   │   ├── tokens.css          # 4ツール調和・ライト／ダーク両対応デザイントークン
+│   │   ├── base.css            # ナビゲーション・カード・モーション・基本スタイル
 │   │   └── pages.css           # ヒーロー・インタラクティブデモ・ページ専用レイアウト
 │   └── js/
 │       ├── site.js             # レスポンシブナビ＆モダンCSSフォールバック
-│       ├── updates-data.js     # 新着クエスト・気分転換ヒント・アップデート手帖の共有データ
+│       ├── updates-data.js     # 新着ツール・クエスト・気分転換ヒント・アップデート手帖の共有データ
 │       ├── portal-highlights.js # トップページ用ミニガチャ＆アップデート手帖フィルタ
 │       ├── quests-demo.js      # Sanpo Quests 紹介ページ用ライブ体験デモ＆図鑑フィルタ
 │       ├── rewards-demo.js     # さんぽご褒美シミュレータ紹介ページ用ミニ試算デモ
-│       └── refresh-demo.js     # さんぽリフレッシュ紹介ページ用 2D 気分マップ＆ヒント体験デモ
+│       ├── refresh-demo.js     # さんぽリフレッシュ紹介ページ用 2D 気分マップ＆ヒント体験デモ
+│       └── tabi-demo.js        # Sanpo-tabi 紹介ページ用ルート並び替え＆旅カードライブ体験デモ
 ├── tools/
 │   ├── quests/
 │   │   └── index.html          # Sanpo Quests リッチ紹介ページ
 │   ├── rewards/
 │   │   └── index.html          # さんぽご褒美シミュレータ リッチ紹介ページ
-│   └── refresh/
-│       └── index.html          # さんぽリフレッシュ リッチ紹介ページ
+│   ├── refresh/
+│   │   └── index.html          # さんぽリフレッシュ リッチ紹介ページ
+│   └── tabi/
+│       └── index.html          # Sanpo-tabi リッチ紹介ページ
 ├── index.html                  # sanpo メインポータルページ
 ├── LICENSE
 └── README.md
@@ -116,7 +129,7 @@ python3 -m http.server 8000
 npx serve .
 ```
 
-ブラウザで `http://localhost:8000/` を開くと、メインポータルおよび全3ツールの紹介ページを閲覧できます。
+ブラウザで `http://localhost:8000/` を開くと、メインポータルおよび全4ツールの紹介ページを閲覧できます。
 
 ---
 

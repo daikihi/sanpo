@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="時間の連なりとしての旅のセットをゆるく編み、予定と実際の「ズレ」ひとことバッジや SNS / note 共有向け旅カード PNG 出力までブラウザ内完結で楽しめるツール「Sanpo-tabi」の公式紹介ページ。"
+    />
+    <title>Sanpo-tabi — 時間の連なりとしての旅をゆるく編む | sanpo</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/pages.css" />
+    <script type="module" src="../../assets/js/site.js"></script>
+    <script type="module" src="../../assets/js/tabi-demo.js"></script>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link visually-hidden" href="#main-heading">メインコンテンツへ移動</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo" href="../../index.html">
+          <img src="../../assets/favicon.svg" alt="" width="32" height="32" />
+          <span>sanpo</span>
+          <span class="site-logo-tag">Project Portal</span>
+        </a>
+
+        <nav class="site-nav" aria-label="サイト内メニュー">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <span>メニュー</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../../index.html">ホーム</a></li>
+            <li><a href="../quests/index.html">Sanpo Quests</a></li>
+            <li><a href="../rewards/index.html">ご褒美シミュレータ</a></li>
+            <li><a href="../refresh/index.html">さんぽリフレッシュ</a></li>
+            <li><a href="./index.html" aria-current="page">Sanpo-tabi</a></li>
+            <li><a href="https://github.com/daikihi/sanpo-tabi" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <nav class="breadcrumb container" aria-label="パンくずリスト">
+        <ol>
+          <li><a href="../../index.html">sanpo ホーム</a></li>
+          <li aria-current="page">Sanpo-tabi</li>
+        </ol>
+      </nav>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span aria-hidden="true">🧳</span>
+              <span>NEW ・ React 19 + MapLibre ・ 完全フロントエンド完結</span>
+            </div>
+            <h1 id="main-heading" class="hero-title" tabindex="-1">
+              <span class="hero-title-accent--tabi">Sanpo-tabi</span><br />
+              時間の連なりとしての旅を、ゆるく編む
+            </h1>
+            <p class="hero-lead">
+              日常のワンカットではなく「時間の連なりとしての旅のセット」をゆるく組み立て、帰路や帰宅後の振り返り・SNS（Instagram / note）共有へつなぐブラウザ完結ツールです。
+              <strong>起点・終点固定の C → A 手動並び替え</strong>、区間ごとの移動手段切替、<strong>予定（<code>v1</code>）と実際（<code>v2</code>）の「ズレ」ひとことバッジ</strong>、そして <strong>5 テーマ × 4 フォントの動的旅カード PNG 出力</strong>まで備えています。
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-tabi"
+                href="https://daikihi.github.io/sanpo-tabi/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Sanpo-tabi を開く ↗
+              </a>
+              <a class="btn btn-secondary" href="#interactive-demo">ルート＆旅カードを試す</a>
+              <a
+                class="btn btn-ghost"
+                href="https://github.com/daikihi/sanpo-tabi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub リポジトリ ↗
+              </a>
+            </div>
+            <ul class="hero-meta-list" aria-label="Sanpo-tabi のハイライト">
+              <li><span aria-hidden="true">🔒</span> 自宅露出を防ぐ起点・終点差し替え＆端末内完結</li>
+              <li><span aria-hidden="true">📏</span> 速度非考慮・距離ベースのゆるい目安設計</li>
+              <li><span aria-hidden="true">🔀</span> <code>prepare</code> → <code>v1/v2</code> コミット＆「ズレ」バッジ</li>
+              <li><span aria-hidden="true">🎴</span> ハイブリッド枚数ルール＆ 4:5 / 1:1 PNG 出力</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <svg viewBox="0 0 560 404" role="img" aria-labelledby="tabi-hero-svg-title">
+              <title id="tabi-hero-svg-title">Sanpo-tabi の画面イメージ：Day 1 タイムラインのスポット並び替え、区間別移動手段、v1 から v2 のズレバッジ、5 テーマ旅カード出力プレビュー</title>
+              <defs>
+                <linearGradient id="tabi-ribbon" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#2f5282" />
+                  <stop offset="52%" stop-color="#4a6b5d" />
+                  <stop offset="100%" stop-color="#c69648" />
+                </linearGradient>
+              </defs>
+
+              <rect width="560" height="404" rx="18" fill="#f5f2eb" />
+              <rect x="20" y="18" width="520" height="8" rx="4" fill="url(#tabi-ribbon)" />
+
+              <!-- Header bar -->
+              <rect x="20" y="32" width="520" height="44" rx="12" fill="#ffffff" stroke="#ded7ca" />
+              <text x="36" y="59" font-size="15" font-weight="800" fill="#232c36">🧳 Sanpo-tabi</text>
+              <rect x="166" y="42" width="136" height="24" rx="12" fill="#e8f0fa" />
+              <text x="234" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2f5282">湘南・葉山 ゆるい2日旅</text>
+              <rect x="310" y="42" width="96" height="24" rx="12" fill="#fbf2e1" />
+              <text x="358" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#8f601d">v1 → v2 下書き</text>
+              <rect x="414" y="42" width="114" height="24" rx="12" fill="#eaf1ed" />
+              <text x="471" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#3d6d58">✋ 手動カスタム順</text>
+
+              <!-- Left: Timeline with C->A handles & leg transport -->
+              <g transform="translate(20, 88)">
+                <rect width="290" height="242" rx="14" fill="#faf8f3" stroke="#d9d1c3" stroke-width="1.4" />
+                <text x="14" y="24" font-size="11" font-weight="800" fill="#2f5282">Day 1 · 湘南の海沿いと古い書店</text>
+
+                <!-- Spot 1: Start -->
+                <rect x="14" y="34" width="262" height="34" rx="9" fill="#ffffff" stroke="#c3d4e8" stroke-width="1.3" />
+                <rect x="22" y="42" width="38" height="18" rx="9" fill="#2f5282" />
+                <text x="41" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">起点</text>
+                <text x="68" y="55" font-size="11.5" font-weight="800" fill="#1e2730">🚉 藤沢駅南口 レンタカー</text>
+                <text x="248" y="55" font-size="9.5" font-weight="700" fill="#68727d">固定</text>
+
+                <!-- Leg 1 -->
+                <line x1="36" y1="68" x2="36" y2="88" stroke="#9fb3ca" stroke-width="2" stroke-dasharray="3 2.5" />
+                <text x="48" y="82" font-size="9.5" font-weight="700" fill="#526170">🚗 レンタカー · 幹線道路目安 4.9 km</text>
+
+                <!-- Spot 2 -->
+                <rect x="14" y="88" width="262" height="34" rx="9" fill="#ffffff" stroke="#ded7ca" stroke-width="1.2" />
+                <text x="24" y="109" font-size="11.5" font-weight="800" fill="#1e2730">🌊 片瀬江ノ島 弁天橋</text>
+                <text x="256" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#68727d">≡</text>
+
+                <!-- Leg 2 -->
+                <line x1="36" y1="122" x2="36" y2="142" stroke="#4a6b5d" stroke-width="2" stroke-dasharray="3 2.5" />
+                <rect x="46" y="125" width="160" height="15" rx="7.5" fill="#e7f0eb" />
+                <text x="54" y="136" font-size="9.2" font-weight="700" fill="#2c5643">🚲 区間切替：自転車 · 3.0 km</text>
+
+                <!-- Spot 3 (Detour) -->
+                <rect x="14" y="144" width="262" height="36" rx="9" fill="#fffaf0" stroke="#dfb97a" stroke-width="1.4" />
+                <text x="24" y="162" font-size="11.5" font-weight="800" fill="#3a2810">🍨 稲村ヶ崎 夕焼けジェラート</text>
+                <text x="24" y="175" font-size="9" font-weight="700" fill="#8f601d">+ 予定外の寄り道バッジ自動検出</text>
+                <text x="256" y="166" text-anchor="middle" font-size="13" font-weight="800" fill="#8f601d">≡</text>
+
+                <!-- Spot 4: Goal -->
+                <line x1="36" y1="180" x2="36" y2="196" stroke="#9fb3ca" stroke-width="2" stroke-dasharray="3 2.5" />
+                <rect x="14" y="196" width="262" height="34" rx="9" fill="#ffffff" stroke="#dfb97a" stroke-width="1.3" />
+                <rect x="22" y="204" width="38" height="18" rx="9" fill="#9c6c22" />
+                <text x="41" y="216" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">終点</text>
+                <text x="68" y="217" font-size="11.5" font-weight="800" fill="#1e2730">🏡 逗子海岸 小さな宿</text>
+                <text x="248" y="217" font-size="9.5" font-weight="700" fill="#68727d">固定</text>
+              </g>
+
+              <!-- Right: Travel Card PNG Preview (Night Drive / Linen style) -->
+              <g transform="translate(324, 88)">
+                <rect width="216" height="242" rx="14" fill="#1a2433" stroke="#3b4c63" stroke-width="1.5" />
+                <rect x="14" y="14" width="84" height="20" rx="10" fill="#e5b869" />
+                <text x="56" y="27.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#18202c">Sanpo-tabi v2</text>
+                <rect x="146" y="14" width="56" height="20" rx="10" fill="#2e3d52" />
+                <text x="174" y="27.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f4d69c">2 / 3 枚</text>
+
+                <text x="14" y="56" font-size="13.5" font-weight="800" fill="#f3f1eb">湘南・葉山 2日旅</text>
+                <text x="14" y="73" font-size="9.5" fill="#b6c2d1">ナイトドライブ · 4:5 PNG 出力</text>
+
+                <rect x="14" y="84" width="188" height="44" rx="9" fill="#29384d" />
+                <text x="22" y="102" font-size="9.5" font-weight="700" fill="#f3f1eb">“ジェラートの寄り道と海沿い</text>
+                <text x="22" y="117" font-size="9.5" font-weight="700" fill="#f3f1eb">自転車。ズレがいちばん楽しい。”</text>
+
+                <rect x="14" y="138" width="188" height="66" rx="9" fill="#233043" stroke="#3b4c63" />
+                <text x="22" y="156" font-size="9.5" font-weight="700" fill="#f3f1eb">1. 藤沢駅南口 → 2. 片瀬江ノ島</text>
+                <text x="22" y="172" font-size="9.5" font-weight="700" fill="#f4d69c">3. 七里ヶ浜 → 4. 稲村ヶ崎 🍨</text>
+                <text x="22" y="188" font-size="9.5" font-weight="700" fill="#b6c2d1">5. 長谷ブックス → 6. 逗子海岸</text>
+
+                <rect x="14" y="212" width="110" height="19" rx="9.5" fill="#2e3d52" />
+                <text x="69" y="225" text-anchor="middle" font-size="9" font-weight="700" fill="#f4d69c">+ 寄り道バッジ付き</text>
+                <text x="202" y="225" text-anchor="end" font-size="9" font-weight="700" fill="#9fb0c4">Index+各日</text>
+              </g>
+
+              <!-- Bottom 4-tab nav bar -->
+              <rect x="20" y="344" width="520" height="40" rx="12" fill="#ffffff" stroke="#ded7ca" stroke-width="1.2" />
+              <rect x="30" y="350" width="118" height="28" rx="9" fill="#e8f0fa" />
+              <text x="89" y="368" text-anchor="middle" font-size="11" font-weight="800" fill="#2f5282">🧭 タイムライン</text>
+              <text x="218" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#68727d">🗺️ 地図プレビュー</text>
+              <text x="348" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#68727d">🔀 履歴・比較</text>
+              <text x="474" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#68727d">🎴 残す・SNS公開</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Demo -->
+      <section id="interactive-demo" class="section section--tinted">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Interactive Preview</span>
+            <h2 class="section-title">C → A ルート並び替え＆旅カード出力をここで体験</h2>
+            <p class="section-desc">
+              起点・終点を固定したまま途中のスポットを上下に並び替えたり、区間ごとにレンタカー／自転車／徒歩／電車へ切り替えたりしてみてください。「予定（<code>v1</code>）とのズレ」バッジと右側の旅カードプレビューが即座に連動します。
+            </p>
+          </div>
+
+          <div id="tabi-demo-stage" class="demo-stage reveal">
+            <div class="tabi-demo-layout">
+              <!-- Left: Route C->A Reorder & Per-Leg Transport -->
+              <div class="tabi-demo-panel">
+                <div class="tabi-demo-box">
+                  <div class="tabi-demo-box-head">
+                    <h3>🧭 Day 1 タイムライン（起点・終点固定）</h3>
+                    <span id="tabi-order-mode-pill" class="tabi-order-pill tabi-order-pill--manual">
+                      ✋ 手動カスタム順 (A) 保持中
+                    </span>
+                  </div>
+
+                  <div class="tabi-metrics-row">
+                    <span id="tabi-total-km" class="tabi-metric-chip">Day 1 目安距離：約 16.0 km（速度非考慮）</span>
+                    <span id="tabi-total-stay" class="tabi-metric-chip">立ち寄り 6 箇所 · 滞在計 230 分</span>
+                  </div>
+
+                  <ol id="tabi-spot-list" class="tabi-spot-list" role="list"></ol>
+
+                  <div class="tabi-demo-actions">
+                    <button type="button" id="tabi-btn-resort" class="btn btn-secondary" style="padding:0.45rem 0.9rem; font-size:0.84rem;">
+                      🧭 最短目安順で並べ直す (C)
+                    </button>
+                    <button type="button" id="tabi-btn-detour" class="btn btn-secondary" aria-pressed="true" style="padding:0.45rem 0.9rem; font-size:0.84rem;">
+                      🍨 ジェラート寄り道を外す
+                    </button>
+                    <button type="button" id="tabi-btn-reset" class="btn btn-ghost" style="padding:0.45rem 0.85rem; font-size:0.84rem;">
+                      リセット
+                    </button>
+                  </div>
+
+                  <p class="tabi-disclaimer-note">
+                    ⚠️ <strong>距離ベース目安（速度非考慮）:</strong> 幹線道路係数を掛けたたたき台距離です。車利用時の実際の道路状況・一方通行・道幅・駐車可否はカーナビソフト等で必ずご確認ください。
+                  </p>
+                </div>
+
+                <div class="tabi-demo-box">
+                  <div class="tabi-demo-box-head">
+                    <h3>🏷️ 予定（<code>v1</code>）との「ズレ」ひとことバッジ（自動検出）</h3>
+                  </div>
+                  <div id="tabi-drift-badges" class="tabi-drift-wrap"></div>
+                </div>
+              </div>
+
+              <!-- Right: Live Travel Card Studio -->
+              <div class="tabi-demo-panel">
+                <div class="tabi-demo-box">
+                  <div class="tabi-demo-box-head">
+                    <h3>🎴 旅カード ライブプレビュー（5 テーマ × 4 フォント）</h3>
+                  </div>
+
+                  <div class="tabi-card-controls">
+                    <div>
+                      <span class="control-group-label" style="display:block; margin-block-end:0.4rem;">テーマを選ぶ（全 5 種）</span>
+                      <div class="tabi-theme-swatches" role="group" aria-label="旅カードのテーマを切り替え">
+                        <button type="button" class="tabi-theme-btn" data-tabi-theme="linen" aria-pressed="true">
+                          <span class="tabi-theme-dot" style="background:#4a6b5d;" aria-hidden="true"></span>リネン旅ノート
+                        </button>
+                        <button type="button" class="tabi-theme-btn" data-tabi-theme="film" aria-pressed="false">
+                          <span class="tabi-theme-dot" style="background:#b26345;" aria-hidden="true"></span>フィルム写真
+                        </button>
+                        <button type="button" class="tabi-theme-btn" data-tabi-theme="craft" aria-pressed="false">
+                          <span class="tabi-theme-dot" style="background:#8a5a2b;" aria-hidden="true"></span>クラフト栞
+                        </button>
+                        <button type="button" class="tabi-theme-btn" data-tabi-theme="night" aria-pressed="false">
+                          <span class="tabi-theme-dot" style="background:#18202c;" aria-hidden="true"></span>ナイトドライブ
+                        </button>
+                        <button type="button" class="tabi-theme-btn" data-tabi-theme="mint" aria-pressed="false">
+                          <span class="tabi-theme-dot" style="background:#2d7c74;" aria-hidden="true"></span>海風ミント
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="tabi-card-control-row">
+                      <label class="tabi-inline-label" for="tabi-card-font">
+                        <span>フォント</span>
+                        <select id="tabi-card-font">
+                          <option value="rounded">丸ゴシック（やさしい）</option>
+                          <option value="serif">明朝体（エッセイ風）</option>
+                          <option value="sans">ゴシック（すっきり）</option>
+                          <option value="mono">等幅ミックス（旅ログ風）</option>
+                        </select>
+                      </label>
+
+                      <div class="segment-group" role="group" aria-label="カード比率を切り替え">
+                        <button type="button" class="segment-btn" data-tabi-ratio="4:5" aria-pressed="true">4:5</button>
+                        <button type="button" class="segment-btn" data-tabi-ratio="1:1" aria-pressed="false">1:1</button>
+                      </div>
+
+                      <div class="segment-group" role="group" aria-label="表示スライドを切り替え">
+                        <button type="button" class="segment-btn" data-tabi-slide="index" aria-pressed="false">Index</button>
+                        <button type="button" class="segment-btn" data-tabi-slide="day1" aria-pressed="true">Day 1</button>
+                      </div>
+                    </div>
+
+                    <div class="tabi-mood-field">
+                      <label for="tabi-mood-input">旅のひとこと（ムードコピー手編集）</label>
+                      <input
+                        id="tabi-mood-input"
+                        type="text"
+                        class="tabi-mood-input"
+                        maxlength="80"
+                        value="ジェラートの寄り道と海沿い自転車。予定のズレがいちばん楽しかった。"
+                      />
+                      <div class="tabi-mood-chips" role="group" aria-label="ムードコピー候補を反映">
+                        <button
+                          type="button"
+                          class="tabi-mood-chip"
+                          data-mood-preset="予定よりすこし寄り道して、ちょうどいい速度になった二日間。"
+                        >
+                          候補1：ちょうどいい速度
+                        </button>
+                        <button
+                          type="button"
+                          class="tabi-mood-chip"
+                          data-mood-preset="地図どおりじゃなくていい。余白のある旅がいちばん贅沢。"
+                        >
+                          候補2：余白のある旅
+                        </button>
+                        <button
+                          type="button"
+                          class="tabi-mood-chip"
+                          data-mood-preset="レンタカーと自転車を乗り継いで、風の匂いが変わる距離を測った。"
+                        >
+                          候補3：風の匂いが変わる距離
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tabi-card-stage">
+                    <article id="tabi-card-preview" class="tabi-card-preview" data-ratio="4:5" aria-label="旅カードのライブプレビュー">
+                      <div class="tabi-card-top">
+                        <span id="tabi-card-version" class="tabi-card-tag">Sanpo-tabi · v2 下書き</span>
+                        <span id="tabi-card-page" class="tabi-card-page-badge">Day 1 (2/3)</span>
+                      </div>
+
+                      <div class="tabi-card-header">
+                        <h4 id="tabi-card-title">Day 1 · 湘南の海沿いと古い書店</h4>
+                        <p id="tabi-card-sub" class="tabi-card-sub">6箇所 · 目安 16.0 km · 滞在 230分</p>
+                        <p id="tabi-card-mood" class="tabi-card-mood"></p>
+                      </div>
+
+                      <div class="tabi-card-panel">
+                        <ol id="tabi-card-stops" class="tabi-card-stops" role="list"></ol>
+                        <div id="tabi-card-drifts" class="tabi-card-badges"></div>
+                      </div>
+
+                      <div class="tabi-card-footer">
+                        <span id="tabi-card-footer-left">Theme: リネン旅ノート</span>
+                        <span id="tabi-card-footer-right">4:5 · PNG出力対応</span>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-footnote">
+              <span id="tabi-demo-status" role="status" aria-live="polite"></span>
+              <a href="https://daikihi.github.io/sanpo-tabi/" target="_blank" rel="noopener noreferrer">
+                本番アプリで PNG 保存・MapLibre 地図・複数案比較（Sum / Diff / 併記）も使ってみる ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Share & Brag Your Trip on SNS -->
+      <section id="share-fun" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Share &amp; Show Off — 旅の行程を自慢しよう</span>
+            <h2 class="section-title">考えたルートも、辿った寄り道も。SNS にシェアして自慢しよう！</h2>
+            <p class="section-desc">
+              旅の楽しさは、映える風景写真 1 枚だけにとどまりません。「この順番で回ると海風が最高だった」「途中で見つけたジェラート屋に予定外の長居をした」——そんな<strong>あなただけの行程センスと旅のストーリー</strong>そのものを、見返したくなる旅カードに仕立てて Instagram や note、友達とのチャットで気軽に自慢できます。
+            </p>
+          </div>
+
+          <div class="tabi-share-grid">
+            <figure class="tabi-share-mock reveal" style="margin:0;">
+              <svg viewBox="0 0 520 336" role="img" aria-labelledby="tabi-share-svg-title">
+                <title id="tabi-share-svg-title">Sanpo-tabi で書き出した 3 枚組カルーセル旅カード（Index・Day 1・Day 2）を SNS にシェアするイメージ</title>
+                <rect width="520" height="336" rx="14" fill="#f3efe7" />
+
+                <!-- Background Card 3: Day 2 (Craft theme hint) -->
+                <g transform="translate(332, 34) rotate(4)">
+                  <rect width="160" height="206" rx="13" fill="#ece2d0" stroke="#ccb99e" stroke-width="1.5" />
+                  <rect x="12" y="12" width="58" height="17" rx="8.5" fill="#8a5a2b" />
+                  <text x="41" y="23.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">Day 2</text>
+                  <text x="148" y="23.5" text-anchor="end" font-size="8.5" font-weight="700" fill="#735f4d">3 / 3</text>
+                  <text x="12" y="48" font-size="11" font-weight="800" fill="#34271c">葉山の朝市と帰路</text>
+                  <rect x="12" y="60" width="136" height="86" rx="8" fill="#f7f1e5" stroke="#ccb99e" />
+                  <text x="20" y="78" font-size="8.5" font-weight="700" fill="#34271c">1. 逗子海岸の朝</text>
+                  <text x="20" y="96" font-size="8.5" font-weight="700" fill="#34271c">2. 葉山 港の朝市</text>
+                  <text x="20" y="114" font-size="8.5" font-weight="700" fill="#8a5a2b">3. 裏道ベーカリー ⇄</text>
+                  <text x="20" y="132" font-size="8.5" font-weight="700" fill="#34271c">4. 特急 踊り子で帰路</text>
+                  <rect x="12" y="158" width="116" height="18" rx="9" fill="#e3d1b7" />
+                  <text x="70" y="170" text-anchor="middle" font-size="8.2" font-weight="700" fill="#523519">🚃 乗換メモもまるっと</text>
+                </g>
+
+                <!-- Background Card 1: Index (Linen theme) -->
+                <g transform="translate(22, 34) rotate(-4)">
+                  <rect width="164" height="210" rx="13" fill="#f7f4ec" stroke="#ddd4c5" stroke-width="1.5" />
+                  <rect x="12" y="12" width="66" height="17" rx="8.5" fill="#4a6b5d" />
+                  <text x="45" y="23.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">Index 表紙</text>
+                  <text x="152" y="23.5" text-anchor="end" font-size="8.5" font-weight="700" fill="#686259">1 / 3</text>
+                  <text x="12" y="48" font-size="11.5" font-weight="800" fill="#2d2a26">湘南・葉山 2日旅</text>
+                  <rect x="12" y="58" width="140" height="36" rx="8" fill="#e7f0eb" />
+                  <text x="20" y="73" font-size="8.2" font-weight="700" fill="#2d2a26">“予定より少し寄り道して</text>
+                  <text x="20" y="86" font-size="8.2" font-weight="700" fill="#2d2a26">ちょうどいい速度に。”</text>
+                  <rect x="12" y="104" width="140" height="62" rx="8" fill="#ffffff" stroke="#ddd4c5" />
+                  <text x="20" y="122" font-size="8.5" font-weight="700" fill="#2d2a26">Day 1 · 海沿い＆古書店</text>
+                  <text x="20" y="139" font-size="8.5" font-weight="700" fill="#2d2a26">Day 2 · 朝市＆ベーカリー</text>
+                  <text x="20" y="156" font-size="8" fill="#686259">🚗 車 + 🚲 自転車 + 🚃</text>
+                  <text x="12" y="192" font-size="8.2" font-weight="700" fill="#4a6b5d">🔒 駅起点（自宅非露出）</text>
+                </g>
+
+                <!-- Center Hero Card: Day 1 (Night Drive theme) -->
+                <g transform="translate(154, 18)">
+                  <rect width="212" height="258" rx="16" fill="#18202c" stroke="#3b4c63" stroke-width="2" />
+                  <rect x="14" y="14" width="90" height="20" rx="10" fill="#e5b869" />
+                  <text x="59" y="27.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#18202c">Sanpo-tabi v2</text>
+                  <rect x="136" y="14" width="62" height="20" rx="10" fill="#2e3d52" />
+                  <text x="167" y="27.5" text-anchor="middle" font-size="9" font-weight="700" fill="#f4d69c">Day 1 · 2/3</text>
+
+                  <text x="14" y="57" font-size="13.5" font-weight="800" fill="#f3f1eb">海沿いドライブ＆自転車</text>
+                  <text x="14" y="73" font-size="9" fill="#b6c2d1">6箇所 · 目安 16.0 km · 予定からのズレ付き</text>
+
+                  <rect x="14" y="84" width="184" height="42" rx="9" fill="#26354a" />
+                  <text x="22" y="102" font-size="9.2" font-weight="700" fill="#f3f1eb">“ジェラートの寄り道と海沿い自転車。</text>
+                  <text x="22" y="117" font-size="9.2" font-weight="700" fill="#f3f1eb">予定のズレがいちばん楽しかった。”</text>
+
+                  <rect x="14" y="135" width="184" height="82" rx="9" fill="#222f42" stroke="#3b4c63" />
+                  <text x="22" y="153" font-size="9" font-weight="700" fill="#f3f1eb">1. 🚉 藤沢駅南口 → 🚗 車</text>
+                  <text x="22" y="169" font-size="9" font-weight="700" fill="#f3f1eb">2. 🌊 片瀬江ノ島 → 🚲 自転車</text>
+                  <text x="22" y="185" font-size="9" font-weight="700" fill="#f4d69c">3. 🍨 稲村ヶ崎ジェラート (+寄り道!)</text>
+                  <text x="22" y="201" font-size="9" font-weight="700" fill="#b6c2d1">4. 🛍️ 長谷ブックス → 🏡 逗子海岸</text>
+
+                  <rect x="14" y="226" width="108" height="20" rx="10" fill="#2e3d52" />
+                  <text x="68" y="239.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#f4d69c">☕ 焙煎所 +30分のんびり</text>
+                  <text x="198" y="239.5" text-anchor="end" font-size="8.8" font-weight="700" fill="#9fb0c4">4:5 PNG</text>
+                </g>
+
+                <!-- Bottom SNS reaction bar -->
+                <g transform="translate(26, 288)">
+                  <rect width="468" height="36" rx="18" fill="#ffffff" stroke="#ded7ca" stroke-width="1.2" />
+                  <text x="16" y="22" font-size="10.2" font-weight="800" fill="#2f5282">📸 Instagram / 📝 note / 💬 友達チャットへ投稿</text>
+                  <rect x="364" y="7" width="92" height="22" rx="11" fill="#fbf2e1" />
+                  <text x="410" y="21.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#8f601d">保存したくなる!</text>
+                </g>
+              </svg>
+
+              <figcaption class="tabi-share-caption">
+                <div class="tabi-share-caption-head">
+                  <span>📋 キャプション案もワンタップコピー</span>
+                  <span>Index + Day 1 + Day 2（計 3 枚）</span>
+                </div>
+                <p>
+                  「湘南・葉山 ゆるい2日旅」行ってきた！🚗 レンタカーに海沿いだけ 🚲 自転車を挟んだのが大正解。出発前の予定（v1）にはなかった稲村ヶ崎のジェラートに吸い込まれて、長谷で文庫本を1冊買ってチェックイン。こういうズレがいちばん記憶に残る〜！
+                </p>
+                <span class="tabi-share-hashtags">#SanpoTabi #週末旅ルート #寄り道ログ #旅のしおり</span>
+              </figcaption>
+            </figure>
+
+            <ul class="tabi-share-moments">
+              <li class="tabi-share-moment reveal">
+                <div class="tabi-share-moment-head">
+                  <span class="badge badge--tabi">自慢ポイント 01</span>
+                </div>
+                <h3>✨ 「この回り方、いいでしょ？」とルート構成そのものを自慢できる</h3>
+                <p>
+                  スポット単体の写真ではなく、「海辺のカフェで自転車に乗り換えた流れ」や「朝市と裏道ベーカリーの組み合わせ」など、<strong>あなたが組んだ時間の連なりと余白のセンス</strong>を、思わず保存したくなる表紙＋各日カードで見せびらかせます。
+                </p>
+              </li>
+
+              <li class="tabi-share-moment tabi-share-moment--warm reveal">
+                <div class="tabi-share-moment-head">
+                  <span class="badge" style="background:var(--tabi-amber-soft); color:var(--tabi-amber);">自慢ポイント 02</span>
+                </div>
+                <h3>🍨 予定どおりにいかない「寄り道やハプニング」ほど盛り上がる</h3>
+                <p>
+                  出発前の予定（<code>v1</code>）から現地で辿った実際（<code>v2</code>）への変化が、<strong>「+ 夕焼けジェラートに寄り道」「☕ +30分のんびり」</strong>のひとことバッジに。計画外の気まぐれな選択までカードに添えられるから、SNS や友達との会話が自然と弾みます。
+                </p>
+              </li>
+
+              <li class="tabi-share-moment reveal">
+                <div class="tabi-share-moment-head">
+                  <span class="badge badge--tabi">自慢ポイント 03</span>
+                </div>
+                <h3>🗓️ 行く前のワクワク予告から、帰路の余韻・友達への布教まで</h3>
+                <p>
+                  出発前に「今度の週末このルートで回る！」と予告したり、帰りの特急や帰宅後に「実際に辿った決定版」を Instagram・note へ投稿したり、友達に「この神コースそのまま真似していいよ」と渡したり。<strong>自宅最寄りは起点差し替えで隠せる</strong>ので、プライバシーを守りつつ堂々とシェアできます。
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tabi-share-cta-strip reveal">
+            <p>
+              🗺️ 次の週末に考えているプランも、思い出に残っている過去の旅も。まずは 1 つ組んで、あなただけの旅カードにしてみませんか？
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+              <a
+                class="btn btn-tabi"
+                href="https://daikihi.github.io/sanpo-tabi/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                自分の旅カードを作る ↗
+              </a>
+              <a class="btn btn-secondary" href="#interactive-demo">
+                上のデモでテーマを着せ替える ↑
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Features -->
+      <section class="section section--tinted">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Core Features</span>
+            <h2 class="section-title">ゆるく編んで、心地よく残せる 6 つの仕組み</h2>
+            <p class="section-desc">
+              厳密な分単位のスケジュール管理ではなく、余白や寄り道の「ズレ」こそを旅の味わいとして楽しめる設計にこだわりました。
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--tabi" aria-hidden="true">🧭</div>
+              <h3>C → A ルート並び替え＆プライバシー起点差し替え</h3>
+              <p>
+                起点・終点を固定し、幹線道路ベース最短目安でたたき台（C）を生成。<code>≡</code> ハンドルで手動並び替え（A）した瞬間にカスタム順をプライマリ保持し、自宅露出を防ぐため表示上の起点・終点を経路上から差し替えられます。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--tabi" aria-hidden="true">🚗</div>
+              <h3>事前 <code>prepare</code> ＆区間別移動手段・乗換メモ</h3>
+              <p>
+                出発前の <code>prepare</code> でレンタカーや基本移動手段を設定しつつ、Point-Point 区間ごとに自転車（<code>bicycle</code>）・徒歩（<code>walk</code>）・電車/バス（<code>transit</code>）へ個別切替。特急名・乗車駅・複数乗換メモも残せます。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--tabi" aria-hidden="true">🏷️</div>
+              <h3><code>v1 / v2</code> バージョニング＆「ズレ」ひとことバッジ</h3>
+              <p>
+                普段の編集は下書き（<code>prepare</code>）に留まり、確定コミットしたときだけ <code>v1</code>・<code>v2</code> としてスナップショット保存。予定と実際の寄り道・見送り・滞在増減・順番変更・移動手段変更を「ズレ」バッジとして自動検出＋手動追記できます。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--tabi" aria-hidden="true">🔀</div>
+              <h3>複数案の比較・合算（<code>Sum / Diff / 併記</code>）＆ VectorClock</h3>
+              <p>
+                同行者の別案や別端末の JSON を読み込み、<code>Sum</code>（合算）・<code>Diff</code>（差分）・<code>併記</code> の 3 モードで比較可能。ブラウザ固有 UUID をキーにした <code>VectorClock</code> と「最終的に通った道」を JSON に保持します。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--tabi" aria-hidden="true">🎴</div>
+              <h3>ハイブリッド枚数ルール＆動的 PNG 旅カード出力</h3>
+              <p>
+                基本は <code>Index 1枚 + 各日 n 枚（n + 1）</code>、1日の箇所数が上限（既定 6）を超えた日だけ <code>Day X (1/2)</code> へ自動分割。5 テーマ・4 フォント・ムードコピー手編集・バージョン印字付きで Instagram 向け 4:5 / 1:1 PNG 保存＆キャプションコピーに対応します。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon feature-icon--tabi" aria-hidden="true">🗺️</div>
+              <h3>複数旅切替・場所検索＆ MapLibre 地図プレビュー</h3>
+              <p>
+                複数の旅プランをブラウザ内で切り替えながら並行作成可能。駅名や地名からの場所検索や、MapLibre 地図クリックによるスポット追加、通過ルートの視覚的な確認までひとつの画面でシームレスに行えます。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card Themes & Rules Table -->
+      <section id="card-themes" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Travel Card Themes &amp; Hybrid Deck</span>
+            <h2 class="section-title">旅カードの 5 テーマとハイブリッド枚数ルール</h2>
+            <p class="section-desc">
+              旅の雰囲気に合わせて 5 つのカラーテーマと 4 つの書体（丸ゴシック・明朝体・ゴシック・等幅ミックス）を自由に組み合わせ、そのまま Canvas PNG として一括書き出しできます。
+            </p>
+          </div>
+
+          <div class="table-scroll reveal">
+            <table class="data-table">
+              <caption>Sanpo-tabi 旅カードの 5 テーマ一覧（4:5 / 1:1 比率・ハイブリッド枚数ルール対応）</caption>
+              <thead>
+                <tr>
+                  <th scope="col">テーマ名</th>
+                  <th scope="col">タグライン・質感</th>
+                  <th scope="col">主な配色イメージ</th>
+                  <th scope="col">似合う旅のシーン</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">リネン旅ノート</th>
+                  <td>Sanpo 定番・やさしい紙とセージ</td>
+                  <td>ウォームリネン地 × ボタニカルセージ</td>
+                  <td>週末の小旅行・街歩きとカフェ巡りの定番まとめに。</td>
+                </tr>
+                <tr>
+                  <th scope="row">フィルム写真</th>
+                  <td>少し褪せた午後と温かな余白</td>
+                  <td>褪せたクリーム紙 × テラコッタ朱色</td>
+                  <td>古い街並み、夕暮れの路地、喫茶店や書店めぐりの記録に。</td>
+                </tr>
+                <tr>
+                  <th scope="row">クラフト栞</th>
+                  <td>珈琲と切符が似合う落ち着いた茶</td>
+                  <td>クラフト紙トーン × ローストブラウン</td>
+                  <td>鉄道旅・特急メモ付きの記録や、note のエッセイ挿絵に。</td>
+                </tr>
+                <tr>
+                  <th scope="row">ナイトドライブ</th>
+                  <td>帰路の余韻に浸る深い藍と琥珀</td>
+                  <td>ディープネイビー × 琥珀ゴールド</td>
+                  <td>海沿いドライブの帰り道、夜景や温泉宿の振り返りに。</td>
+                </tr>
+                <tr>
+                  <th scope="row">海風ミント</th>
+                  <td>サイクリングと潮風を感じる爽やかさ</td>
+                  <td>ペールミント × ティールグリーン</td>
+                  <td>レンタサイクルや川沿い・海辺の爽やかな日帰り旅に。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Use -->
+      <section class="section section--tinted">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">How to Use</span>
+            <h2 class="section-title">4 タブで旅の前後をつなぐ使い方</h2>
+          </div>
+
+          <ol class="workflow-steps workflow-steps--four">
+            <li class="workflow-step reveal">
+              <span class="step-num">1</span>
+              <h3>🧭 タイムライン</h3>
+              <p>
+                起点・終点と基本移動（レンタカー等）を決めてスポットを並べ、<code>≡</code> ハンドルで手動調整。区間ごとの自転車・徒歩・電車乗換メモもここで記録します。
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <span class="step-num">2</span>
+              <h3>🗺️ 地図プレビュー</h3>
+              <p>
+                OpenFreeMap 上でスポットの並びと通過ルートを俯瞰。地図クリックから気になる立ち寄り先をそのまま途中に差し込むこともできます。
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <span class="step-num">3</span>
+              <h3>🔀 履歴・比較</h3>
+              <p>
+                出発前に <code>v1</code>、帰宅後に <code>v2</code> をコミットして「ズレ」ひとことバッジを確認。同行者の JSON 案を取り込んで <code>Sum / Diff / 併記</code> で見比べられます。
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <span class="step-num">4</span>
+              <h3>🎴 残す・SNS公開</h3>
+              <p>
+                テーマ・フォント・比率を選び、旅のひとこと（ムードコピー）を添えて PNG 保存＆キャプションコピー。自宅非露出の起点設定で安心して共有できます。
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Specs & Privacy -->
+      <section class="section">
+        <div class="container" style="display:grid; gap:2.5rem;">
+          <div class="reveal" style="display:grid; gap:1.5rem;">
+            <div class="section-head" style="margin-block-end:0;">
+              <span class="section-kicker">Specs &amp; Privacy</span>
+              <h2 class="section-title">仕様とプライバシー・距離計算ポリシー</h2>
+            </div>
+
+            <div class="privacy-banner" role="note" aria-label="プライバシーと距離計算の安心設計">
+              <div class="privacy-banner-icon" aria-hidden="true">🔒</div>
+              <div class="privacy-banner-body">
+                <h3>完全フロントエンド完結 × 自宅非露出 × 速度非考慮の正直な設計</h3>
+                <p>
+                  Sanpo-tabi は自前バックエンドを持たない完全ブラウザ完結型ツールです。旅の計画・バージョン履歴・通過ルートはすべてブラウザ内とローカル JSON で管理し、公開時の自宅露出リスクにも配慮しています。
+                </p>
+                <ul class="privacy-banner-points">
+                  <li>すべての旅データ・履歴・<code>VectorClock</code> はお使いのブラウザ内（<code>localStorage</code>）に自動保存され、必要に応じてローカル JSON として書き出し・復元できます</li>
+                  <li>旅カード公開時に自宅や普段の拠点が写らないよう、表示上の起点（Start）・終点（Goal）を経路上の別スポットへ差し替え可能です</li>
+                  <li>移動計算は「直線距離 × 幹線道路係数」の距離ベース目安のみ（速度や渋滞は非考慮）とし、車利用時はカーナビソフト等での現地確認を案内しています</li>
+                  <li>※地図プレビュー表示時のみ公開ベクタータイル（OpenFreeMap）、任意の場所検索実行時のみ公開ジオコーディング API を参照します</li>
+                </ul>
+              </div>
+            </div>
+
+            <dl class="spec-grid">
+              <div class="spec-item">
+                <dt>公開 URL</dt>
+                <dd><a href="https://daikihi.github.io/sanpo-tabi/" target="_blank" rel="noopener noreferrer">daikihi.github.io/sanpo-tabi/ ↗</a></dd>
+              </div>
+              <div class="spec-item">
+                <dt>データ保存・比較形式</dt>
+                <dd>ブラウザ内 <code>localStorage</code> ／ 固定 UUID + <code>VectorClock</code> 付き JSON 入出力</dd>
+              </div>
+              <div class="spec-item">
+                <dt>旅カード出力仕様</dt>
+                <dd>5 テーマ × 4 フォント・4:5 / 1:1 動的 Canvas PNG・ハイブリッド <code>n + 1</code>（超過日自動分割）</dd>
+              </div>
+              <div class="spec-item">
+                <dt>技術構成</dt>
+                <dd>React 19 / TypeScript / Vite 6 / MapLibre GL JS / Vitest</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="callout-box callout-box--tabi reveal">
+            <div>
+              <span class="badge badge--tabi" style="margin-block-end:0.5rem;">あわせて使いたい姉妹ツール</span>
+              <h3>いつもの週末散歩から小さな旅まで、sanpo の仲間たちと</h3>
+              <p>
+                街歩きに遊び心を添える「Sanpo Quests」、歩いた距離をご褒美へ換算する「さんぽご褒美シミュレータ」、気分の移ろいを残す「さんぽリフレッシュ」もあわせて楽しめます。
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+              <a class="btn btn-quests" href="../quests/index.html">Sanpo Quests を見る</a>
+              <a class="btn btn-rewards" href="../rewards/index.html">ご褒美シミュレータを見る</a>
+              <a class="btn btn-refresh" href="../refresh/index.html">さんぽリフレッシュを見る</a>
+              <a class="btn btn-tabi" href="https://daikihi.github.io/sanpo-tabi/" target="_blank" rel="noopener noreferrer">Sanpo-tabi を開く ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="site-logo" href="../../index.html" style="margin-block-end:0.75rem;">
+              <img src="../../assets/favicon.svg" alt="" width="28" height="28" />
+              <span>sanpo</span>
+            </a>
+            <p style="color:var(--text-secondary); font-size:0.9rem; max-inline-size:24rem;">
+              週末の街歩きや小さな旅をちょっと面白く、心地よくするオープンソースのミニツール群。
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer-title">紹介ページ</h2>
+            <ul class="footer-links">
+              <li><a href="../../index.html">ホーム（ポータル）</a></li>
+              <li><a href="../quests/index.html">Sanpo Quests 紹介ページ</a></li>
+              <li><a href="../rewards/index.html">さんぽご褒美シミュレータ 紹介ページ</a></li>
+              <li><a href="../refresh/index.html">さんぽリフレッシュ 紹介ページ</a></li>
+              <li><a href="./index.html">Sanpo-tabi 紹介ページ</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-title">公開アプリ・リポジトリ</h2>
+            <ul class="footer-links">
+              <li><a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">Sanpo Quests アプリ ↗</a></li>
+              <li><a href="https://daikihi.github.io/sanpo-rewards/" target="_blank" rel="noopener noreferrer">ご褒美シミュレータ アプリ ↗</a></li>
+              <li><a href="https://daikihi.github.io/sanpo-refresh-quests/" target="_blank" rel="noopener noreferrer">さんぽリフレッシュ アプリ ↗</a></li>
+              <li><a href="https://daikihi.github.io/sanpo-tabi/" target="_blank" rel="noopener noreferrer">Sanpo-tabi アプリ ↗</a></li>
+              <li><a href="https://github.com/daikihi/sanpo-tabi" target="_blank" rel="noopener noreferrer">daikihi/sanpo-tabi (GitHub) ↗</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>MIT License — sanpo project</span>
+          <span>Sanpo-tabi · Privacy-first React + MapLibre SPA</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

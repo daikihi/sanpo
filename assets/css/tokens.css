@@ -1,8 +1,9 @@
 /* ==========================================================================
    sanpo Design Tokens
    Harmonizing Sanpo Quests (warm stone + deep forest),
-   Sanpo Rewards (botanical mint + terracotta), and
-   Sanpo Refresh Quests (warm linen + botanical sage) with automatic light/dark mode.
+   Sanpo Rewards (botanical mint + terracotta),
+   Sanpo Refresh Quests (warm linen + botanical sage), and
+   Sanpo-tabi (journey indigo + warm craft amber) with automatic light/dark mode.
    ========================================================================== */
 
 :root {
@@ -49,6 +50,12 @@
   --refresh-warm-light: #96662c;
   --refresh-warm-soft-light: #f6ede0;
   --refresh-linen-light: #f4efe6;
+
+  --tabi-accent-light: #2f5282;
+  --tabi-soft-light: #e8f0fa;
+  --tabi-amber-light: #8f601d;
+  --tabi-amber-soft-light: #fbf2e1;
+  --tabi-paper-light: #f7f4ec;
 
   --bonus-light: #15803d;
   --bonus-soft-light: #dcfce7;
@@ -104,6 +111,12 @@
   --refresh-warm-soft-dark: #332718;
   --refresh-linen-dark: #202723;
 
+  --tabi-accent-dark: #8ab4f0;
+  --tabi-soft-dark: #1a293d;
+  --tabi-amber-dark: #e5b869;
+  --tabi-amber-soft-dark: #312716;
+  --tabi-paper-dark: #1f252c;
+
   --bonus-dark: #6ee7a0;
   --bonus-soft-dark: #153322;
   --penalty-dark: #fda4af;
@@ -157,6 +170,12 @@
   --refresh-warm: var(--refresh-warm-light);
   --refresh-warm-soft: var(--refresh-warm-soft-light);
   --refresh-linen: var(--refresh-linen-light);
+
+  --tabi-accent: var(--tabi-accent-light);
+  --tabi-soft: var(--tabi-soft-light);
+  --tabi-amber: var(--tabi-amber-light);
+  --tabi-amber-soft: var(--tabi-amber-soft-light);
+  --tabi-paper: var(--tabi-paper-light);
 
   --bonus: var(--bonus-light);
   --bonus-soft: var(--bonus-soft-light);
@@ -236,6 +255,12 @@
     --refresh-warm-soft: var(--refresh-warm-soft-dark);
     --refresh-linen: var(--refresh-linen-dark);
 
+    --tabi-accent: var(--tabi-accent-dark);
+    --tabi-soft: var(--tabi-soft-dark);
+    --tabi-amber: var(--tabi-amber-dark);
+    --tabi-amber-soft: var(--tabi-amber-soft-dark);
+    --tabi-paper: var(--tabi-paper-dark);
+
     --bonus: var(--bonus-dark);
     --bonus-soft: var(--bonus-soft-dark);
     --penalty: var(--penalty-dark);
@@ -290,6 +315,12 @@
     --refresh-warm: light-dark(var(--refresh-warm-light), var(--refresh-warm-dark));
     --refresh-warm-soft: light-dark(var(--refresh-warm-soft-light), var(--refresh-warm-soft-dark));
     --refresh-linen: light-dark(var(--refresh-linen-light), var(--refresh-linen-dark));
+
+    --tabi-accent: light-dark(var(--tabi-accent-light), var(--tabi-accent-dark));
+    --tabi-soft: light-dark(var(--tabi-soft-light), var(--tabi-soft-dark));
+    --tabi-amber: light-dark(var(--tabi-amber-light), var(--tabi-amber-dark));
+    --tabi-amber-soft: light-dark(var(--tabi-amber-soft-light), var(--tabi-amber-soft-dark));
+    --tabi-paper: light-dark(var(--tabi-paper-light), var(--tabi-paper-dark));
 
     --bonus: light-dark(var(--bonus-light), var(--bonus-dark));
     --bonus-soft: light-dark(var(--bonus-soft-light), var(--bonus-soft-dark));

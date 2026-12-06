@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="週末の街歩きに小さな冒険・罪悪感ゼロのご褒美・心の余白を添える、散歩ミニツール群「sanpo」の公式ポータルページです。"
+      content="週末の街歩きや小さな旅に、冒険・ご褒美・心の余白・旅の振り返りを添える、散歩ミニツール群「sanpo」の公式ポータルページです。"
     />
     <title>sanpo — 週末ウォークをもっと楽しむ小さなツール群</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -47,6 +47,7 @@
             <li><a href="./tools/quests/index.html">Sanpo Quests</a></li>
             <li><a href="./tools/rewards/index.html">ご褒美シミュレータ</a></li>
             <li><a href="./tools/refresh/index.html">さんぽリフレッシュ</a></li>
+            <li><a href="./tools/tabi/index.html">Sanpo-tabi</a></li>
             <li><a href="https://github.com/daikihi/sanpo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
           </ul>
         </nav>
@@ -60,113 +61,122 @@
           <div>
             <div class="hero-eyebrow">
               <span aria-hidden="true">🌿</span>
-              <span>週末ウォーク・ミニツールコレクション（全3ツール）</span>
+              <span>週末ウォーク＆小旅行・ミニツールコレクション（全4ツール）</span>
             </div>
             <h1 id="main-heading" class="hero-title" tabindex="-1">
-              いつもの散歩に、<br />
-              <span class="hero-title-accent--quests">小さな冒険</span>と<span class="hero-title-accent--rewards">ご褒美</span>、<br />
-              そして<span class="hero-title-accent--refresh">心の余白</span>を。
+              いつもの散歩と<span class="hero-title-accent--tabi">小さな旅</span>に、<br />
+              <span class="hero-title-accent--quests">冒険</span>と<span class="hero-title-accent--rewards">ご褒美</span>、<span class="hero-title-accent--refresh">余白</span>を。
             </h1>
             <p class="hero-lead">
-              <strong>sanpo</strong> は、週末の街歩きを気ままに楽しむための小さな Web ツール群です。
-              ランダムな縛りルールでいつもの道に新鮮な視点を添え、歩いた成果を罪悪感ゼロのご褒美へ換算し、移り変わる気分までやさしく記録できます。
+              <strong>sanpo</strong> は、週末の街歩きから1〜2日の小さな旅までを気ままに楽しむための Web ツール群です。
+              縛りルール抽選・ご褒美換算・2D気分スタンプに加え、旅のセットをゆるく編んで SNS 旅カードへ残せる <strong>Sanpo-tabi</strong> が新しく仲間入りしました。
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#whats-new">✨ 新着クエスト・更新を見る</a>
-              <a class="btn btn-secondary" href="#tools">3つのツールを見る</a>
+              <a class="btn btn-primary" href="#whats-new">✨ 新着ツール・更新を見る</a>
+              <a class="btn btn-secondary" href="#tools">4つのツールを見る</a>
               <a class="btn btn-ghost" href="#changelog">アップデート手帖</a>
             </div>
             <ul class="hero-meta-list" aria-label="プロジェクトの特徴">
-              <li><span aria-hidden="true">🚶</span> 週末の街歩き向けミニツール</li>
-              <li><span aria-hidden="true">🔗</span> Quests ⇄ Rewards ブラウザ内連携対応</li>
+              <li><span aria-hidden="true">🚶</span> 週末の街歩き〜小さな旅向けミニツール</li>
+              <li><span aria-hidden="true">🔗</span> Quests ⇄ Rewards 連携 ＆ JSON 入出力</li>
               <li><span aria-hidden="true">🔒</span> 端末内完結 &amp; Open Source (MIT)</li>
             </ul>
           </div>
 
           <div class="hero-visual">
             <svg viewBox="0 0 560 410" role="img" aria-labelledby="hero-svg-title">
-              <title id="hero-svg-title">sanpoプロジェクトのイメージ図：街の地形ルート上を歩き、Sanpo Quests・さんぽリフレッシュ・ご褒美シミュレータがつながる流れ</title>
+              <title id="hero-svg-title">sanpoプロジェクトのイメージ図：Sanpo Quests・さんぽリフレッシュ・ご褒美シミュレータ・Sanpo-tabiの4ツールが街歩きと旅のルート上でつながる様子</title>
               <defs>
                 <linearGradient id="hero-bg-grad" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#e4f2ec" />
-                  <stop offset="50%" stop-color="#f5f3ec" />
-                  <stop offset="100%" stop-color="#fff3ec" />
+                  <stop offset="48%" stop-color="#f5f3ec" />
+                  <stop offset="100%" stop-color="#e8f0fa" />
                 </linearGradient>
                 <linearGradient id="route-grad" x1="0" y1="1" x2="1" y2="0">
                   <stop offset="0%" stop-color="#0f766e" />
-                  <stop offset="50%" stop-color="#3d6d58" />
-                  <stop offset="100%" stop-color="#c74b1d" />
+                  <stop offset="35%" stop-color="#3d6d58" />
+                  <stop offset="70%" stop-color="#c74b1d" />
+                  <stop offset="100%" stop-color="#2f5282" />
                 </linearGradient>
               </defs>
 
               <rect width="560" height="410" rx="18" fill="url(#hero-bg-grad)" />
 
               <!-- Subtle contour lines -->
-              <path d="M-20 330 C 90 270, 170 360, 290 300 C 390 250, 470 300, 580 230" fill="none" stroke="#1b5e4b" stroke-opacity="0.13" stroke-width="2" />
-              <path d="M-20 260 C 100 190, 200 275, 320 220 C 420 175, 490 210, 580 150" fill="none" stroke="#1b5e4b" stroke-opacity="0.11" stroke-width="2" />
-              <path d="M-20 190 C 120 120, 220 190, 350 130 C 440 90, 500 120, 580 70" fill="none" stroke="#1b5e4b" stroke-opacity="0.09" stroke-width="2" />
+              <path d="M-20 330 C 90 270, 170 360, 290 300 C 390 250, 470 300, 580 230" fill="none" stroke="#1b5e4b" stroke-opacity="0.12" stroke-width="2" />
+              <path d="M-20 260 C 100 190, 200 275, 320 220 C 420 175, 490 210, 580 150" fill="none" stroke="#1b5e4b" stroke-opacity="0.1" stroke-width="2" />
+              <path d="M-20 190 C 120 120, 220 190, 350 130 C 440 90, 500 120, 580 70" fill="none" stroke="#2f5282" stroke-opacity="0.1" stroke-width="2" />
 
               <!-- River line -->
-              <path d="M 24 395 C 145 325, 195 255, 310 230 C 405 210, 455 132, 542 28" fill="none" stroke="#0284c7" stroke-opacity="0.26" stroke-width="14" stroke-linecap="round" />
+              <path d="M 24 395 C 145 325, 195 255, 310 230 C 405 210, 455 132, 542 28" fill="none" stroke="#0284c7" stroke-opacity="0.22" stroke-width="12" stroke-linecap="round" />
 
-              <!-- Ground rail + Subway dashed line -->
-              <path d="M 15 128 L 545 268" fill="none" stroke="#c2410c" stroke-opacity="0.28" stroke-width="4" stroke-dasharray="10 7" />
-              <path d="M 18 228 L 542 152" fill="none" stroke="#0369a1" stroke-opacity="0.24" stroke-width="2.5" stroke-dasharray="4 6" />
+              <!-- Walking & Journey route -->
+              <path d="M 62 346 C 142 292, 212 222, 292 204 C 370 186, 428 134, 504 68" fill="none" stroke="url(#route-grad)" stroke-width="5.5" stroke-linecap="round" />
+              <circle cx="62" cy="346" r="8" fill="#0f766e" stroke="#ffffff" stroke-width="3" />
+              <circle cx="292" cy="204" r="8" fill="#3d6d58" stroke="#ffffff" stroke-width="3" />
+              <circle cx="504" cy="68" r="9" fill="#2f5282" stroke="#ffffff" stroke-width="3" />
 
-              <!-- Walking route -->
-              <path d="M 64 338 C 128 292, 178 232, 266 210 C 344 190, 388 136, 488 76" fill="none" stroke="url(#route-grad)" stroke-width="6.5" stroke-linecap="round" />
-
-              <!-- Waypoint pins -->
-              <circle cx="64" cy="338" r="9" fill="#0f766e" stroke="#ffffff" stroke-width="3.5" />
-              <circle cx="266" cy="210" r="9" fill="#3d6d58" stroke="#ffffff" stroke-width="3.5" />
-              <circle cx="488" cy="76" r="10" fill="#c74b1d" stroke="#ffffff" stroke-width="3.5" />
-
-              <!-- Floating UI card 1: Sanpo Quests -->
-              <g transform="translate(22, 22)">
-                <rect width="234" height="106" rx="14" fill="#ffffff" stroke="#bddbd6" stroke-width="1.5" />
+              <!-- Top-Left: Sanpo Quests -->
+              <g transform="translate(20, 20)">
+                <rect width="248" height="106" rx="14" fill="#ffffff" stroke="#bddbd6" stroke-width="1.5" />
                 <rect x="14" y="13" width="96" height="21" rx="10.5" fill="#e3f4f1" />
                 <text x="62" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Sanpo Quests</text>
-                <text x="122" y="27" font-size="10" font-weight="700" fill="#5c6e66">47ルール・新8枠</text>
-                <text x="14" y="56" font-size="13" font-weight="800" fill="#19241f">鉄道線路をクロスしない</text>
-                <rect x="14" y="69" width="56" height="21" rx="10.5" fill="#dcfce7" />
-                <text x="42" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">+40 pt</text>
-                <rect x="76" y="69" width="66" height="21" rx="10.5" fill="#eaf6fc" />
-                <text x="109" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">徒歩 5.4km</text>
-                <rect x="148" y="69" width="72" height="21" rx="10.5" fill="#fef3c7" />
-                <text x="184" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">地図タブ</text>
+                <text x="120" y="27" font-size="10" font-weight="700" fill="#5c6e66">47ルール・新8枠</text>
+                <text x="14" y="56" font-size="12.5" font-weight="800" fill="#19241f">鉄道線路をクロスしない</text>
+                <rect x="14" y="69" width="54" height="21" rx="10.5" fill="#dcfce7" />
+                <text x="41" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">+40 pt</text>
+                <rect x="74" y="69" width="66" height="21" rx="10.5" fill="#eaf6fc" />
+                <text x="107" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">徒歩 5.4km</text>
+                <rect x="146" y="69" width="84" height="21" rx="10.5" fill="#fef3c7" />
+                <text x="188" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">独立地図タブ</text>
               </g>
 
-              <!-- Floating UI card 2: Sanpo Refresh Quests (2D Mood Map) -->
-              <g transform="translate(308, 124)">
-                <rect width="230" height="122" rx="14" fill="#faf6ef" stroke="#b9cfc3" stroke-width="1.5" />
-                <rect x="14" y="12" width="118" height="21" rx="10.5" fill="#e6f0ea" />
-                <text x="73" y="26" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3d6d58">さんぽリフレッシュ</text>
-                <text x="140" y="26" font-size="10" font-weight="700" fill="#8f6d43">6パック・ヒント12種</text>
-                <!-- Mini 2D quadrant -->
-                <rect x="14" y="42" width="102" height="66" rx="10" fill="#f3eee5" stroke="#d5cec1" stroke-width="1" />
-                <line x1="20" y1="75" x2="110" y2="75" stroke="#c7bfb0" stroke-width="1" />
-                <line x1="65" y1="48" x2="65" y2="102" stroke="#c7bfb0" stroke-width="1" />
-                <path d="M 38 90 L 65 76 L 94 58" fill="none" stroke="#3d6d58" stroke-width="2" stroke-dasharray="3 2.5" />
-                <circle cx="38" cy="90" r="4" fill="#6e869e" />
-                <circle cx="65" cy="76" r="4" fill="#8e8476" />
-                <circle cx="94" cy="58" r="5.5" fill="#c08949" stroke="#ffffff" stroke-width="2" />
-                <text x="126" y="61" font-size="11.5" font-weight="800" fill="#1f392d">🌧️ → 🌿 → ☀️</text>
-                <text x="126" y="81" font-size="10.5" fill="#475850">木漏れ日がきれい</text>
-                <text x="126" y="99" font-size="10" font-weight="700" fill="#3d6d58">ほっと・すっきり</text>
+              <!-- Top-Right: Sanpo-tabi (NEW!) -->
+              <g transform="translate(292, 20)">
+                <rect width="248" height="114" rx="14" fill="#ffffff" stroke="#b9cce4" stroke-width="1.6" />
+                <rect x="14" y="13" width="86" height="21" rx="10.5" fill="#e8f0fa" />
+                <text x="57" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2f5282">Sanpo-tabi</text>
+                <rect x="106" y="13" width="42" height="21" rx="10.5" fill="#c74b1d" />
+                <text x="127" y="27" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">NEW</text>
+                <text x="156" y="27" font-size="9.8" font-weight="700" fill="#5c6e66">5テーマPNG</text>
+                <text x="14" y="57" font-size="12.5" font-weight="800" fill="#19241f">湘南・葉山 ゆるい2日旅</text>
+                <text x="14" y="76" font-size="10.2" fill="#475850">🚗 車 ⇄ 🚲 自転車 · C→A手動並替</text>
+                <rect x="14" y="84" width="112" height="20" rx="10" fill="#fbf2e1" />
+                <text x="70" y="97.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8f601d">+ 寄り道ズレバッジ</text>
+                <rect x="132" y="84" width="102" height="20" rx="10" fill="#e8f0fa" />
+                <text x="183" y="97.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5282">v1 → v2 比較</text>
               </g>
 
-              <!-- Floating UI card 3: Sanpo Rewards -->
-              <g transform="translate(36, 272)">
-                <rect width="266" height="116" rx="14" fill="#ffffff" stroke="#f0b59c" stroke-width="1.5" />
-                <rect x="14" y="13" width="118" height="21" rx="10.5" fill="#fff3ec" />
-                <text x="73" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c74b1d">ご褒美シミュレータ</text>
-                <rect x="138" y="13" width="114" height="21" rx="10.5" fill="#e4f2ec" />
-                <text x="195" y="27" text-anchor="middle" font-size="10" font-weight="700" fill="#1b5e4b">Quests 自動取り込み</text>
-                <text x="14" y="62" font-size="21" font-weight="800" fill="#19241f">1,120 円</text>
-                <text x="114" y="61" font-size="11" font-weight="700" fill="#475850">ご褒美残余枠</text>
-                <rect x="14" y="74" width="238" height="8" rx="4" fill="#ebe8df" />
-                <rect x="14" y="74" width="180" height="8" rx="4" fill="#1d7a4c" />
-                <text x="14" y="102" font-size="10.5" fill="#475850">💧 補給 220円（別枠） ・ ⚡ ポチッ仮登録対応</text>
+              <!-- Bottom-Left: Sanpo Rewards -->
+              <g transform="translate(20, 274)">
+                <rect width="256" height="116" rx="14" fill="#ffffff" stroke="#f0b59c" stroke-width="1.5" />
+                <rect x="14" y="13" width="116" height="21" rx="10.5" fill="#fff3ec" />
+                <text x="72" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c74b1d">ご褒美シミュレータ</text>
+                <rect x="136" y="13" width="106" height="21" rx="10.5" fill="#e4f2ec" />
+                <text x="189" y="27" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b5e4b">Quests連携</text>
+                <text x="14" y="62" font-size="20" font-weight="800" fill="#19241f">1,120 円</text>
+                <text x="108" y="61" font-size="10.5" font-weight="700" fill="#475850">ご褒美残余枠</text>
+                <rect x="14" y="74" width="228" height="8" rx="4" fill="#ebe8df" />
+                <rect x="14" y="74" width="172" height="8" rx="4" fill="#1d7a4c" />
+                <text x="14" y="102" font-size="10" fill="#475850">💧 補給 220円（別枠） · ⚡ ポチッ仮登録</text>
+              </g>
+
+              <!-- Bottom-Right: Sanpo Refresh Quests -->
+              <g transform="translate(296, 268)">
+                <rect width="244" height="122" rx="14" fill="#faf6ef" stroke="#b9cfc3" stroke-width="1.5" />
+                <rect x="14" y="12" width="116" height="21" rx="10.5" fill="#e6f0ea" />
+                <text x="72" y="26" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3d6d58">さんぽリフレッシュ</text>
+                <text x="136" y="26" font-size="9.8" font-weight="700" fill="#8f6d43">6パック・ヒント12種</text>
+                <rect x="14" y="42" width="96" height="66" rx="10" fill="#f3eee5" stroke="#d5cec1" stroke-width="1" />
+                <line x1="20" y1="75" x2="104" y2="75" stroke="#c7bfb0" stroke-width="1" />
+                <line x1="62" y1="48" x2="62" y2="102" stroke="#c7bfb0" stroke-width="1" />
+                <path d="M 36 90 L 62 76 L 90 58" fill="none" stroke="#3d6d58" stroke-width="2" stroke-dasharray="3 2.5" />
+                <circle cx="36" cy="90" r="3.8" fill="#6e869e" />
+                <circle cx="62" cy="76" r="3.8" fill="#8e8476" />
+                <circle cx="90" cy="58" r="5" fill="#c08949" stroke="#ffffff" stroke-width="2" />
+                <text x="120" y="61" font-size="11.5" font-weight="800" fill="#1f392d">🌧️ → 🌿 → ☀️</text>
+                <text x="120" y="81" font-size="10.2" fill="#475850">木漏れ日がきれい</text>
+                <text x="120" y="99" font-size="10" font-weight="700" fill="#3d6d58">ほっと・すっきり</text>
               </g>
             </svg>
           </div>
@@ -178,13 +188,26 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-kicker">What&apos;s New — おさんぽ便り</span>
-            <h2 class="section-title">新しく仲間入りしたクエスト＆アップデート</h2>
+            <h2 class="section-title">新しく仲間入りしたツール＆アップデート</h2>
             <p class="section-desc">
-              各ツールへ追加された新クエスト・新スタンプパック・UX 刷新をピックアップ。下のミニガチャで、今日の新着お題を 1 枚だけ引いてみることもできます。
+              新登場の <strong>Sanpo-tabi</strong> をはじめ、各ツールへ追加された新クエスト・新スタンプパック・UX 刷新をピックアップ。下のミニガチャで、今日の新着テーマやお題を 1 枚引いてみることもできます。
             </p>
           </div>
 
           <div class="whats-new-grid">
+            <article class="whats-new-card whats-new-card--tabi reveal">
+              <div class="whats-new-meta">
+                <span class="badge-new">NEW TOOL</span>
+                <span class="badge badge--tabi">Sanpo-tabi</span>
+                <time class="whats-new-date" datetime="2026-12-06">2026.12.06</time>
+              </div>
+              <h3>新ツール「Sanpo-tabi」公開 — 旅のセット編集＆SNS旅カード出力</h3>
+              <p>
+                起点・終点固定の C→A 手動並び替え、区間別移動手段＆電車乗換メモ、<code>v1/v2</code>「ズレ」ひとことバッジ、複数案比較（<code>Sum/Diff/併記</code>）、5テーマ×4フォントの動的 PNG 旅カード出力を備えた完全 FE 完結ツールです。
+              </p>
+              <a class="whats-new-link" href="./tools/tabi/index.html#interactive-demo">Sanpo-tabi 紹介ページで体験する →</a>
+            </article>
+
             <article class="whats-new-card whats-new-card--quests reveal">
               <div class="whats-new-meta">
                 <span class="badge-new">NEW</span>
@@ -230,7 +253,7 @@
             <div class="gacha-head">
               <div class="gacha-head-title">
                 <h3>🎲 今日の新着さんぽガチャ（1枚おみくじ）</h3>
-                <p>新しく追加された 8 クエスト＆12 種の気分転換ヒントから、今すぐ試したくなる 1 枚を引いてみましょう。</p>
+                <p>Sanpo-tabi の 5 テーマ＆ムードコピー、新クエスト 8 件、気分転換ヒント 12 種から、今すぐ試したくなる 1 枚を引いてみましょう。</p>
               </div>
               <button type="button" id="portal-gacha-draw" class="btn btn-primary">
                 <span aria-hidden="true">🎲</span> もう1枚ひく
@@ -239,7 +262,8 @@
 
             <div class="gacha-controls">
               <div class="segment-group" role="group" aria-label="ミニガチャの対象を切り替え">
-                <button type="button" class="segment-btn" data-gacha-scope="all" aria-pressed="true">すべて (20)</button>
+                <button type="button" class="segment-btn" data-gacha-scope="all" aria-pressed="true">すべて (25)</button>
+                <button type="button" class="segment-btn" data-gacha-scope="tabi" aria-pressed="false">🧳 Sanpo-tabi (5)</button>
                 <button type="button" class="segment-btn" data-gacha-scope="quests" aria-pressed="false">🧭 新クエスト (8)</button>
                 <button type="button" class="segment-btn" data-gacha-scope="escape" aria-pressed="false">🎒 プチ家出 (6)</button>
                 <button type="button" class="segment-btn" data-gacha-scope="home" aria-pressed="false">🏡 おうち (6)</button>
@@ -257,13 +281,13 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-kicker">Tools Lineup</span>
-            <h2 class="section-title">sanpo の公開ツール（全 3 種）</h2>
+            <h2 class="section-title">sanpo の公開ツール（全 4 種）</h2>
             <p class="section-desc">
-              それぞれ単体で完結して遊べるミニツールです。各紹介ページでは、ルール抽選・ご褒美試算・2Dボタニカル気分マップをその場で試せるインタラクティブ体験を用意しています。
+              それぞれ単体で完結して遊べるミニツールです。各紹介ページでは、ルール抽選・ご褒美試算・2Dボタニカル気分マップ・C→A ルート並び替え＆旅カードプレビューをその場で試せるインタラクティブ体験を用意しています。
             </p>
           </div>
 
-          <div class="card-grid--three">
+          <div class="card-grid--two">
             <!-- Tool 1: Sanpo Quests -->
             <article class="card reveal">
               <div class="tool-media">
@@ -491,6 +515,99 @@
                 </a>
               </footer>
             </article>
+
+            <!-- Tool 4: Sanpo-tabi (NEW!) -->
+            <article class="card reveal">
+              <div class="tool-media">
+                <svg viewBox="0 0 480 270" role="img" aria-labelledby="tabi-card-svg">
+                  <title id="tabi-card-svg">Sanpo-tabiのプレビュー：Day 1タイムラインのルート並び替え、ズレバッジ、5テーマ対応の旅カード出力</title>
+                  <rect width="480" height="270" fill="#eef1f5" />
+                  <rect x="18" y="18" width="444" height="234" rx="14" fill="#faf8f3" stroke="#d4dce6" stroke-width="1.5" />
+                  <!-- Left: Route Timeline -->
+                  <g transform="translate(34, 34)">
+                    <text x="0" y="12" font-size="11" font-weight="800" fill="#2f5282">🧭 Day 1 · 湘南・葉山 2日旅</text>
+                    <rect y="22" width="222" height="36" rx="9" fill="#ffffff" stroke="#b9cce4" stroke-width="1.3" />
+                    <rect x="8" y="31" width="34" height="18" rx="9" fill="#2f5282" />
+                    <text x="25" y="43" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">起点</text>
+                    <text x="48" y="44" font-size="11" font-weight="800" fill="#1e2730">🚉 藤沢駅南口 レンタカー</text>
+
+                    <line x1="25" y1="58" x2="25" y2="76" stroke="#9fb3ca" stroke-width="2" stroke-dasharray="3 2" />
+                    <text x="36" y="71" font-size="9.2" font-weight="700" fill="#4f6072">🚲 自転車切替 · 目安 3.0 km</text>
+
+                    <rect y="78" width="222" height="38" rx="9" fill="#fffaf0" stroke="#dfb97a" stroke-width="1.3" />
+                    <text x="10" y="96" font-size="11" font-weight="800" fill="#3a2810">🍨 稲村ヶ崎 夕焼けジェラート</text>
+                    <text x="10" y="110" font-size="9" font-weight="700" fill="#8f601d">+ 予定(v1)からの寄り道バッジ</text>
+                    <text x="206" y="101" text-anchor="middle" font-size="12" font-weight="800" fill="#8f601d">≡</text>
+
+                    <line x1="25" y1="116" x2="25" y2="132" stroke="#9fb3ca" stroke-width="2" stroke-dasharray="3 2" />
+
+                    <rect y="132" width="222" height="36" rx="9" fill="#ffffff" stroke="#dfb97a" stroke-width="1.3" />
+                    <rect x="8" y="141" width="34" height="18" rx="9" fill="#9c6c22" />
+                    <text x="25" y="153" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">終点</text>
+                    <text x="48" y="154" font-size="11" font-weight="800" fill="#1e2730">🏡 逗子海岸 小さな宿</text>
+
+                    <rect y="178" width="222" height="24" rx="8" fill="#e8f0fa" />
+                    <text x="111" y="194" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2f5282">🔀 Sum / Diff / 併記 ＆ VectorClock</text>
+                  </g>
+
+                  <!-- Right: Travel Card Preview -->
+                  <g transform="translate(274, 34)">
+                    <rect width="172" height="202" rx="12" fill="#18202c" stroke="#3b4c63" stroke-width="1.4" />
+                    <rect x="12" y="12" width="68" height="18" rx="9" fill="#e5b869" />
+                    <text x="46" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#18202c">Sanpo-tabi</text>
+                    <text x="160" y="24" text-anchor="end" font-size="9" font-weight="700" fill="#f4d69c">v2 · 2/3</text>
+
+                    <text x="12" y="50" font-size="12" font-weight="800" fill="#f3f1eb">湘南・葉山 2日旅</text>
+                    <text x="12" y="66" font-size="9" fill="#b6c2d1">5テーマ × 4フォント PNG</text>
+
+                    <rect x="12" y="76" width="148" height="40" rx="8" fill="#26354a" />
+                    <text x="20" y="93" font-size="8.8" font-weight="700" fill="#f3f1eb">“予定より少し寄り道して、</text>
+                    <text x="20" y="107" font-size="8.8" font-weight="700" fill="#f3f1eb">ちょうどいい速度になった。”</text>
+
+                    <rect x="12" y="124" width="148" height="44" rx="8" fill="#212f42" stroke="#3b4c63" />
+                    <text x="20" y="141" font-size="8.8" fill="#f3f1eb">Index + 各日 (n + 1 枚)</text>
+                    <text x="20" y="157" font-size="8.8" fill="#f4d69c">6箇所超過日だけ自動分割</text>
+
+                    <text x="12" y="188" font-size="8.8" font-weight="700" fill="#b6c2d1">4:5 / 1:1 · 自宅非露出</text>
+                  </g>
+                </svg>
+              </div>
+
+              <header class="tool-card-header">
+                <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+                  <span class="badge-new">NEW</span>
+                  <span class="badge badge--tabi">React 19 + MapLibre</span>
+                  <span class="badge badge--neutral">旅カード PNG 出力</span>
+                </div>
+                <h3 class="tool-card-title">
+                  <a class="card-link" href="./tools/tabi/index.html">Sanpo-tabi</a>
+                </h3>
+                <p class="tool-card-tagline">時間の連なりとしての旅をゆるく編み、振り返りと旅カードへ</p>
+              </header>
+
+              <div>
+                <p style="color:var(--text-secondary); font-size:0.93rem;">
+                  起点・終点固定の C→A 手動並び替え、区間別の移動手段切替＆電車乗換メモ、予定（<code>v1</code>）と実際（<code>v2</code>）の「ズレ」ひとことバッジ、そして <strong>5 テーマ × 4 フォントの SNS 旅カード PNG 出力</strong>まで完全ブラウザ完結でこなせます。
+                </p>
+                <ul class="tool-highlights">
+                  <li>C→A ルート手動並び替え（自宅露出を防ぐ起点・終点差し替え＆距離ベース計算）</li>
+                  <li><code>prepare</code> → <code>v1/v2</code> コミット＆「ズレ」バッジ、複数案比較（<code>Sum / Diff / 併記</code>）</li>
+                  <li>ハイブリッド枚数ルール（<code>n + 1</code>＆超過日分割）＆ 4:5 / 1:1 Canvas PNG 書き出し</li>
+                </ul>
+              </div>
+
+              <footer>
+                <a class="btn btn-tabi" href="./tools/tabi/index.html">
+                  詳しく見る<span class="visually-hidden">（Sanpo-tabi の紹介ページ）</span>
+                </a>
+                <a class="btn btn-secondary" href="https://daikihi.github.io/sanpo-tabi/" target="_blank" rel="noopener noreferrer">
+                  アプリを開く ↗<span class="visually-hidden">（Sanpo-tabi、新しいタブ）</span>
+                </a>
+                <a class="btn btn-ghost" href="https://github.com/daikihi/sanpo-tabi" target="_blank" rel="noopener noreferrer">
+                  GitHub<span class="visually-hidden">（sanpo-tabi リポジトリ）</span>
+                </a>
+              </footer>
+            </article>
           </div>
         </div>
       </section>
@@ -499,33 +616,40 @@
       <section id="workflow" class="section section--tinted">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-kicker">A Weekend Walk Story</span>
-            <h2 class="section-title">3つのツールで楽しむ、週末さんぽの1日</h2>
+            <span class="section-kicker">A Weekend Walk &amp; Trip Story</span>
+            <h2 class="section-title">4つのツールで楽しむ、週末さんぽと小さな旅</h2>
             <p class="section-desc">
-              「今日はゲーム感覚で歩きたい」「ただ気分転換に外へ出たい」など、その日の気分に合わせて1つだけでも、組み合わせて使っても心地よくフィットします。
+              「いつもの街をゲーム感覚で歩きたい」「気分転換に外へ出たい」「週末に1泊2日の小さな旅をゆるく編みたい」など、その日のスケールに合わせて自由に選べます。
             </p>
           </div>
 
-          <ol class="workflow-steps">
+          <ol class="workflow-steps workflow-steps--four">
             <li class="workflow-step reveal">
               <span class="step-num">01</span>
               <h3>出発前：クエスト抽選、または気分をひと押し</h3>
               <p>
-                遊び心を加えたい日は <strong>Sanpo Quests</strong> で縛りを抽選（道中のおかわりもOK）。ちょっと疲れている日は <strong>さんぽリフレッシュ</strong> で「🚪 とりあえず外に出た」と今の気分をそのままスタンプして出発します。
+                遊び心を加えたい日は <strong>Sanpo Quests</strong> で縛りを抽選。ちょっと疲れている日は <strong>さんぽリフレッシュ</strong> で「🚪 とりあえず外に出た」と今の気分をそのままスタンプして出発します。
               </p>
             </li>
             <li class="workflow-step reveal">
               <span class="step-num">02</span>
               <h3>散歩中：街の細部・気分・買い物をワンタップ</h3>
               <p>
-                地上鉄道や地下鉄点線・河川が見える地図を眺めつつウォーキング。道中で見つけた小さな心地よさは <strong>さんぽリフレッシュ</strong> にスタンプし、カフェや水分補給は <strong>ご褒美シミュレータ</strong> で「ポチッ」と仮登録しておきます。
+                地上鉄道や地下鉄点線・河川が見える地図を眺めつつウォーキング。道中の小さな心地よさは <strong>さんぽリフレッシュ</strong> に、カフェや水分補給は <strong>ご褒美シミュレータ</strong> で「ポチッ」と仮登録しておきます。
               </p>
             </li>
             <li class="workflow-step reveal">
               <span class="step-num">03</span>
-              <h3>ゴール後：Quests 取り込み＆ご褒美とふりかえり</h3>
+              <h3>ゴール後：Quests 取り込み＆ご褒美タイム</h3>
               <p>
-                歩き終えたら <strong>Sanpo Quests</strong> の徒歩距離・軌跡を <strong>ご褒美シミュレータ</strong> へワンタップ取り込み。想定運賃が自動計算され、補給別枠のまま残余枠でご褒美タイム！1日の気分の変化も2Dマップで振り返れます。
+                歩き終えたら <strong>Sanpo Quests</strong> の徒歩距離・軌跡を <strong>ご褒美シミュレータ</strong> へワンタップ取り込み。想定運賃が自動計算され、補給別枠のまま残余枠でご褒美タイムを楽しめます。
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <span class="step-num">04</span>
+              <h3>小旅行の日：旅のセットを編んでカードに残す</h3>
+              <p>
+                日帰りや1〜2日の旅は <strong>Sanpo-tabi</strong> へ。車・自転車・電車を織り交ぜてルートをゆるく組み、帰宅後に予定との「ズレ」バッジを添えて SNS / note 向けの旅カード PNG にまとめます。
               </p>
             </li>
           </ol>
@@ -578,13 +702,13 @@
             <span class="section-kicker">At a Glance</span>
             <h2 class="section-title">ツール機能・仕様の早見表</h2>
             <p class="section-desc">
-              全3ツールの役割・特徴的な機能・データ保存方式・技術スタックを一覧で確認できます。
+              全4ツールの役割・特徴的な機能・データ保存方式・技術スタックを一覧で確認できます。
             </p>
           </div>
 
           <div class="table-scroll reveal">
             <table class="data-table">
-              <caption>sanpo プロジェクト公開ツール（全3種）の比較一覧</caption>
+              <caption>sanpo プロジェクト公開ツール（全4種）の比較一覧</caption>
               <thead>
                 <tr>
                   <th scope="col">ツール名</th>
@@ -622,6 +746,15 @@
                   <td><code>localStorage</code> / JSON書き出し・復元 / PWAオフライン対応</td>
                   <td>React 19, TypeScript, Vite, MapLibre GL JS, OpenFreeMap, Vitest</td>
                 </tr>
+                <tr>
+                  <th scope="row">
+                    <a href="./tools/tabi/index.html">Sanpo-tabi</a> <span class="badge-new">NEW</span>
+                  </th>
+                  <td>時間の連なりとしての旅のセット編集・振り返り・SNS旅カード出力</td>
+                  <td>C→Aルート手動並び替え、自宅非露出の起点差し替え、区間別移動手段＆電車乗換メモ、<code>v1/v2</code>ズレバッジ、<code>Sum/Diff/併記</code>比較、5テーマ×4フォント動的PNG出力</td>
+                  <td><code>localStorage</code> / 固定UUID + <code>VectorClock</code> JSON入出力 / 複数旅切替</td>
+                  <td>React 19, TypeScript, Vite 6, MapLibre GL JS, Canvas PNG, Vitest</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -642,6 +775,7 @@
           <div class="changelog-toolbar reveal">
             <div class="filter-pills" role="group" aria-label="アップデート履歴をツール別に絞り込み">
               <button type="button" class="filter-pill" data-changelog-filter="all" aria-pressed="true">すべて</button>
+              <button type="button" class="filter-pill" data-changelog-filter="tabi" aria-pressed="false">Sanpo-tabi</button>
               <button type="button" class="filter-pill" data-changelog-filter="quests" aria-pressed="false">Sanpo Quests</button>
               <button type="button" class="filter-pill" data-changelog-filter="refresh" aria-pressed="false">さんぽリフレッシュ</button>
               <button type="button" class="filter-pill" data-changelog-filter="rewards" aria-pressed="false">ご褒美シミュレータ</button>
@@ -681,11 +815,19 @@
               </p>
             </article>
 
+            <article class="roadmap-card roadmap-card--done reveal">
+              <span class="badge badge--tabi">新ツール公開 ✓</span>
+              <h3>Sanpo-tabi（旅のセット＆SNS旅カード）</h3>
+              <p>
+                週末の小さな旅をゆるく編み、<code>v1/v2</code>「ズレ」ひとことバッジや 5 テーマ×4 フォントの動的 PNG 旅カードで振り返れる <code>sanpo-tabi</code> を公開しました。
+              </p>
+            </article>
+
             <article class="roadmap-card reveal">
               <span class="badge badge--neutral">これからの構想</span>
-              <h3>3ツール横断の「1日のさんぽまとめ」</h3>
+              <h3>ツール横断の「さんぽ＆旅まとめ」</h3>
               <p>
-                同じ日に記録したクエスト達成・気分の軌跡・ご褒美メモをゆるやかに並べて眺められる、ブラウザ内完結の統合ダイジェスト連携を検討しています。
+                同じ日に記録したクエスト達成・気分の軌跡・ご褒美メモ・旅のセットをゆるやかに並べて眺められる、ブラウザ内完結の統合ダイジェスト連携を検討しています。
               </p>
             </article>
           </div>
@@ -713,6 +855,7 @@
               <li><a href="./tools/quests/index.html">Sanpo Quests 紹介ページ</a></li>
               <li><a href="./tools/rewards/index.html">さんぽご褒美シミュレータ 紹介ページ</a></li>
               <li><a href="./tools/refresh/index.html">さんぽリフレッシュ 紹介ページ</a></li>
+              <li><a href="./tools/tabi/index.html">Sanpo-tabi 紹介ページ</a></li>
             </ul>
           </div>
 
@@ -722,6 +865,7 @@
               <li><a href="https://daikihi.github.io/sanpo-quests/" target="_blank" rel="noopener noreferrer">Sanpo Quests アプリ ↗</a></li>
               <li><a href="https://daikihi.github.io/sanpo-rewards/" target="_blank" rel="noopener noreferrer">ご褒美シミュレータ アプリ ↗</a></li>
               <li><a href="https://daikihi.github.io/sanpo-refresh-quests/" target="_blank" rel="noopener noreferrer">さんぽリフレッシュ アプリ ↗</a></li>
+              <li><a href="https://daikihi.github.io/sanpo-tabi/" target="_blank" rel="noopener noreferrer">Sanpo-tabi アプリ ↗</a></li>
               <li><a href="https://github.com/daikihi/sanpo" target="_blank" rel="noopener noreferrer">daikihi/sanpo (GitHub) ↗</a></li>
             </ul>
           </div>

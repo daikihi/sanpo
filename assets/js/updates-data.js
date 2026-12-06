@@ -1,7 +1,7 @@
 /* ==========================================================================
    sanpo Shared Updates & New Highlights Data
    Single source of truth for What's New cards, Mini-Gacha, and Changelog.
-   Synced from git history of sanpo-quests, sanpo-refresh-quests, and sanpo-rewards.
+   Synced from git history of sanpo-tabi, sanpo-quests, sanpo-refresh-quests, and sanpo-rewards.
    ========================================================================== */
 
 export const NEW_QUESTS_PICKUP = [
@@ -238,7 +238,66 @@ export const REFRESH_HINTS = [
   },
 ];
 
+export const TABI_THEMES_PICKUP = [
+  {
+    id: "tabi-theme-linen",
+    themeName: "リネン旅ノート",
+    tagline: "Sanpo定番・やさしい紙とセージ",
+    moodCopy: "予定よりすこし寄り道して、ちょうどいい速度になった二日間。",
+    sceneNote: "週末の小旅行・海沿いドライブ＋自転車などの王道セットに（Index + 各日のハイブリッド枚数構成）",
+    chips: ["🎨 リネン旅ノート", "4:5 / 1:1 PNG出力", "ズレ自動バッジ"],
+  },
+  {
+    id: "tabi-theme-film",
+    themeName: "フィルム写真",
+    tagline: "少し褪せた午後と温かな余白",
+    moodCopy: "帰り道に思い出すのは、大きな名所より角の珈琲と夕焼け。",
+    sceneNote: "古い街並み・書店・喫茶店を巡る午後の記録に（明朝体エッセイ風フォントとも好相性）",
+    chips: ["🎞️ フィルム写真", "ムードコピー手編集", "起点プライバシー差し替え"],
+  },
+  {
+    id: "tabi-theme-craft",
+    themeName: "クラフト栞",
+    tagline: "珈琲と切符が似合う落ち着いた茶",
+    moodCopy: "地図どおりじゃなくていい。余白のある旅がいちばん贅沢。",
+    sceneNote: "特急名・乗車駅・乗換メモを残す鉄道旅や note 記事の挿絵カードにぴったり",
+    chips: ["🎫 クラフト栞", "🚃 電車乗換メモ対応", "v1 / v2 バージョン印字"],
+  },
+  {
+    id: "tabi-theme-night",
+    themeName: "ナイトドライブ",
+    tagline: "帰路の余韻に浸る深い藍と琥珀",
+    moodCopy: "点と点のあいだの海風がいちばん記憶に残った。",
+    sceneNote: "レンタカーの返却や宿チェックインまで、時間の連なりを落ち着いた藍と琥珀で振り返るテーマ",
+    chips: ["🌙 ナイトドライブ", "🚗 レンタカー＋🚲区間切替", "Sum / Diff / 併記比較"],
+  },
+  {
+    id: "tabi-theme-mint",
+    themeName: "海風ミント",
+    tagline: "サイクリングと潮風を感じる爽やかさ",
+    moodCopy: "レンタカーと自転車を乗り継いで、風の匂いが変わる距離を測った。",
+    sceneNote: "海辺や川沿いのサイクリング・日帰り旅の爽やかなルートカードづくりにおすすめ",
+    chips: ["🌊 海風ミント", "C→A 手動並び替え", "距離ベース（速度非考慮）"],
+  },
+];
+
 export const CHANGELOG_ENTRIES = [
+  {
+    date: "2026-12-06",
+    tool: "tabi",
+    toolLabel: "Sanpo-tabi",
+    badge: "NEW TOOL",
+    title: "新ツール「Sanpo-tabi」を公開 — 旅のセット編集・ズレ比較・SNS旅カード PNG 出力",
+    summary:
+      "日常のワンカットではなく「時間の連なりとしての旅のセット」をゆるく編み、帰路・帰宅後の振り返りや Instagram / note 共有へつなぐ完全フロントエンド完結型ツールを公開しました。",
+    points: [
+      "起点・終点固定の C→A 手動並び替え、事前 prepare＆区間別移動手段（レンタカー／自転車／徒歩／電車・バス乗換メモ）に対応",
+      "prepare → v1 / v2 コミット＆「ズレ」ひとことバッジ自動検出、複数案比較（Sum / Diff / 併記）＆固定UUID + VectorClock JSON を実装",
+      "ハイブリッド枚数ルール（Index + 各日・超過日自動分割）、5テーマ×4フォント・4:5 / 1:1 動的 PNG 出力、複数旅切替・場所検索に対応",
+    ],
+    href: "./tools/tabi/index.html#interactive-demo",
+    linkLabel: "Sanpo-tabi 紹介ページで体験する",
+  },
   {
     date: "2026-12-05",
     tool: "refresh",

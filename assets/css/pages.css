@@ -61,6 +61,10 @@
   color: var(--refresh-accent);
 }
 
+.hero-title-accent--tabi {
+  color: var(--tabi-accent);
+}
+
 .hero-lead {
   font-size: clamp(1rem, 1.5vw, 1.14rem);
   color: var(--text-secondary);
@@ -316,6 +320,11 @@
 .feature-icon--refresh {
   background: var(--refresh-soft);
   color: var(--refresh-accent);
+}
+
+.feature-icon--tabi {
+  background: var(--tabi-soft);
+  color: var(--tabi-accent);
 }
 
 .feature-card {
@@ -693,6 +702,10 @@
 
 .callout-box--refresh {
   border-inline-start: 5px solid var(--refresh-accent);
+}
+
+.callout-box--tabi {
+  border-inline-start: 5px solid var(--tabi-accent);
 }
 
 .callout-box h2,
@@ -1223,11 +1236,18 @@
   .gacha-card,
   .changelog-item,
   .refresh-hint-card,
-  .catalog-item--new {
+  .catalog-item--new,
+  .tabi-spot-row,
+  .tabi-card-preview,
+  .tabi-drift-pill,
+  .tabi-theme-btn,
+  .tabi-share-mock,
+  .tabi-share-moment {
     border: 1px solid CanvasText;
   }
 
-  .mood-preset-btn[aria-pressed="true"] {
+  .mood-preset-btn[aria-pressed="true"],
+  .tabi-theme-btn[aria-pressed="true"] {
     outline: 2px solid Highlight;
   }
 }
@@ -1258,7 +1278,7 @@
 
 @media (min-width: 56rem) {
   .whats-new-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1296,6 +1316,10 @@
 
 .whats-new-card--rewards {
   border-block-start-color: var(--rewards-accent);
+}
+
+.whats-new-card--tabi {
+  border-block-start-color: var(--tabi-accent);
 }
 
 .whats-new-meta {
@@ -1403,6 +1427,11 @@
 .gacha-card--refresh {
   border-color: var(--refresh-accent);
   background: linear-gradient(135deg, var(--refresh-linen) 0%, var(--surface) 64%);
+}
+
+.gacha-card--tabi {
+  border-color: var(--tabi-accent);
+  background: linear-gradient(135deg, var(--tabi-soft) 0%, var(--surface) 64%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1609,6 +1638,10 @@
   border-inline-start-color: var(--rewards-accent);
 }
 
+.changelog-item--tabi {
+  border-inline-start-color: var(--tabi-accent);
+}
+
 .changelog-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1679,4 +1712,652 @@
 #stamp-packs .data-table th:nth-child(2),
 #stamp-packs .data-table td:nth-child(2) {
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   Sanpo-tabi Interactive Route Reorder & Travel Card Demo
+   ========================================================================== */
+.tabi-demo-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 58rem) {
+  .tabi-demo-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+  }
+}
+
+.tabi-demo-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.tabi-demo-box {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-soft);
+  padding: 1.1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.tabi-demo-box-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.tabi-demo-box-head h3 {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.tabi-order-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.tabi-order-pill--auto {
+  background: var(--tabi-soft);
+  color: var(--tabi-accent);
+}
+
+.tabi-order-pill--manual {
+  background: var(--tabi-amber-soft);
+  color: var(--tabi-amber);
+}
+
+.tabi-metrics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.tabi-metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabi-spot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.tabi-spot-entry {
+  display: grid;
+  gap: 0.4rem;
+  view-transition-name: match-element;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+.tabi-spot-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+}
+
+.tabi-spot-row--endpoint {
+  border-inline-start: 4px solid var(--tabi-accent);
+}
+
+.tabi-spot-row--detour {
+  border-inline-start: 4px solid var(--tabi-amber);
+}
+
+.tabi-spot-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.9rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+}
+
+.tabi-spot-badge--start {
+  background: var(--tabi-accent);
+  color: var(--on-brand);
+}
+
+.tabi-spot-badge--goal {
+  background: var(--tabi-amber);
+  color: var(--on-brand);
+}
+
+.tabi-spot-info {
+  display: grid;
+  gap: 0.12rem;
+  min-inline-size: 0;
+}
+
+.tabi-spot-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.tabi-spot-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.tabi-reorder-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tabi-move-btn {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.25rem;
+  min-block-size: 2.25rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.tabi-move-btn:hover:not([aria-disabled="true"]) {
+  background: var(--tabi-soft);
+  border-color: var(--tabi-accent);
+  color: var(--tabi-accent);
+}
+
+.tabi-move-btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tabi-leg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-inline-start: 1.25rem;
+  padding: 0.35rem 0.7rem;
+  border-inline-start: 2px dashed var(--border-strong);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.tabi-leg-dist {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tabi-leg-select {
+  min-block-size: 2.15rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tabi-drift-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tabi-drift-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--tabi-amber-soft);
+  color: var(--tabi-amber);
+  border: 1px solid color-mix(in srgb, var(--tabi-amber) 35%, transparent);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.tabi-drift-pill--clean {
+  background: var(--tabi-soft);
+  color: var(--tabi-accent);
+  border-color: color-mix(in srgb, var(--tabi-accent) 30%, transparent);
+}
+
+.tabi-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Travel Card Live Preview */
+.tabi-theme-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tabi-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.tabi-theme-btn[aria-pressed="true"] {
+  border-color: var(--tabi-accent);
+  background: var(--tabi-soft);
+  color: var(--text-primary);
+}
+
+.tabi-theme-dot {
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  border-radius: 50%;
+  border: 1px solid rgb(0 0 0 / 0.18);
+  flex-shrink: 0;
+}
+
+.tabi-card-controls {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tabi-card-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.9rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tabi-inline-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.tabi-inline-label select {
+  min-block-size: 2.25rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.tabi-mood-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.tabi-mood-field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.tabi-mood-input {
+  inline-size: 100%;
+  min-block-size: var(--target-size);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.tabi-mood-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tabi-mood-chip {
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  min-block-size: 2rem;
+}
+
+.tabi-mood-chip:hover {
+  border-color: var(--tabi-accent);
+  color: var(--text-primary);
+}
+
+/* Rendered Card Canvas Preview (HTML/CSS twin of Sanpo-tabi PNG export) */
+.tabi-card-stage {
+  display: grid;
+  place-items: center;
+  padding: 0.35rem;
+}
+
+.tabi-card-preview {
+  inline-size: 100%;
+  max-inline-size: 24.5rem;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.1rem;
+  border: 1.5px solid var(--tc-border, #ddd4c5);
+  background: linear-gradient(160deg, var(--tc-bg, #f7f4ec) 0%, var(--tc-bg-end, #efe9dc) 100%);
+  color: var(--tc-ink, #2d2a26);
+  font-family: var(--tc-font, var(--font-sans));
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card-hover);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.75rem;
+  transition: aspect-ratio 0.18s ease, background 0.18s ease;
+}
+
+.tabi-card-preview[data-ratio="1:1"] {
+  aspect-ratio: 1 / 1;
+}
+
+.tabi-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.tabi-card-tag {
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--tc-accent, #4a6b5d);
+  color: var(--tc-accent-ink, #ffffff);
+}
+
+.tabi-card-page-badge {
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--tc-badge-bg, #f2ece0);
+  color: var(--tc-badge-ink, #574d3f);
+  font-family: var(--font-mono);
+}
+
+.tabi-card-header h4 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--tc-ink, #2d2a26);
+  margin-block-end: 0.2rem;
+}
+
+.tabi-card-sub {
+  font-size: 0.8rem;
+  color: var(--tc-muted, #686259);
+}
+
+.tabi-card-mood {
+  margin-block-start: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.65rem;
+  background: var(--tc-accent-soft, #e7f0eb);
+  color: var(--tc-ink, #2d2a26);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.tabi-card-panel {
+  border-radius: 0.8rem;
+  border: 1px solid var(--tc-border, #ddd4c5);
+  background: var(--tc-panel, #ffffff);
+  padding: 0.75rem 0.85rem;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  overflow: hidden;
+}
+
+.tabi-card-stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.32rem;
+  font-size: 0.8rem;
+}
+
+.tabi-card-stops li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.tabi-card-stop-name {
+  font-weight: 700;
+  color: var(--tc-ink, #2d2a26);
+}
+
+.tabi-card-stop-meta {
+  font-size: 0.72rem;
+  color: var(--tc-muted, #686259);
+  white-space: nowrap;
+}
+
+.tabi-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding-block-start: 0.35rem;
+  border-block-start: 1px dashed var(--tc-border, #ddd4c5);
+}
+
+.tabi-card-drift-chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--radius-pill);
+  background: var(--tc-badge-bg, #f2ece0);
+  color: var(--tc-badge-ink, #574d3f);
+}
+
+.tabi-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--tc-muted, #686259);
+  font-weight: 700;
+}
+
+.tabi-disclaimer-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--tabi-amber-soft);
+  border: 1px solid color-mix(in srgb, var(--tabi-amber) 30%, transparent);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Sanpo-tabi SNS Share & Brag Showcase Section
+   ========================================================================== */
+.tabi-share-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 58rem) {
+  .tabi-share-grid {
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 2rem;
+    align-items: center;
+  }
+}
+
+.tabi-share-mock {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(155deg, var(--tabi-soft) 0%, var(--surface) 58%, var(--tabi-amber-soft) 100%);
+  padding: clamp(1.1rem, 2.5vw, 1.5rem);
+  box-shadow: var(--shadow-card-hover);
+  display: grid;
+  gap: 1rem;
+}
+
+.tabi-share-mock svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-md);
+}
+
+.tabi-share-caption {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  padding: 0.9rem 1rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+}
+
+.tabi-share-caption-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--tabi-accent);
+}
+
+.tabi-share-caption p {
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.tabi-share-hashtags {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tabi-accent);
+}
+
+.tabi-share-moments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.tabi-share-moment {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 4px solid var(--tabi-accent);
+  background: var(--surface);
+  padding: 1.2rem 1.3rem;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tabi-share-moment--warm {
+  border-inline-start-color: var(--tabi-amber);
+}
+
+.tabi-share-moment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tabi-share-moment h3 {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.tabi-share-moment p {
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+}
+
+.tabi-share-cta-strip {
+  margin-block-start: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--tabi-accent) 28%, var(--border-subtle));
+  background: var(--tabi-soft);
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.25rem;
+}
+
+.tabi-share-cta-strip p {
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  max-inline-size: 40rem;
 }

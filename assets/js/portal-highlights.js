@@ -8,9 +8,29 @@ import {
   CHANGELOG_ENTRIES,
   NEW_QUESTS_PICKUP,
   REFRESH_HINTS,
+  TABI_THEMES_PICKUP,
 } from "./updates-data.js";
 
 const GACHA_ITEMS = [
+  ...TABI_THEMES_PICKUP.map((t) => ({
+    kind: "tabi",
+    scope: "tabi",
+    id: t.id,
+    eyebrow: `🧳 Sanpo-tabi 旅カードテーマ • ${t.themeName}`,
+    title: `「${t.moodCopy}」`,
+    body: t.sceneNote,
+    subNote: `質感イメージ：${t.tagline}`,
+    chips: [
+      { text: t.chips[0], tone: "tabi" },
+      { text: t.chips[1], tone: "meta" },
+      { text: t.chips[2], tone: "meta" },
+    ],
+    primaryHref: "https://daikihi.github.io/sanpo-tabi/",
+    primaryLabel: "Sanpo-tabi を開く ↗",
+    primaryExternal: true,
+    secondaryHref: "./tools/tabi/index.html#interactive-demo",
+    secondaryLabel: "紹介ページで旅カードを試す",
+  })),
   ...NEW_QUESTS_PICKUP.map((q) => ({
     kind: "quests",
     scope: "quests",
@@ -94,10 +114,13 @@ function initMiniGacha() {
   const renderItem = (item, announced = false) => {
     if (!item || !cardEl) return;
 
-    cardEl.classList.remove("gacha-card--quests", "gacha-card--refresh", "is-pop");
-    cardEl.classList.add(
-      item.kind === "quests" ? "gacha-card--quests" : "gacha-card--refresh"
+    cardEl.classList.remove(
+      "gacha-card--quests",
+      "gacha-card--refresh",
+      "gacha-card--tabi",
+      "is-pop"
     );
+    cardEl.classList.add(`gacha-card--${item.kind}`);
 
     cardEl.textContent = "";
 
@@ -105,8 +128,7 @@ function initMiniGacha() {
     top.className = "gacha-card-top";
 
     const eyebrow = document.createElement("span");
-    eyebrow.className =
-      item.kind === "quests" ? "badge badge--quests" : "badge badge--refresh";
+    eyebrow.className = `badge badge--${item.kind}`;
     eyebrow.textContent = item.eyebrow;
 
     const newBadge = document.createElement("span");
@@ -134,6 +156,7 @@ function initMiniGacha() {
       if (chip.tone === "bonus") span.className = "pt-bonus";
       else if (chip.tone === "penalty") span.className = "pt-penalty";
       else if (chip.tone === "refresh") span.className = "badge badge--refresh";
+      else if (chip.tone === "tabi") span.className = "badge badge--tabi";
       else span.className = "quest-cat-tag";
       span.textContent = chip.text;
       chipsWrap.appendChild(span);
@@ -143,8 +166,7 @@ function initMiniGacha() {
     actions.className = "gacha-card-actions";
 
     const primary = document.createElement("a");
-    primary.className =
-      item.kind === "quests" ? "btn btn-quests" : "btn btn-refresh";
+    primary.className = `btn btn-${item.kind}`;
     primary.href = item.primaryHref;
     if (item.primaryExternal) {
       primary.target = "_blank";
@@ -170,7 +192,8 @@ function initMiniGacha() {
     if (statusEl) {
       const pool = getPool();
       const scopeLabels = {
-        all: "新クエスト8件＋気分転換ヒント12種（計20件）",
+        all: "Sanpo-tabiテーマ5種＋新クエスト8件＋気分転換ヒント12種（計25件）",
+        tabi: "Sanpo-tabi 旅カードテーマ＆ムードコピー5種",
         quests: "Sanpo Quests 新規クエスト8件",
         escape: "プチ家出・外気浴ヒント6種",
         home: "おうち・まったりヒント6種",
